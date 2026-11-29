@@ -3,6 +3,8 @@
 Version du 27/11 (contrôle reporté pour réviser) : ex. 1 = factorisation a² - b², inéquation,
 25 % d'un nombre, trois appartenances ; sans
 appartenance d'un point (ex. 3) ; l'exercice 4 guide pas à pas jusqu'à l'aire en fonction de x.
+Retours des tuteurs (29/11) : ex. 2 avec résolution graphique de f(x) = k, ex. 3 avec
+un antécédent par le calcul, ex. 4 avec l'ensemble de définition de f.
 
 Les deux sujets ont la même structure : les énoncés sont écrits une seule fois
 (fonction corps) et les valeurs propres à chaque sujet sont dans le dictionnaire S.
@@ -62,7 +64,7 @@ S = {
   ens=['\\dfrac{-18}{6}\\in\\mathbb{Z}', '\\dfrac{7}{4}\\in\\mathbb{D}', '-2{,}35\\in\\mathbb{Q}', '\\sqrt{49}\\in\\mathbb{N}'],
   ens_c=['$\\dfrac{-18}{6} = -3$, entier relatif.', '$\\dfrac{7}{4} = \\dfrac{175}{100} = \\dfrac{175}{10^2}$.', '$-2{,}35 = \\dfrac{-235}{100}$, quotient d\'entiers.', '$\\sqrt{49} = 7$, entier naturel.'],
   pts=[(-4,-3),(-3,1),(-2,3),(0,1),(2,-2),(4,1),(5,2)], xmin=-4, xmax=5, ymin=-3, ymax=3, lab=(-3.2,2.6),
-  q3=['Donner $f(2)$ et l\'image de $-4$ par $f$.', 'Déterminer les antécédents de $1$ par $f$.', 'Résoudre l\'équation $f(x) = 3$.', 'Résoudre l\'inéquation $f(x) \\geqslant 1$.', 'Combien l\'équation $f(x) = 0$ a-t-elle de solutions~?'],
+  q3=['Donner $f(2)$ et l\'image de $-4$ par $f$.', 'Déterminer les antécédents de $1$ par $f$.', 'Résoudre graphiquement l\'équation $f(x) = 3$.', 'Résoudre graphiquement l\'inéquation $f(x) \\geqslant 1$.', 'Combien l\'équation $f(x) = 0$ a-t-elle de solutions~?'],
   q3c=['$f(2) = -2$ \\quad et \\quad $f(-4) = -3$.', 'Les antécédents de $1$ sont $-3$, $0$ et $4$.', '$S = \\{-2\\}$.', '$S = [-3\\,;\\,0] \\cup [4\\,;\\,5]$.', '$3$ solutions (la courbe coupe l\'axe des abscisses trois fois).'],
   df='[-4\\,;\\,5]',
   ctx="Une salle d'escalade propose deux formules :\n\\begin{itemize}[label=\\textbullet, itemsep=1pt, topsep=2pt]\n  \\item \\textbf{Formule A} : $4$~€ par séance ;\n  \\item \\textbf{Formule B} : un abonnement de $20$~€, puis $2$~€ par séance.\n\\end{itemize}",
@@ -104,7 +106,7 @@ S = {
   ens=['\\dfrac{-21}{7}\\in\\mathbb{Z}', '\\dfrac{9}{20}\\in\\mathbb{D}', '-1{,}8\\in\\mathbb{Q}', '\\sqrt{64}\\in\\mathbb{N}'],
   ens_c=['$\\dfrac{-21}{7} = -3$, entier relatif.', '$\\dfrac{9}{20} = \\dfrac{45}{100} = \\dfrac{45}{10^2}$.', '$-1{,}8 = \\dfrac{-18}{10}$, quotient d\'entiers.', '$\\sqrt{64} = 8$, entier naturel.'],
   pts=[(-4,1),(-3,0),(-1,-3),(1,0),(3,2),(4,0),(5,-4)], xmin=-4, xmax=5, ymin=-4, ymax=2, lab=(2.2,2.6),
-  q3=['Donner $f(-1)$ et l\'image de $5$ par $f$.', 'Déterminer les antécédents de $0$ par $f$.', 'Résoudre l\'équation $f(x) = 2$.', 'Résoudre l\'inéquation $f(x) \\geqslant 0$.', 'Combien l\'équation $f(x) = -1$ a-t-elle de solutions~?'],
+  q3=['Donner $f(-1)$ et l\'image de $5$ par $f$.', 'Déterminer les antécédents de $0$ par $f$.', 'Résoudre graphiquement l\'équation $f(x) = 2$.', 'Résoudre graphiquement l\'inéquation $f(x) \\geqslant 0$.', 'Combien l\'équation $f(x) = -1$ a-t-elle de solutions~?'],
   q3c=['$f(-1) = -3$ \\quad et \\quad $f(5) = -4$.', 'Les antécédents de $0$ sont $-3$, $1$ et $4$.', '$S = \\{3\\}$.', '$S = [-4\\,;\\,-3] \\cup [1\\,;\\,4]$.', '$3$ solutions (la courbe coupe la droite d\'équation $y = -1$ trois fois).'],
   df='[-4\\,;\\,5]',
   ctx="Un loueur de trottinettes propose deux formules :\n\\begin{itemize}[label=\\textbullet, itemsep=1pt, topsep=2pt]\n  \\item \\textbf{Formule A} : $5$~€ par heure ;\n  \\item \\textbf{Formule B} : $12$~€ de frais de dossier, puis $3$~€ par heure.\n\\end{itemize}",
@@ -292,7 +294,7 @@ La courbe $\mathcal{{C}}_f$ ci-contre représente une fonction $f$. Répondre pa
 \begin{{minipage}}[t]{{0.46\linewidth}}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
 \begin{{enumerate}}
   \item Quel est l'ensemble de définition de $f$~?{s('$' + d['df'] + '$')}""")
-    for i in (0, 1, 3):
+    for i in (0, 1, 2, 3):
         out.append(rf"""  \item {d['q3'][i]}{s(d['q3c'][i])}""")
     out.append(rf"""\end{{enumerate}}
 \end{{minipage}}\hfill
@@ -300,7 +302,7 @@ La courbe $\mathcal{{C}}_f$ ci-contre représente une fonction $f$. Répondre pa
 \vspace{{0pt}}\centering
 {repere_f(d)}
 \end{{minipage}}""")
-    out.append(b("1. $1$ ; 2. $1$ ($0{,}5 + 0{,}5$) ; 3. $1{,}5$ (tous les antécédents) ; 4. $1{,}5$ (crochets et réunion)."))
+    out.append(b("$1$ point par question. 2. $0{,}5 + 0{,}5$ ; 3. tous les antécédents ; 4. la solution lue sur la courbe ; 5. crochets et réunion."))
     out.append(r"""\end{exercice}
 """)
     # Exercice 3 : problème (formules de prix)
@@ -315,6 +317,7 @@ La courbe $\mathcal{{C}}_f$ ci-contre représente une fonction $f$. Répondre pa
 \begin{{minipage}}[t]{{0.5\linewidth}}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
 \begin{{enumerate}}
   \item {d['q41']}{s(d['c41'])}
+  \item Déterminer par le calcul l'antécédent de ${d['gv']}$ par $g$. Interpréter le résultat.{s('$' + d['gc'] + '$. ' + d['gi'])}
   \item Les courbes de $f$ et $g$ sont tracées ci-contre. Résoudre graphiquement $f(x) = g(x)$. Interpréter le résultat.{s(d['c43'])}
   \item Résoudre graphiquement $f(x) < g(x)$. Interpréter le résultat.{s(d['c44'])}
 \end{{enumerate}}
@@ -323,7 +326,7 @@ La courbe $\mathcal{{C}}_f$ ci-contre représente une fonction $f$. Répondre pa
 \vspace{{0pt}}\centering
 {repere_fg(d)}
 \end{{minipage}}""")
-    out.append(b("$2$ points par question. Question 1 : $0{,}75$ par calcul, $0{,}5$ pour la conclusion. Questions 2 et 3 : lecture $1{,}5$, interprétation $0{,}5$."))
+    out.append(b("$1{,}5$ point par question. Question 1 : $0{,}5$ par calcul, $0{,}5$ pour la conclusion. Question 2 : résolution de l'équation $1$, interprétation $0{,}5$. Questions 3 et 4 : lecture $1$, interprétation $0{,}5$."))
     out.append(r"""\end{exercice}
 """)
     # Exercice 4 : aire hachurée = carré ABCD privé du carré AMNP
@@ -341,6 +344,7 @@ $AMNP$ est un carré, avec $P$ sur le segment $[AD]$.
 
 On note $f(x)$ l'aire de la partie hachurée, en cm$^2$.
 \begin{{enumerate}}
+  \item Donner l'ensemble de définition de $f$.{s('$M$ est sur le segment $[AB]$ et $AB = ' + str(c) + '$, donc $x$ varie de $0$ à $' + str(c) + '$ : l\'ensemble de définition de $f$ est $[0\\,;\\,' + str(c) + ']$.')}
   \item On prend $x = {d['sq_ix']}$. Calculer l'aire du carré $ABCD$, puis l'aire du carré $AMNP$. En déduire l'aire de la partie hachurée.{s('Aire de $ABCD$ : $' + str(c) + '^2 = ' + str(c*c) + '$~cm$^2$. Aire de $AMNP$ : $' + d['sq_ix'] + '^2 = ' + str(int(d['sq_ix'])**2) + '$~cm$^2$. Aire hachurée : $' + str(c*c) + ' - ' + str(int(d['sq_ix'])**2) + ' = ' + d['sq_iv'] + '$~cm$^2$.')}
   \item On revient au cas général. Exprimer l'aire du carré $AMNP$ en fonction de $x$.{s('$AMNP$ est un carré de côté $AM = x$ : son aire est $x \\times x = x^2$.')}
   \item En déduire que $f(x) = {d['sq_ex']}$.{s('La partie hachurée est le carré $ABCD$ (aire $' + str(c*c) + '$) privé du carré $AMNP$ (aire $x^2$), donc $f(x) = ' + d['sq_ex'] + '$.')}
@@ -350,7 +354,7 @@ On note $f(x)$ l'aire de la partie hachurée, en cm$^2$.
 \vspace{{0pt}}\centering
 {figure_carre(d)}
 \end{{minipage}}""")
-    out.append(b("Question 1 : $1{,}5$ ($0{,}5$ par aire). Question 2 : $1$. Question 3 : $1{,}5$ (différence des deux aires, avec une phrase)."))
+    out.append(b("$1$ point par question. Question 2 : $0{,}5$ pour les deux aires des carrés, $0{,}5$ pour l'aire hachurée. Question 4 : différence des deux aires, avec une phrase."))
     out.append(r"""\end{exercice}""")
     return "\n".join(out)
 

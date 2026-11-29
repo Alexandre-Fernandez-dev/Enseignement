@@ -41,7 +41,7 @@ Une séance d'1 h compte environ 10 min de questions flash. En classe, on garde 
 Les numéros d'exercices renvoient pour l'instant à l'ancienne feuille (2GT) : ils seront mis à jour avec la nouvelle feuille.
 
 ### Séance 1 — Découverte (jeudi 03/12)
-- **Activité 1** (environ 30 min) : la carte au trésor. Partie A : suivre des déplacements codés en colonne. Partie B : retrouver le déplacement entre deux points, puis par le calcul ($x_B - x_A$, $y_B - y_A$). Partie C : même déplacement depuis deux points différents (même vecteur, lien avec le chapitre 1).
+- **Activité 1** (environ 20 min, une page, compactée le 27/11) : la carte au trésor, limitée à l'essentiel des sections 1 et 2 du cours. Partie A : suivre des déplacements codés en colonne dans un repère (coordonnées d'un vecteur). Partie B : retrouver le déplacement entre deux points, puis par le calcul ($x_B - x_A$, $y_B - y_A$). L'ancienne partie C (même vecteur) et le « pour aller plus loin » (somme) ont été retirés : l'égalité de vecteurs se voit directement dans le cours (section 2.3).
 - **Cours** : 1. Repère du plan (orthogonal, normé, orthonormé, quelconque), 2. Coordonnées d'un vecteur (lecture et tracé).
 - **Devoir** : ancien exercice 1 (question 1, lecture des coordonnées).
 

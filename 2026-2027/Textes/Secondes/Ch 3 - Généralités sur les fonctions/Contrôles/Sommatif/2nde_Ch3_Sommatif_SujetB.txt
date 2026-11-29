@@ -30,7 +30,8 @@ La courbe $\mathcal{C}_f$ ci-contre représente une fonction $f$. Répondre par 
   \item Quel est l'ensemble de définition de $f$~?
   \item Donner $f(-1)$ et l'image de $5$ par $f$.
   \item Déterminer les antécédents de $0$ par $f$.
-  \item Résoudre l'inéquation $f(x) \geqslant 0$.
+  \item Résoudre graphiquement l'équation $f(x) = 2$.
+  \item Résoudre graphiquement l'inéquation $f(x) \geqslant 0$.
 \end{enumerate}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.52\linewidth}
@@ -61,6 +62,7 @@ On note $x$ la durée de location en heures, avec $0 \leqslant x \leqslant 12$. 
 \begin{minipage}[t]{0.5\linewidth}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
 \begin{enumerate}
   \item Calculer $f(4)$ et $g(4)$. Quelle formule est la moins chère pour $4$ heures~?
+  \item Déterminer par le calcul l'antécédent de $33$ par $g$. Interpréter le résultat.
   \item Les courbes de $f$ et $g$ sont tracées ci-contre. Résoudre graphiquement $f(x) = g(x)$. Interpréter le résultat.
   \item Résoudre graphiquement $f(x) < g(x)$. Interpréter le résultat.
 \end{enumerate}
@@ -99,6 +101,7 @@ $AMNP$ est un carré, avec $P$ sur le segment $[AD]$.
 
 On note $f(x)$ l'aire de la partie hachurée, en cm$^2$.
 \begin{enumerate}
+  \item Donner l'ensemble de définition de $f$.
   \item On prend $x = 3$. Calculer l'aire du carré $ABCD$, puis l'aire du carré $AMNP$. En déduire l'aire de la partie hachurée.
   \item On revient au cas général. Exprimer l'aire du carré $AMNP$ en fonction de $x$.
   \item En déduire que $f(x) = 64 - x^2$.
