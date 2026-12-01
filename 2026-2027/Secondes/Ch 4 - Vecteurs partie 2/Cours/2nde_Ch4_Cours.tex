@@ -283,7 +283,7 @@
   \item Calculer une distance et déterminer la nature d'un triangle.
   \item Calculer les coordonnées du milieu d'un segment, d'un symétrique.
   \item Calculer les coordonnées d'une somme de vecteurs et d'un produit par un réel.
-  \item Construire le vecteur $k\vec u$.
+  \item Construire la somme de deux vecteurs et le vecteur $k\vec u$.
 \end{itemize}
 \end{savoir}
 
@@ -309,11 +309,11 @@
   Soit $O$ un point du plan et $\vec\imath$, $\vec\jmath$ deux vecteurs de directions différentes.
   Le triplet $(O\,;\,\vec\imath,\vec\jmath)$ est un \textbf{repère} du plan, et le couple $(\vec\imath,\vec\jmath)$ est sa \textbf{base}.
   \begin{itemize}
-    \item Si $\vec\imath$ et $\vec\jmath$ ont des directions perpendiculaires, le repère est \textbf{orthogonal}.
-    \item Si $\vec\imath$ et $\vec\jmath$ ont la même norme, le repère est \textbf{normé}.
-    \item Si les deux conditions sont vérifiées, le repère est \textbf{orthonormé}.
-    \item Sinon, le repère est \textbf{quelconque}.
+    \item Le repère est \textbf{orthogonal} si $\vec\imath$ et $\vec\jmath$ ont des directions perpendiculaires.
+    \item Il est \textbf{normé} si $\vec\imath$ et $\vec\jmath$ ont la même norme.
+    \item Il est \textbf{orthonormé} s'il est à la fois orthogonal et normé.
   \end{itemize}
+  Quand on ne sait rien de plus sur $\vec\imath$ et $\vec\jmath$, on parle de repère \textbf{quelconque}.
   \end{multihide}
 \end{definition}
 
@@ -458,10 +458,11 @@
 \end{proposition}
 
 \begin{method}{Trouver le quatrième sommet d'un parallélogramme}{}
-  On rappelle que $ABCD$ est un parallélogramme \ssi $\wvec{AB} = \wvec{DC}$.
+  On rappelle que $ABCD$ est un parallélogramme \emph{ssi}\footnotemark{} $\wvec{AB} = \wvec{DC}$.
 
   On calcule les coordonnées de $\wvec{AB}$, puis on écrit que $\wvec{DC}$ a les mêmes coordonnées : on obtient une équation pour $x_D$ et une pour $y_D$.
 \end{method}
+\footnotetext{\emph{ssi}~: abréviation de « si et seulement si ». Ici, cela veut dire deux choses~: si $ABCD$ est un parallélogramme, alors $\wvec{AB} = \wvec{DC}$~; et réciproquement, si $\wvec{AB} = \wvec{DC}$, alors $ABCD$ est un parallélogramme. Les deux affirmations sont équivalentes.}
 
 \begin{example}
   On donne $A(1\,;\,1)$, $B(4\,;\,2)$ et $C(3\,;\,5)$. Déterminer les coordonnées du point $D$ tel que $ABCD$ soit un parallélogramme.
@@ -534,7 +535,7 @@
   \begin{itemize}
     \item On calcule les longueurs des trois côtés.
     \item Deux côtés de même longueur : le triangle est \textbf{isocèle}.
-    \item Si le carré du plus grand côté est égal à la somme des carrés des deux autres, le triangle est \textbf{rectangle} (réciproque du théorème de Pythagore).
+    \item Si le carré du plus grand côté est égal à la somme des carrés des deux autres, le triangle est \textbf{rectangle} (réciproque du théorème de Pythagore)~; sinon, il n'est pas rectangle.
   \end{itemize}
 \end{method}
 
@@ -589,16 +590,20 @@
 \begin{method}{Utiliser le milieu}{}
   \begin{itemize}
     \item \textbf{Parallélogramme} : un quadrilatère est un parallélogramme \ssi ses diagonales ont le même milieu.
-    \item \textbf{Symétrique} : $B$ est le symétrique de $A$ par rapport à $M$ \ssi $M$ est le milieu de $[AB]$.
+    \item \textbf{Symétrique} : $B$ est le symétrique de $A$ par rapport à $M$ \ssi $M$ est le milieu de $[AB]$, c'est-à-dire \ssi $\wvec{AM} = \wvec{MB}$. Pour calculer les coordonnées de $B$, on écrit cette égalité de vecteurs. C'est la même méthode pour retrouver une extrémité d'un segment dont on connaît le milieu.
   \end{itemize}
 \end{method}
 
 \begin{example}
   On donne $A(-3\,;\,1)$ et $M(2\,;\,-2)$. Déterminer les coordonnées du symétrique $B$ de $A$ par rapport à $M$.
   \begin{reponse}
-    $M$ est le milieu de $[AB]$, donc $\dfrac{-3 + x_B}{2} = 2$ et $\dfrac{1 + y_B}{2} = -2$.
+    $M$ est le milieu de $[AB]$, donc $\wvec{AM} = \wvec{MB}$.
 
-    D'où $-3 + x_B = 4$ et $1 + y_B = -4$, soit $x_B = 7$ et $y_B = -5$ : $B(7\,;\,-5)$.
+    \smallskip
+    $\wvec{AM}\col{2 - (-3)}{-2 - 1} = \col{5}{-3}$ \quad et \quad $\wvec{MB}\col{x_B - 2}{y_B + 2}$.
+
+    \smallskip
+    Donc $x_B - 2 = 5$ et $y_B + 2 = -3$, soit $x_B = 7$ et $y_B = -5$ : $B(7\,;\,-5)$.
   \end{reponse}
 \end{example}
 
@@ -607,7 +612,7 @@
 
 \begin{proposition}{}{}
   \begin{multihide}
-    Si $\vec u\col{x}{y}$ et $\vec v\col{x'}{y'}$, alors $\vec u + \vec v\col{x + x'}{y + y'}$.
+    Si $\vec u\col{x}{y}$ et $\vec v\col{x'}{y'}$, alors $\vec u + \vec v$ a pour coordonnées $\col{x + x'}{y + y'}$, et $\vec u - \vec v$ a pour coordonnées $\col{x - x'}{y - y'}$.
   \end{multihide}
 \end{proposition}
 
@@ -623,7 +628,7 @@
       $\vec u\col{4}{1}$ \quad et \quad $\vec v\col{-1}{-3}$
 
       \smallskip
-      $\vec u + \vec v\col{4 + (-1)}{1 + (-3)} = \col{3}{-2}$
+      $\vec u + \vec v$~: $\col{4 + (-1)}{1 + (-3)} = \col{3}{-2}$
     \end{reponse}
   \end{minipage}
   \hfill
@@ -645,7 +650,7 @@
 \begin{remark}
   On retrouve la relation de Chasles. Avec $A(-2\,;\,3)$, $B(4\,;\,-1)$ et $C(-3\,;\,-2)$ :
   \[
-    \wvec{AB} + \wvec{BC} = \col{6}{-4} + \col{-7}{-1} = \hideM{\col{-1}{-5}}
+    \wvec{AB} + \wvec{BC}~:~\col{6}{-4} + \col{-7}{-1} = \hideM{\col{-1}{-5}}
     \qquad \text{et} \qquad
     \wvec{AC}\,\hideM{\col{-3-(-2)}{-2-3} = \col{-1}{-5}}
   \]
@@ -660,7 +665,7 @@
     \begin{itemize}
       \item la \textbf{même direction} que $\vec u$ ;
       \item le \textbf{même sens} que $\vec u$ si $k > 0$, le \textbf{sens contraire} si $k < 0$ ;
-      \item une norme égale à $\lvert k \rvert \times \lVert \vec u \rVert$.
+      \item une norme égale à $k \times \lVert \vec u \rVert$ si $k > 0$, et à $-k \times \lVert \vec u \rVert$ si $k < 0$.
     \end{itemize}
   \end{multihide}
 \end{definition}
@@ -683,7 +688,7 @@
 
 \begin{proposition}{}{}
   \begin{multihide}
-    Si $\vec u\col{x}{y}$ et $k$ est un réel, alors $k\vec u\col{kx}{ky}$.
+    Si $\vec u\col{x}{y}$ et $k$ est un réel, alors $k\vec u$ a pour coordonnées $\col{kx}{ky}$.
   \end{multihide}
 \end{proposition}
 
@@ -691,10 +696,10 @@
   On donne $\vec u\col{4}{-2}$ et $\vec v\col{-1}{3}$. Calculer les coordonnées des vecteurs $3\vec u$, $-\dfrac{1}{2}\vec u$, $2\vec u - 3\vec v$ et $\vec u + 4\vec v$.
   \begin{reponse}
     \begin{tasks}[label=\textbullet](2)
-      \task $3\vec u\col{3 \times 4}{3 \times (-2)} = \col{12}{-6}$
-      \task $-\dfrac{1}{2}\vec u\col{-\frac{1}{2} \times 4}{-\frac{1}{2} \times (-2)} = \col{-2}{1}$
-      \task $2\vec u - 3\vec v\col{8 - (-3)}{-4 - 9} = \col{11}{-13}$
-      \task $\vec u + 4\vec v\col{4 + (-4)}{-2 + 12} = \col{0}{10}$
+      \task $3\vec u$~: $\col{3 \times 4}{3 \times (-2)} = \col{12}{-6}$
+      \task $-\dfrac{1}{2}\vec u$~: $\col{-\frac{1}{2} \times 4}{-\frac{1}{2} \times (-2)} = \col{-2}{1}$
+      \task $2\vec u - 3\vec v$~: $\col{8 - (-3)}{-4 - 9} = \col{11}{-13}$
+      \task $\vec u + 4\vec v$~: $\col{4 + (-4)}{-2 + 12} = \col{0}{10}$
     \end{tasks}
   \end{reponse}
 \end{example}
@@ -702,7 +707,7 @@
 \begin{example}
   On donne $A(1\,;\,2)$ et $B(2\,;\,-1)$. Déterminer les coordonnées du point $M$ tel que $\wvec{AM} = 3\wvec{AB}$.
   \begin{reponse}
-    $\wvec{AB}\col{1}{-3}$, donc $3\wvec{AB}\col{3}{-9}$. Et $\wvec{AM}\col{x_M - 1}{y_M - 2}$.
+    $\wvec{AB}\col{1}{-3}$, donc $3\wvec{AB}$~: $\col{3}{-9}$. Et $\wvec{AM}\col{x_M - 1}{y_M - 2}$.
 
     $x_M - 1 = 3$ et $y_M - 2 = -9$, donc $M(4\,;\,-7)$.
   \end{reponse}

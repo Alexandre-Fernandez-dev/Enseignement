@@ -1,0 +1,346 @@
+% Source : 2026-2027/Secondes/Ch 4 - Vecteurs partie 2/Exercices/Corrigés/2nde_Ch4_Exos_Corrige.tex
+% --- Figures définies dans le préambule ---
+% Repère vierge : \repere{unité en cm}{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[5]{
+\begin{tikzpicture}[x=#1cm, y=#1cm, >={Latex[length=1.5mm]}]
+\draw[gray!50, thin, step=1] (#2,#4) grid (#3,#5);
+\draw[->] (#2,0) -- (#3+0.4,0);
+\draw[->] (0,#4) -- (0,#5+0.4);
+\foreach \x in {#2,...,#3} {\ifnum\x=0\else\node[below] at (\x,0) {\tiny $\x$};\fi}
+\foreach \y in {#4,...,#5} {\ifnum\y=0\else\node[left] at (0,\y) {\tiny $\y$};\fi}
+\node[below left] at (0,0) {\tiny $0$};
+\end{tikzpicture}
+}
+
+% Quadrillage sans repère : \quadrillage{unité en cm}{largeur}{hauteur}
+\newcommand{\quadrillage}[3]{\tikz[x=#1cm, y=#1cm]{\draw[gray!50, thin, step=1] (0,0) grid (#2,#3);}}
+
+% Repère avec un contenu : \reperefig{unité}{xmin}{xmax}{ymin}{ymax}{dessin}
+\newcommand{\reperefig}[6]{
+\begin{tikzpicture}[x=#1cm, y=#1cm, >={Latex[length=1.8mm]}]
+\draw[gray!50, thin, step=1] (#2,#4) grid (#3,#5);
+\draw[->] (#2,0) -- (#3+0.4,0);
+\draw[->] (0,#4) -- (0,#5+0.4);
+\foreach \x in {#2,...,#3} {\ifnum\x=0\else\node[below] at (\x,0) {\tiny $\x$};\fi}
+\foreach \y in {#4,...,#5} {\ifnum\y=0\else\node[left] at (0,\y) {\tiny $\y$};\fi}
+\node[below left] at (0,0) {\tiny $0$};
+#6
+\end{tikzpicture}
+}
+% --- Fin des figures ---
+
+\raggedbottom
+
+\fancyhf{}
+\fancyhead[L]{ {\Niveau}}
+\fancyhead[C]{ {\Chapitre}}
+\fancyhead[R]{ {\Document}}
+\fancyfoot[L]{ A. Fernandez }
+\fancyfoot[R]{{\thepage\  / \pageref{LastPage}}}
+
+\begin{center}
+{\Large\textbf{Vecteurs dans un repère -- Corrigé des exercices}}
+\end{center}
+\textbf{Rappels utilisés}
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+  \item Coordonnées de $\V{AB}$~: $\col{x_B - x_A}{y_B - y_A}$. \quad Norme~: $\|\vec u\| = \sqrt{x^2 + y^2}$.
+  \item Milieu de $[AB]$~: $\left(\dfrac{x_A + x_B}{2}~;~\dfrac{y_A + y_B}{2}\right)$. \quad $ABCD$ est un parallélogramme si et seulement si $\V{AB} = \V{DC}$.
+\end{itemize}
+
+\partie{Coordonnées d'un vecteur}
+
+\begin{exercice}{1}
+\cote{0.52}{
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item Lecture sur la figure~:
+  \cl{\vec u\res{\col{3}{1}} \qquad \vec v\res{\col{0}{-3}} \qquad \vec w\res{\col{2}{-3}}}
+  \item On lit $A(2~;~2)$, $B(4~;~-1)$ et $C(-3~;~2)$.
+  \cl{\V{AB}\res{\col{2}{-3}} \qquad \V{CA}\res{\col{5}{0}}}
+  On remarque que $\V{AB} = \vec w$.
+  \item On part de $A$~: $3$ carreaux vers la droite, $1$ vers le haut.
+  \cl{\res{D(5~;~3)}}
+\end{enumerate}}{
+\begin{tikzpicture}[x=0.46cm, y=0.46cm, >={Latex[length=2mm]}]
+\draw[gray!50, thin, step=1] (-5,-5) grid (6,5);
+\draw[->] (-5,0) -- (6.4,0);
+\draw[->] (0,-5) -- (0,5.4);
+\draw[very thick, ->] (0,0) -- (1,0) node[midway, below] {\scriptsize $\vec\imath$};
+\draw[very thick, ->] (0,0) -- (0,1) node[midway, left] {\scriptsize $\vec\jmath$};
+\node[below left] at (0,0) {\scriptsize $O$};
+\draw[thick, ->] (-4,3) -- (-1,4) node[midway, above] {$\vec u$};
+\draw[thick, ->] (1,4) -- (1,1) node[midway, left] {$\vec v$};
+\draw[thick, ->] (-4,-1) -- (-2,-4) node[midway, left] {$\vec w$};
+\foreach \P/\x/\y/\pos in {A/2/2/above right, B/4/-1/below right, C/-3/2/above left}
+{ \fill (\x,\y) circle (2.5pt); \node[\pos, outer sep=2pt] at (\x,\y) {$\P$}; }
+\draw[thick, ->, densely dashed] (2,2) -- (5,3);
+\fill (5,3) circle (2.5pt); \node[above right] at (5,3) {$D$};
+\draw[thick, ->, densely dashed] (2,2) -- (5,3);
+\fill (5,3) circle (2.5pt); \node[above right] at (5,3) {$D$};
+\end{tikzpicture}}
+\end{exercice}
+
+\begin{exercice}{2}
+\cote{0.6}{
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item \begin{enumerate}[label=\alph*.]
+    \item Lecture sur la figure~:
+    \cl{\V{AB}\col{-4}{4} \qquad \V{BC}\col{3}{1}}
+    \item Par le calcul~:
+    \cl{\V{AB}\col{-1 - 3}{2 - (-2)} = \res{\col{-4}{4}}}
+    \cl{\V{BC}\col{2 - (-1)}{3 - 2} = \res{\col{3}{1}}}
+  \end{enumerate}
+\end{enumerate}}{\reperefig{0.5}{-2}{4}{-3}{4}{\draw[thick, ->] (3,-2) -- (-1,2); \draw[thick, ->] (-1,2) -- (2,3); \pnt{3,-2}{below right}{A} \pnt{-1,2}{left}{B} \pnt{2,3}{above}{C}}}
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=2]
+  \item Par le calcul~:
+  \cl{\V{AB}\col{-2 - 1}{5 - 2} = \res{\col{-3}{3}} \qquad \V{CA}\col{1 - (-3)}{2 - (-3)} = \res{\col{4}{5}} \qquad \V{BC}\col{-3 - (-2)}{-3 - 5} = \res{\col{-1}{-8}}}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{3}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item On calcule les deux vecteurs~:
+  \cl{\V{AB}\col{2 - 3}{-1 - 5} = \col{-1}{-6} \qquad \V{DC}\col{-2 - (-1)}{-4 - 2} = \col{-1}{-6}}
+  Donc $\V{AB} = \V{DC}$~: \textbf{$ABCD$ est un parallélogramme.}
+  \item Le contour est $E$, $F$, $H$, $G$~: on compare $\V{EF}$ et $\V{GH}$.
+  \cl{\V{EF}\col{-3 - 2}{4 - 2} = \col{-5}{2} \qquad \V{GH}\col{-4 - 1}{-2 - (-4)} = \col{-5}{2}}
+  Donc $\V{EF} = \V{GH}$~: \textbf{$EFHG$ est un parallélogramme.}
+  \item Le contour est $M$, $P$, $N$, $R$~: on compare $\V{MP}$ et $\V{RN}$.
+  \cl{\V{MP}\col{6 - (-5)}{-7 - 2} = \col{11}{-9} \qquad \V{RN}\col{3 - (-8)}{4 - 9} = \col{11}{-5}}
+  Donc $\V{MP} \neq \V{RN}$~: \textbf{$MPNR$ n'est pas un parallélogramme.}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{4}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item On note $B(x~;~y)$. L'égalité $\V{AB} = \vec u$ donne~:
+  \cl{x - 5 = -2 \quad \text{et} \quad y - 2 = 3}
+  Donc $\res{B(3~;~5)}$.
+  \item \coteq{0.56}{
+  \begin{enumerate}[label=\alph*.]
+    \item Voir la figure ci-contre.
+    \item On calcule les deux vecteurs~:
+    \cl{\V{EF}\col{-5}{5} \qquad \V{HG}\col{1 - x}{4 - y}}
+    L'égalité $\V{EF} = \V{HG}$ donne~:
+    \cl{1 - x = -5 \quad \text{et} \quad 4 - y = 5}
+    Donc $x = 6$ et $y = -1$~: $\res{H(6~;~-1)}$.
+  \end{enumerate}}{\reperefig{0.5}{-4}{7}{-2}{5}{\draw[thick] (2,-1) -- (-3,4) -- (1,4) -- (6,-1) -- cycle; \pnt{2,-1}{below}{E} \pnt{-3,4}{above left}{F} \pnt{1,4}{above}{G} \pnt{6,-1}{below}{H}}}
+\end{enumerate}
+\end{exercice}
+
+\pagebreak
+\partie{Norme d'un vecteur, distance entre deux points}
+
+\begin{exercice}{5}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item On applique $\|\vec u\| = \sqrt{x^2 + y^2}$~:
+  \cl{\|\vec u\| = \sqrt{9 + 16} = \sqrt{25} = \res{5} \qquad \|\vec v\| = \sqrt{36 + 64} = \sqrt{100} = \res{10}}
+  \cl{\|\vec w\| = \sqrt{1 + 25} = \res{\sqrt{26}}}
+  \item On calcule d'abord le vecteur, puis sa norme~:
+  \cl{\V{AB}\col{-2 - 5}{1 - (-1)} = \col{-7}{2} \qquad AB = \sqrt{49 + 4} = \res{\sqrt{53}}}
+  \item \begin{enumerate}[label=\alph*.]
+    \item $\V{AB}\col{3}{6}$~: \cl{AB = \sqrt{9 + 36} = \sqrt{45} = \sqrt{9 \times 5} = \res{3\sqrt5}}
+    \item $\V{AB}\col{-8}{2}$~: \cl{AB = \sqrt{64 + 4} = \sqrt{68} = \sqrt{4 \times 17} = \res{2\sqrt{17}}}
+    \item $\V{AB}\col{\frac32}{2}$~: \cl{AB = \sqrt{\dfrac94 + 4} = \sqrt{\dfrac{25}{4}} = \res{\dfrac52}}
+  \end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{6}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item On calcule les vecteurs, puis les longueurs~:
+  \cl{\V{FI}\col{-2}{-3},\ FI = \sqrt{4 + 9} = \sqrt{13}}
+  \cl{\V{IL}\col{-9}{6},\ IL = \sqrt{81 + 36} = \sqrt{117} = 3\sqrt{13}}
+  \cl{\V{FL}\col{-11}{3},\ FL = \sqrt{121 + 9} = \sqrt{130}}
+  \item Le plus grand côté est $[FL]$, et~:
+  \cl{FI^2 + IL^2 = 13 + 117 = 130 = FL^2}
+  D'après la réciproque du théorème de Pythagore, \textbf{le triangle $FIL$ est rectangle en $I$.}
+\end{enumerate}
+\end{exercice}
+
+\pagebreak
+\partie{Milieu d'un segment}
+
+\begin{exercice}{7}
+\cote{0.58}{
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item \begin{enumerate}[label=\alph*.]
+    \item L'égalité $\V{AB} = \vec u$ donne~:
+    \cl{x_B + 3 = 4 \quad \text{et} \quad y_B - 4 = -3}
+    Donc $B(1~;~1)$. De même, $\V{CA} = \vec u$ donne $C(-7~;~7)$.
+    \item $A$ semble être le milieu de $[BC]$. Milieu de $[BC]$~:
+    \cl{\left(\dfrac{1 + (-7)}{2}~;~\dfrac{1 + 7}{2}\right) = (-3~;~4)}
+    C'est bien le point $A$.
+  \end{enumerate}
+\end{enumerate}}{\reperefig{0.45}{-8}{2}{-1}{8}{\draw[thick, ->] (-3,4) -- (1,1); \draw[thick, ->] (-7,7) -- (-3,4); \pnt{-3,4}{above right}{A} \pnt{1,1}{below left}{B} \pnt{-7,7}{above}{C}}}
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=2]
+  \item Avec la formule du milieu~:
+  \cl{\left(\dfrac{2 + (-1)}{2}~;~\dfrac{3 + (-4)}{2}\right) = \res{\left(\dfrac12~;~-\dfrac12\right)}}
+  \item On note $B(x~;~y)$. $M$ est le milieu de $[AB]$, donc $\V{AM} = \V{MB}$~:
+  \cl{\V{AM}\col{0 - 3}{3 - (-2)} = \col{-3}{5} \qquad \V{MB}\col{x - 0}{y - 3}}
+  \cl{x = -3 \quad \text{et} \quad y - 3 = 5}
+  Donc $\res{B(-3~;~8)}$.
+  \item $M$ est le symétrique de $H$ par rapport à $U$ si et seulement si $U$ est le milieu de $[HM]$, c'est-à-dire $\V{HU} = \V{UM}$. On note $M(x~;~y)$~:
+  \cl{\V{HU}\col{4 - 1}{-1 - 1} = \col{3}{-2} \qquad \V{UM}\col{x - 4}{y + 1}}
+  \cl{x - 4 = 3 \quad \text{et} \quad y + 1 = -2}
+  Donc $\res{M(7~;~-3)}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{8}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item \begin{enumerate}[label=\alph*.]
+    \item Avec la formule du milieu~:
+    \cl{\text{milieu de } [AC]~: \left(\dfrac{-2 + 3}{2}~;~\dfrac{5 + 0}{2}\right) = \left(\dfrac12~;~\dfrac52\right)}
+    \cl{\text{milieu de } [BD]~: \left(\dfrac{-1 + 2}{2}~;~\dfrac{1 + 4}{2}\right) = \left(\dfrac12~;~\dfrac52\right)}
+    \item Les diagonales $[AC]$ et $[BD]$ ont le même milieu~: \textbf{$ABCD$ est un parallélogramme.}
+
+    Son centre est $\res{E\left(\dfrac12~;~\dfrac52\right)}$.
+  \end{enumerate}
+  \item \begin{enumerate}[label=\alph*.]
+    \item On note $D(x~;~y)$. On calcule $\V{AB}$ et $\V{DC}$~:
+    \cl{\V{AB}\col{3}{2} \qquad \V{DC}\col{2 - x}{3 - y}}
+    L'égalité $\V{DC} = \V{AB}$ donne~:
+    \cl{2 - x = 3 \quad \text{et} \quad 3 - y = 2}
+    Donc $\res{D(-1~;~1)}$.
+    \item On compare deux côtés consécutifs~:
+    \cl{AB = \sqrt{9 + 4} = \sqrt{13} \qquad \V{BC}\col{-2}{-3},\ BC = \sqrt{13}}
+    Le parallélogramme $ABCD$ a deux côtés consécutifs de même longueur~: \textbf{c'est un losange.}
+  \end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\pagebreak
+\partie{Somme de vecteurs}
+
+\begin{exercice}{9}
+\cote{0.58}{
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item \begin{enumerate}[label=\alph*.]
+    \item Voir la figure ci-contre.
+    \item Le représentant de $\vec u + \vec v$ va de $O$ à l'extrémité du second vecteur~:
+    \cl{\vec u + \vec v~:~\col{4}{-1}}
+    \item Par le calcul~:
+    \cl{\vec u + \vec v~:~\col{3 + 1}{1 + (-2)} = \res{\col{4}{-1}}}
+  \end{enumerate}
+\end{enumerate}}{\reperefig{0.6}{-1}{6}{-3}{3}{\draw[thick, ->] (0,0) -- (3,1) node[midway, above] {\small$\vec u$}; \draw[thick, ->] (3,1) -- (4,-1) node[midway, right] {\small$\vec v$}; \draw[very thick, ->, densely dashed] (0,0) -- (4,-1) node[midway, below] {\small$\vec u + \vec v$};}}
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=2]
+  \item On ajoute les coordonnées~:
+  \cl{\vec u + \vec v~:~\col{6 + (-4)}{-4 + (-2)} = \res{\col{2}{-6}} \qquad \vec v + \vec w~:~\col{-4 + 1}{-2 + (-3)} = \res{\col{-3}{-5}}}
+  \cl{\vec u + \vec v + \vec w~:~\col{2 + 1}{-6 + (-3)} = \res{\col{3}{-9}}}
+  \item L'égalité $\vec u + \vec w = \vec v$ donne $\vec w = \vec v - \vec u$~:
+  \cl{\vec w\col{-1 - 2}{5 - (-3)} = \res{\col{-3}{8}}}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{10}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item On calcule d'abord la somme~:
+  \cl{\vec u + \vec v~:~\col{3 + (-1)}{-1 + 4} = \col{2}{3}}
+  On note $M(x~;~y)$. L'égalité $\V{AM} = \vec u + \vec v$ donne~:
+  \cl{x - 1 = 2 \quad \text{et} \quad y - 2 = 3}
+  Donc $\res{M(3~;~5)}$.
+  \item \begin{enumerate}[label=\alph*.]
+    \item On calcule les vecteurs~:
+    \cl{\V{MN}\col{4}{1} \qquad \V{MP}\col{5}{-7} \qquad \V{MQ} = \V{MN} + \V{MP}~:~\col{9}{-6}}
+    On note $Q(x~;~y)$~:
+    \cl{x + 4 = 9 \quad \text{et} \quad y - 2 = -6}
+    Donc $\res{Q(5~;~-4)}$.
+    \item On compare $\V{MN}$ et $\V{PQ}$~:
+    \cl{\V{MN}\col{4}{1} \qquad \V{PQ}\col{5 - 1}{-4 - (-5)} = \col{4}{1}}
+    Donc $\V{MN} = \V{PQ}$~: \textbf{$MNQP$ est un parallélogramme.}
+
+    On retrouve la règle du parallélogramme~: $\V{MN} + \V{MP} = \V{MQ}$.
+  \end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{11}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item \begin{enumerate}[label=\alph*.]
+    \item On calcule les trois vecteurs, puis la somme~:
+    \cl{\V{AB}\col{3}{1} \qquad \V{BC}\col{-2}{-4} \qquad \V{AC}\col{1}{-3}}
+    \cl{\V{AB} + \V{BC}~:~\col{3 + (-2)}{1 + (-4)} = \col{1}{-3}}
+    On retrouve bien $\V{AC}$.
+    \item On calcule $\V{CD}$, puis la somme~:
+    \cl{\V{CD}\col{-4}{2} \qquad \V{AB} + \V{BC} + \V{CD}~:~\col{3 - 2 - 4}{1 - 4 + 2} = \res{\col{-3}{-1}}}
+    Avec la relation de Chasles, $\V{AB} + \V{BC} + \V{CD} = \V{AD}$, et~:
+    \cl{\V{AD}\col{-2 - 1}{1 - 2} = \col{-3}{-1}}
+  \end{enumerate}
+  \item \begin{enumerate}[label=\alph*.]
+    \item On ajoute les coordonnées, puis on calcule la norme~:
+    \cl{\vec F\col{4 + (-1)}{1 + 3} = \res{\col{3}{4}} \qquad \|\vec F\| = \sqrt{9 + 16} = \res{5}}
+    \item L'égalité $\vec F_1 + \vec F_2 + \vec F_3 = \vec 0$ donne $\vec F_3 = -\vec F$~:
+    \cl{\res{\vec F_3\col{-3}{-4}}}
+  \end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\pagebreak
+\partie{Produit d'un vecteur par un réel}
+
+\begin{exercice}{12}
+\cote{0.44}{
+On multiplie chaque coordonnée par le réel~:
+\cl{2\vec u~:~\col{2 \times (-2)}{2 \times 4} = \res{\col{-4}{8}}}
+\cl{-3\vec v~:~\col{-3 \times 2}{-3 \times (-2)} = \res{\col{-6}{6}}}
+\cl{\dfrac12\vec u~:~\res{\col{-1}{2}} \qquad \dfrac32\vec v~:~\res{\col{3}{-3}}}
+$k\vec u$ a la même direction que $\vec u$~; le même sens si $k > 0$, le sens contraire si $k < 0$~; sa longueur est multipliée par $k$ si $k > 0$, par $-k$ si $k < 0$.}{
+\begin{tikzpicture}[x=0.45cm, y=0.45cm, >={Latex[length=1.8mm]}, font=\small]
+\draw[gray!50, thin, step=1] (0,0) grid (18,10);
+\draw[thick, ->] (2,1) -- (0,5) node[midway, left] {$\vec u$};
+\draw[thick, ->] (3,5) -- (5,3) node[midway, above right] {$\vec v$};
+\draw[thick, ->] (10,1) -- (6,9) node[midway, left] {$2\vec u$};
+\draw[thick, ->] (17,1) -- (11,7) node[midway, below left] {$-3\vec v$};
+\draw[thick, ->] (2,7) -- (1,9) node[midway, left] {$\frac12\vec u$};
+\draw[thick, ->] (13,9) -- (16,6) node[midway, above right] {$\frac32\vec v$};
+\end{tikzpicture}}
+\end{exercice}
+
+\begin{exercice}{13}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item On multiplie chaque coordonnée de $\vec u\col{-2}{5}$~:
+  \cl{3\vec u~:~\res{\col{-6}{15}} \qquad {-}4\vec u~:~\res{\col{8}{-20}}}
+  \cl{\dfrac23\vec u~:~\col{\frac23 \times (-2)}{\frac23 \times 5} = \res{\col{-\frac43}{\frac{10}{3}}}}
+  \item On calcule $2\vec u$ et $-\vec v$, puis on les ajoute~:
+  \cl{2\vec u~:~\col{4}{8} \qquad {-}\vec v~:~\col{1}{-3} \qquad \vec w = 2\vec u - \vec v~:~\col{4 + 1}{8 + (-3)} = \res{\col{5}{5}}}
+  \item On calcule chaque vecteur~:
+  \cl{-3\vec u~:~\col{15}{-18} \qquad {-}3\vec u + \vec w~:~\col{15 + 5}{-18 + (-11)} = \res{\col{20}{-29}}}
+  \cl{3\vec v + 2\vec u~:~\col{9 + (-10)}{21 + 12} = \res{\col{-1}{33}}}
+  \item On calcule $\V{AB}$, puis $-2\V{AB}$~:
+  \cl{\V{AB}\col{-4}{6} \qquad \V{AC} = -2\V{AB}~:~\col{8}{-12}}
+  On note $C(x~;~y)$~:
+  \cl{x - 3 = 8 \quad \text{et} \quad y + 4 = -12}
+  Donc $\res{C(11~;~-16)}$.
+\end{enumerate}
+\end{exercice}
+
+\pagebreak
+\partie{Synthèse}
+
+\begin{exercice}{14}
+\cote{0.6}{
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item Voir la figure ci-contre.
+  \item On calcule les trois longueurs~:
+  \cl{\V{CA}\col{3}{4},\ CA = \sqrt{9 + 16} = 5}
+  \cl{\V{CB}\col{-4}{3},\ CB = \sqrt{16 + 9} = 5}
+  \cl{\V{AB}\col{-7}{-1},\ AB = \sqrt{50} = 5\sqrt2}
+\end{enumerate}}{\reperefig{0.42}{-4}{5}{-4}{9}{\draw[thick] (1,1) -- (-3,4) -- (0,8) -- (4,5) -- cycle; \draw[densely dashed] (4,5) -- (-2,-3); \pnt{4,5}{right}{A} \pnt{-3,4}{left}{B} \pnt{1,1}{right}{C} \pnt{0,8}{above}{D} \pnt{0.5,4.5}{right}{K} \pnt{-2,-3}{left}{R}}}
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=3]
+  \item[] Le plus grand côté est $[AB]$, et~:
+  \cl{CA^2 + CB^2 = 25 + 25 = 50 = AB^2}
+  D'après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $C$. Comme $CA = CB$, \textbf{$ABC$ est rectangle isocèle en $C$.}
+  \item $CBDA$ est un parallélogramme si et seulement si $\V{CB} = \V{AD}$. On note $D(x~;~y)$~:
+  \cl{x - 4 = -4 \quad \text{et} \quad y - 5 = 3}
+  Donc $\res{D(0~;~8)}$.
+  \item Avec la formule du milieu~:
+  \cl{K\left(\dfrac{4 + (-3)}{2}~;~\dfrac{5 + 4}{2}\right) = \res{K\left(\dfrac12~;~\dfrac92\right)}}
+  \cl{\text{milieu de } [CD]~: \left(\dfrac{1 + 0}{2}~;~\dfrac{1 + 8}{2}\right) = \left(\dfrac12~;~\dfrac92\right)}
+  Les diagonales $[AB]$ et $[CD]$ ont le même milieu.
+  \item $CBDA$ est un parallélogramme qui a un angle droit en $C$ et deux côtés consécutifs de même longueur ($CA = CB$)~: \textbf{c'est un carré.}
+  \item $C$ est le milieu de $[AR]$, donc $\V{AC} = \V{CR}$. On note $R(x~;~y)$~:
+  \cl{\V{AC}\col{1 - 4}{1 - 5} = \col{-3}{-4} \qquad \V{CR}\col{x - 1}{y - 1}}
+  \cl{x - 1 = -3 \quad \text{et} \quad y - 1 = -4}
+  Donc $\res{R(-2~;~-3)}$.
+\end{enumerate}
+\end{exercice}

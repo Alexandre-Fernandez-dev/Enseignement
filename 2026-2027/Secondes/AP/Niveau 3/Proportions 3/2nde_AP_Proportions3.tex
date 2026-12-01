@@ -385,122 +385,219 @@
 
 
 \Theme[Classique]{nombres}{Proportions 3}{Secondes}{Accompagnement personnalisé}
+\usetikzlibrary{decorations.pathreplacing}
+% Mise en page reprise de la fiche calcul 7 (marges, encadrés, zones de réponse, impression en noir et blanc)
+\geometry{left=1.2cm, right=1.2cm, top=2cm, bottom=2cm, headsep=0.3cm, footskip=0.8cm}
+
+% Version du 01/12/2026, refaite pour le groupe 3 (jeudi 03/12) : la séance 2 du niveau 2 (26/11),
+% faite d'exercices à trous et d'un tableau à cocher, a ennuyé les élèves. Ici : des affirmations
+% à vérifier (enquête), en binôme, dans l'ordre choisi, vérifiées par le professeur qui passe dans les rangs, une mise en commun
+% vers 25 min, un paradoxe (dossier 3) suivi d'un débat, et un défi bonus. L'ancienne version est dans l'historique git.
+
+% Résultat mis en valeur dans la correction (gras, surligné en gris)
+\colorlet{surlignage}{gray!25}
+\renewcommand{\res}[1]{{\setlength{\fboxsep}{1.2pt}\colorbox{surlignage}{$\boldsymbol{#1}$}}}
+\usepackage{soul}
+\usepackage{lastpage}
+\sethlcolor{surlignage}
+\newcommand{\rest}[1]{{\bfseries\hl{#1}}}
+% Encadré gris avec un filet à gauche (Mission, Boîte à outils)
+\newtcolorbox{prop}[1]{enhanced, colback=gray!7, colframe=gray!7, colbacktitle=gray!7, coltitle=black, boxrule=0pt, arc=0pt, borderline west={2.5pt}{0pt}{black!60}, title={#1}, fonttitle=\bfseries\large, titlerule=0pt, toptitle=4pt, bottomtitle=0pt, lefttitle=10pt, left=10pt, right=8pt, top=3pt, bottom=5pt, before skip=6pt plus 12pt, after skip=6pt plus 6pt}
+% Outil donné au moment où il sert (encadré gris, plus petit que « La mission »)
+\newtcolorbox{outil}[1]{enhanced, colback=gray!7, colframe=gray!7, colbacktitle=gray!7, coltitle=black, boxrule=0pt, arc=0pt, borderline west={2.5pt}{0pt}{black!60}, title={Outil~: #1}, fonttitle=\bfseries, titlerule=0pt, toptitle=3pt, bottomtitle=0pt, lefttitle=8pt, left=8pt, right=6pt, top=2pt, bottom=4pt, before skip=4pt, after skip=6pt}
+\newcommand{\rub}[1]{\par\vspace{0.25em}\noindent{\bfseries #1~:}\enspace}
+\newenvironment{liste}{\begin{itemize}[label=\textbullet, itemsep=2pt, topsep=2pt, leftmargin=1.6em]}{\end{itemize}}
+% Zone de réponse en tirets : vide en version élève, réponse en bleu en version prof
+\newlength{\afairew}
+\newlength{\afaireh}
+\newcommand{\afaire}[2][2.4em]{\par\noindent\setlength{\afairew}{\linewidth}\setlength{\afaireh}{\ht\strutbox}%
+\begin{tikzpicture}[baseline={(0,-\afaireh)}]
+	\path[use as bounding box] (0,0) rectangle (\afairew,-#1-\afaireh);
+	\draw[gray!70, line width=0.5pt, dash pattern=on 3pt off 2pt] (0.25pt,-2.5pt) rectangle (\afairew-0.25pt,-#1-\afaireh+0.25pt);
+	\node[anchor=north west, inner sep=3pt, text width=\afairew-6pt, align=left] at (0,-2.5pt) {\ifdefined\ELEVE\else\color{blue!70!black}#2\fi};
+\end{tikzpicture}\par\smallskip}
+% Cadre titré d'un dossier : #2 titre, #3 nuance de gris (A, B ou C)
+\colorlet{titreA}{gray!12}\colorlet{titreB}{gray!30}\colorlet{titreC}{gray!50}
+\colorlet{bordA}{gray!45}\colorlet{bordB}{gray!65}\colorlet{bordC}{gray!85}
+\newtcolorbox{dossier}[3][]{enhanced, unbreakable, before upper=\raggedright, colback=white, colframe=bord#3, boxrule=0.5pt, arc=1mm, left=2mm, right=2mm, top=2mm, bottom=2mm, title={#2}, fonttitle=\bfseries\large, coltitle=black, colbacktitle=titre#3, toptitle=1mm, bottomtitle=1mm, before skip=8pt plus 20pt, after skip=4pt, #1}
+\newcommand{\titrepartie}[1]{\par\vspace{6pt}{\large\bfseries #1\par}\vspace{3pt}}
+% Verdict et vérification en bas d'un dossier
+\newcommand{\verdict}{\par\medskip\noindent\textbf{Verdict}~: \quad $\square$ vrai \quad $\square$ faux \hfill \textbf{Vérifié par le professeur}~: $\square$\par}
+\settasks{before-skip=4pt, after-skip=4pt}
+
 \begin{document}
-\newgeometry{left=0.65cm, right=0.65cm, top=1.7cm, bottom=1.2cm}
+\flushbottom
+\pagestyle{fancy}
+\setlength{\headwidth}{\textwidth}
+\fancyhf{}
+\fancyhead[L]{\textbf{AP -- Proportions 3}}
+\fancyhead[C]{Enquête sur les chiffres du lycée}
+\fancyhead[R]{Seconde}
+\fancyfoot[L]{A. Fernandez}
+\fancyfoot[R]{\thepage\ / \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
 
-\tcbset{mathaleaexo/.style={breakable}}
+{\centering\Large\bfseries Enquête~: les chiffres du journal du lycée sont-ils exacts~?\par}
+\vspace{3pt}
+{\centering\itshape En binôme. Un coup de pouce~? Demandez-le au professeur.\par}
+\vspace{6pt}
 
-\begin{tcolorbox}[colback=white, colframe=couleur_theme, title=\textbf{Rappel}, fonttitle=\bfseries]
-$p = \dfrac{\text{partie}}{\text{total}}$, \qquad partie $= p \times$ total, \qquad total $= \dfrac{\text{partie}}{p}$.
+\begin{prop}{La mission}
+Le journal du lycée va publier des chiffres. Votre binôme vérifie s'ils sont exacts.
+\begin{liste}
+	\item Pour chaque dossier~: vrai ou faux~? \textbf{Prouvez-le par un calcul.}
+	\item Dossiers 1 et 2 dans l'ordre de votre choix, puis \textbf{mise en commun}, puis dossier 3.
+	\item Le professeur passe dans les rangs et coche « Vérifié ».
+\end{liste}
+\end{prop}
+\titrepartie{Échauffement -- Le compte est bon \normalsize\mdseries\itshape(5 min~: le premier binôme qui a tout juste gagne)}
+\begin{outil}{proportion}
+\begin{minipage}[t]{0.5\linewidth}
+\vspace{2pt}
+$p = \dfrac{\text{partie}}{\text{total}}$
+
+\medskip
+donc \quad partie $= p \times \text{total}$ \quad et \quad total $= \dfrac{\text{partie}}{p}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.6cm, y=0.6cm, font=\small]
+	\fill[gray!30] (0,0) rectangle (4,1);
+	\draw[step=1] (0,0) grid (10,1);
+	\draw[decorate, decoration={brace, amplitude=5pt}] (0,1.15) -- (10,1.15) node[midway, above=5pt] {total~: les $10$ élèves};
+	\draw[decorate, decoration={brace, amplitude=5pt, mirror}] (0,-0.15) -- (4,-0.15) node[midway, below=5pt] {partie~: $4$ élèves};
+	\node[anchor=west] at (4.6,-0.85) {$p = \frac{4}{10} = 40\,\%$};
+\end{tikzpicture}
+\end{minipage}
+\end{outil}
+\begin{tasks}[label=\textbf{\alph*.}, label-width=1.2em, after-item-skip=4pt, before-skip=4pt](4)
+	\task $35\,\%$ de $140 = $ \pt[1.2cm]
+	\task $42$ sur $56$~: \pt[1.2cm] $\%$
+	\task $15\,\%$ de \pt[1.2cm] $= 18$
+	\task $\dfrac38$ de \pt[1.2cm] $= 27$
+\end{tasks}
+
+\begin{dossier}{Dossier 1 \quad\mdseries\itshape « Un élève sur quatre est une footballeuse »}{A}
+\begin{outil}{proportion de proportion}
+\begin{minipage}[t]{0.5\linewidth}
+\vspace{2pt}
+Si une partie représente une proportion $p_1$ d'un groupe, et si ce groupe représente une proportion $p_2$ du total, alors la partie représente $p_1 \times p_2$ du total.
 
 \smallskip
-\textbf{Proportion de proportion} : si une partie $B$ représente une proportion $p_1$ du total, et si une partie $C$ représente une proportion $p_2$ de $B$, alors $C$ représente la proportion $p_1 \times p_2$ du total.
-
-Exemple : la moitié de la moitié, c'est le quart : \quad $0{,}5 \times 0{,}5 = 0{,}25$.
-\end{tcolorbox}
-
-\begin{EXO}{}{}
-Calculer.
-
-\begin{tasks}[label=\textbf{\alph*.}, item-indent=2em, after-item-skip=0.9em](2)
-	\task $35\,\%$ de $140 = \pt[2.5cm]$
-	\task $12\,\%$ de $250 = \pt[2.5cm]$
-	\task $2{,}5\,\%$ de $400 = \pt[2.5cm]$
-	\task $42$ sur $56$, en pourcentage : \pt[2cm]
-	\task* $15\,\%$ d'un nombre vaut $18$. Ce nombre est \pt[1.5cm]
-	\task* $\dfrac{3}{8}$ d'un nombre vaut $27$. Ce nombre est \pt[1.5cm]
-\end{tasks}
-\end{EXO}
-
-\begin{EXO}{}{}
-Un lycée compte $600$ élèves. $60\,\%$ des élèves sont des filles, et $25\,\%$ des filles jouent au football.
-\begin{enumerate}[itemsep=0.3em]
-	\item Calculer le nombre de filles qui jouent au football.
-	\ligne
-	\item Quelle proportion des élèves du lycée cela représente-t-il~? Retrouver ce résultat avec un seul produit.
-	\ligne
-	\item Dans un autre lycée, $40\,\%$ des demi-pensionnaires mangent végétarien, ce qui représente $12\,\%$ de tous les élèves. Quelle est la proportion de demi-pensionnaires dans ce lycée~?
-	\ligne\ligne
+\textit{Exemple~:} $40\,\%$ des élèves sont en Seconde, et la moitié des Seconde viennent à vélo~: $0{,}5 \times 0{,}4 = 0{,}2$, donc $20\,\%$ des élèves sont des Seconde à vélo.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.6cm, y=0.6cm, font=\small]
+	\fill[gray!30] (0,0) rectangle (4,1);
+	\fill[gray!70] (0,0) rectangle (2,1);
+	\draw[step=1] (0,0) grid (10,1);
+	\draw[decorate, decoration={brace, amplitude=5pt}] (0,1.15) -- (10,1.15) node[midway, above=5pt] {total~: tous les élèves};
+	\draw[decorate, decoration={brace, amplitude=5pt, mirror}] (0,-0.15) -- (4,-0.15) node[midway, below=5pt] {Seconde~: $40\,\%$};
+	\draw[decorate, decoration={brace, amplitude=4pt, mirror}] (0,-1.35) -- (2,-1.35) node[midway, below=4pt, align=center] {Seconde à vélo~:\\$0{,}5 \times 40\,\% = 20\,\%$};
+\end{tikzpicture}
+\end{minipage}
+\end{outil}
+Le lycée compte $600$ élèves~; $60\,\%$ des élèves sont des filles, et $25\,\%$ des filles jouent au football.
+\begin{enumerate}[itemsep=4pt, topsep=4pt]
+	\item L'affirmation est-elle exacte~? Le prouver de deux façons~: en calculant le nombre de footballeuses, puis avec un seul produit.
+	\afaire[5.4em]{Filles~: $60\,\%$ de $600 = 360$~; footballeuses~: $25\,\%$ de $360 = 90$~; proportion~: $\frac{90}{600} = \res{15\,\%}$, et non $25\,\%$.\\ Avec un seul produit~: $0{,}6 \times 0{,}25 = 0{,}15$.}
+	\item Écrire un titre exact pour l'article.
+	\afaire[2.2em]{« $15\,\%$ des élèves, soit $3$ élèves sur $20$, sont des footballeuses. »}
 \end{enumerate}
-\end{EXO}
+\verdict
+\end{dossier}
 
-\begin{EXO}{}{}
+\begin{dossier}{Dossier 2 \quad\mdseries\itshape « En réunissant les deux Secondes, on aura 50\,\% de garçons »}{A}
 La Seconde A compte $20$ élèves, dont $40\,\%$ de garçons. La Seconde B compte $30$ élèves, dont $60\,\%$ de garçons.
-
-Inès dit : « Si on réunit les deux classes, il y a $50\,\%$ de garçons, car c'est la moyenne de $40\,\%$ et de $60\,\%$. » A-t-elle raison~? Justifier.
-\ligne\ligne\ligne
-\end{EXO}
-
-\begin{EXO}{}{}
-Un club compte $40$ membres, dont $25\,\%$ de filles. Le club veut atteindre $40\,\%$ de filles en recrutant uniquement des filles. On note $x$ le nombre de filles recrutées.
-\begin{enumerate}[itemsep=0.3em]
-	\item Combien y a-t-il de filles au départ~? \pt[2cm]
-	\item Exprimer, en fonction de $x$, le nombre de filles et le nombre de membres après le recrutement.
-	\ligne
-	\item Montrer que le problème revient à résoudre l'équation $10 + x = 0{,}4\,(40 + x)$, puis la résoudre. Conclure.
-	\ligne\ligne\ligne
+Inès, qui a écrit l'article, explique~: « $50\,\%$, c'est la moyenne de $40\,\%$ et de $60\,\%$. »
+\begin{enumerate}[itemsep=4pt, topsep=4pt]
+	\item L'affirmation est-elle exacte~? Le prouver.
+	\afaire[6.4em]{Garçons~: $40\,\%$ de $20 = 8$ et $60\,\%$ de $30 = 18$, soit $26$ garçons sur $50$ élèves~: $\frac{26}{50} = \res{52\,\%}$.}
+	\item Et si la Seconde B comptait $20$ élèves, toujours avec $60\,\%$ de garçons~: Inès aurait-elle raison~? Que remarque-t-on~?
+	\afaire[6.4em]{$40\,\%$ de $20 = 8$ et $60\,\%$ de $20 = 12$, soit $20$ garçons sur $40$ élèves~: $\frac{20}{40} = \res{50\,\%}$. Inès aurait raison~: la moyenne des deux proportions ne donne la proportion globale que si les deux classes ont le même effectif.}
 \end{enumerate}
-\end{EXO}
+\verdict
+\end{dossier}
 
-\begin{EXO}{}{}
-Vrai ou faux~? Justifier.
-\begin{enumerate}[label=\textbf{\alph*.}, itemsep=0.3em]
-	\item $30\,\%$ de $50\,\%$ d'une quantité, c'est $15\,\%$ de cette quantité.
-	\ligne
-	\item $25\,\%$ de $80$ est égal à $80\,\%$ de $25$.
-	\ligne
-	\item Si $20\,\%$ d'un nombre $A$ est égal à $30\,\%$ d'un nombre $B$ (tous deux positifs), alors $A$ est plus grand que $B$.
-	\ligne
+% Dossier retiré le 01/12 (allègement ; « retrouver un total » reste dans l'échauffement et le bonus) :
+% \begin{dossier}{Dossier 3 \quad\mdseries\itshape « Moins d'un élève sur trois est demi-pensionnaire »}{A}
+% Au lycée, $40\,\%$ des demi-pensionnaires mangent végétarien, et ils représentent $12\,\%$ de tous les élèves du lycée.
+% \afaire[10em]{On note $p$ la proportion de demi-pensionnaires~: $0{,}4 \times p = 0{,}12$, donc $p = \frac{0{,}12}{0{,}4} = \frac{12}{40} = \res{30\,\%}$.\\ Or $30\,\% < \frac13 \approx 33{,}3\,\%$~: l'affirmation est vraie (« $3$ élèves sur $10$ sont demi-pensionnaires »).}
+% \verdict
+% \end{dossier}
+
+\begin{dossier}[unbreakable]{Mise en commun \quad\mdseries\itshape (vers 20 min)}{A}
+Pour chaque dossier, un binôme présente sa preuve au tableau. Noter ici le piège de chaque dossier.
+\afaire[6.5em]{Dossier 1~: une proportion de proportion se calcule par un produit. Dossier 2~: une proportion globale n'est pas la moyenne des proportions (sauf effectifs égaux).}
+\end{dossier}
+
+\begin{dossier}{Bonus \quad\mdseries\itshape « Le club atteindra 40\,\% de filles en recrutant 10 filles »}{C}
+\textit{Si vous avez fini les dossiers 1 et 2 avant la mise en commun.}\par\smallskip
+Un club de sport compte $40$ membres, dont $25\,\%$ de filles. Il veut atteindre $40\,\%$ de filles en recrutant uniquement des filles.
+Combien doit-il en recruter~? Et pour atteindre $50\,\%$~?
+\afaire[6.5em]{$10$ filles au départ. Avec $x$ recrues~: $10 + x = 0{,}4\,(40 + x)$, donc $0{,}6x = 6$ et $x = \res{10}$ (vérification~: $\frac{20}{50} = 40\,\%$)~: l'affirmation est vraie. Pour $50\,\%$~: $10 + x = 0{,}5\,(40 + x)$, donc $x = \res{20}$.}
+\verdict
+\end{dossier}
+
+\begin{dossier}{Dossier 3 \quad\mdseries\itshape « Le lycée B réussit mieux au bac que le lycée A »}{B}
+Résultats au bac de deux lycées voisins~:
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|C{2.2cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|}
+	\hline
+	& \multicolumn{2}{c|}{\textbf{Lycée A}} & \multicolumn{2}{c|}{\textbf{Lycée B}} \\ \hline
+	& candidats & reçus & candidats & reçus \\ \hline
+	Voie générale & $100$ & $90$ & $400$ & $340$ \\ \hline
+	Voie technologique & $400$ & $240$ & $100$ & $55$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[itemsep=4pt, topsep=4pt]
+	\setcounter{enumi}{-1}
+	\item Avant tout calcul~: d'après vous, quel lycée réussit le mieux~? \qquad $\square$ A \quad $\square$ B
+	\item Calculer le taux de réussite global de chaque lycée (reçus sur candidats).
+	\afaire[3.8em]{A~: $\frac{330}{500} = \frac{66}{100} = \res{66\,\%}$ \qquad B~: $\frac{395}{500} = \frac{79}{100} = \res{79\,\%}$}
+	\item Calculer le taux de réussite de chaque lycée dans chaque voie.
+	\afaire[4.6em]{Générale~: A $\frac{90}{100} = 90\,\%$, B $\frac{340}{400} = 85\,\%$. \quad Technologique~: A $\frac{240}{400} = 60\,\%$, B $\frac{55}{100} = 55\,\%$.}
+	\item L'affirmation du journal est-elle exacte~? Est-elle honnête~?
+	\afaire[3.4em]{Vraie pour le taux global, mais trompeuse~: A réussit mieux que B dans chaque voie.}
+	\item Expliquer comment c'est possible. On pourra calculer, dans chaque lycée, la proportion de candidats de la voie technologique.
+	\afaire[6.4em]{Voie technologique~: $\frac{400}{500} = 80\,\%$ des candidats de A, contre $\frac{100}{500} = 20\,\%$ de ceux de B. A a surtout des candidats dans la voie où l'on réussit le moins, ce qui fait baisser son taux global (paradoxe de Simpson).}
 \end{enumerate}
-\end{EXO}
+\verdict
+\smallskip
+\textbf{Débat.} Un élève de la voie technologique hésite entre les deux lycées. Que lui conseillez-vous~?
+\afaire[4.6em]{Le lycée A~: dans sa voie, $60\,\%$ de réussite contre $55\,\%$. Le taux global ne répond pas à sa question.}
+\end{dossier}
 
-% Corrigé : version prof uniquement (compile.sh produit aussi la version _ELEVE)
+
+% Version prof uniquement (compile.sh produit aussi la version _ELEVE)
 \ifdefined\ELEVE\else
 \clearpage
+{\centering\Large\bfseries Version professeur\par}
+\vspace{6pt}
 
-\begin{Correction}
-\begin{EXO}{}{}
-\begin{tasks}[label=\textbf{\alph*.}, item-indent=2em](2)
-	\task $14 \times 3 + 7 = \res{49}$ \enspace ($10\,\% \to 14$, $5\,\% \to 7$)
-	\task $25 + 5 = \res{30}$ \enspace ($10\,\% \to 25$, $2\,\% \to 5$)
-	\task $\res{10}$ \enspace ($1\,\% \to 4$, $2{,}5\,\% \to 10$)
-	\task $\dfrac{42}{56} = \dfrac{3}{4} = \res{75\,\%}$
-	\task $5\,\% \to 6$, donc $\res{120}$
-	\task $\dfrac{1}{8} \to 9$, donc $\res{72}$
-\end{tasks}
-\end{EXO}
+\begin{prop}{Pourquoi cette forme}
+Le 26/11, le groupe 2 s'est ennuyé sur la séance 2 du niveau 2 (exercices à trous en série, tableau à cocher). Pour le groupe 3, on garde les mêmes notions (proportion de proportion, retrouver un total, moyenne de proportions, comparer des proportions), mais on change le format~: des affirmations à vérifier, un enjeu (vrai ou faux~?), de l'autonomie (ordre des dossiers), un rythme donné par les vérifications du professeur, qui passe dans les rangs, une mise en commun, une surprise (le paradoxe du dossier 3), un débat et un défi. Le dossier 3 prépare aussi les tableaux croisés (chapitre « Évolutions et tableaux croisés », janvier).
+\end{prop}
 
-\begin{EXO}{}{}
-\begin{enumerate}
-	\item Filles : $60\,\%$ de $600 = 360$. Footballeuses : $25\,\%$ de $360 = \res{90}$.
-	\item $\dfrac{90}{600} = \dfrac{15}{100} = \res{15\,\%}$, \quad et $0{,}6 \times 0{,}25 = 0{,}15$.
-	\item $0{,}4 \times p = 0{,}12$, donc $p = \dfrac{0{,}12}{0{,}4} = \dfrac{12}{40} = \res{30\,\%}$.
-\end{enumerate}
-\end{EXO}
+\begin{prop}{Déroulé (55 min)}
+\begin{liste}
+	\item \textbf{0-7}~: installation en binômes, lecture de la mission, échauffement chronométré (réponses~: $49$~; $75\,\%$~; $120$~; $72$).
+	\item \textbf{7-22}~: dossiers 1 et 2, dans l'ordre choisi. En passant dans les rangs, cocher « Vérifié » après avoir lu la preuve (et, au dossier 1, le titre exact), pas seulement le verdict~; les binômes n'attendent pas et ne se déplacent pas. Donner les coups de pouce en passant. Les binômes rapides commencent le bonus.
+	\item \textbf{22-28}~: \textbf{mise en commun} des dossiers 1 et 2. Un binôme par dossier présente sa preuve au tableau (2 min chacun), choisi parmi ceux dont le dossier est vérifié, si possible un binôme qui s'est d'abord trompé. Faire formuler le piège, que chacun note dans le cadre « Mise en commun ».
+	\item \textbf{28-42}~: dossier 3 pour tous. Vote à main levée (question 0) avant les calculs, puis second vote après la question 4.
+	\item \textbf{42-52}~: débat, puis conclusion. Pour un élève de la voie technologique, A est meilleur~: le taux global ne répond pas à sa question. Conclure en reprenant les pièges notés à la mise en commun et celui du dossier 3 (comparer des proportions comparables).
+	\item \textbf{52-55}~: marge (rangement, retard éventuel).
+\end{liste}
+Si le temps manque~: raccourcir le débat, jamais la mise en commun~; le bonus devient facultatif.
+\end{prop}
 
-\begin{EXO}{}{}
-Garçons : $40\,\%$ de $20 = 8$ et $60\,\%$ de $30 = 18$, soit $26$ garçons sur $50$ élèves : $\dfrac{26}{50} = \res{52\,\%}$.
-Inès a tort : les deux classes n'ont pas le même effectif, la classe B « pèse » plus.
-\end{EXO}
-
-\begin{EXO}{}{}
-\begin{enumerate}
-	\item $25\,\%$ de $40 = \res{10}$ filles.
-	\item $10 + x$ filles, $40 + x$ membres.
-	\item On veut $\dfrac{10 + x}{40 + x} = 0{,}4$, soit $10 + x = 0{,}4\,(40 + x)$.
-	Donc $10 + x = 16 + 0{,}4x$, \ $0{,}6x = 6$, \ $x = 10$. Il faut recruter $\res{10}$ filles (vérification : $\dfrac{20}{50} = 40\,\%$).
-\end{enumerate}
-\end{EXO}
-
-\begin{EXO}{}{}
-\begin{enumerate}[label=\textbf{\alph*.}]
-	\item $\res{\text{Vrai}}$ : $0{,}3 \times 0{,}5 = 0{,}15$.
-	\item $\res{\text{Vrai}}$ : $0{,}25 \times 80 = 20$ et $0{,}8 \times 25 = 20$ (le produit ne dépend pas de l'ordre).
-	\item $\res{\text{Vrai}}$ : $0{,}2A = 0{,}3B$ donc $A = 1{,}5B$, et $1{,}5B > B$ car $B > 0$.
-\end{enumerate}
-\end{EXO}
-
-\clearpage
-\end{Correction}
+\begin{prop}{Coups de pouce (à découper~; les donner en passant dans les rangs)}
+\rub{Dossier 1}Calculer d'abord le nombre de filles.
+\rub{Dossier 2}Compter les garçons de chaque classe, puis le total d'élèves.
+\rub{Dossier 3}Les deux lycées ont $500$ candidats~: sur $500$, il suffit de multiplier par $2$ pour avoir un pourcentage ($\frac{395}{500} = \frac{790}{1000} = 79\,\%$).
+\rub{Bonus}Noter $x$ le nombre de filles recrutées~: il y a alors $10 + x$ filles sur $40 + x$ membres.
+\end{prop}
 \fi
 \end{document}
