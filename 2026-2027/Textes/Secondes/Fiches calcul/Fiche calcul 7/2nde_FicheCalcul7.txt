@@ -127,14 +127,14 @@ Le plan est muni d'un repère orthonormé.
 \rub{Triangle rectangle}Si, dans un triangle $ABC$, $BC^2 = AB^2 + AC^2$, alors le triangle est rectangle en $A$ (réciproque du théorème de Pythagore).
 \end{prop}
 
-\begin{EXO}{}{environ 8 min, corrigé en classe}
+\begin{EXO}{}{environ 6 min, corrigé en classe}
 
 \begin{minipage}[t]{0.56\linewidth}
 
-On considère les points $A(1~;~5)$, $B(-1~;~1)$ et $C(3~;~4)$.
+Dans un repère orthonormé, on considère les points $A(1~;~5)$, $B(-1~;~1)$ et $C(3~;~4)$.
 \begin{enumerate}[itemsep=2pt]
-	\item Calculer les longueurs $AB$, $AC$ et $BC$.
-	\item Que peut-on dire du triangle $ABC$~? Justifier.
+	\item Calculer les longueurs $AC$ et $BC$.
+	\item On donne $AB = \sqrt{20}$. Que peut-on dire du triangle $ABC$~? Justifier.
 \end{enumerate}
 
 Tu peux placer les points dans le repère ci-contre pour vérifier graphiquement tes résultats.
@@ -156,15 +156,15 @@ Tu peux placer les points dans le repère ci-contre pour vérifier graphiquement
 \end{minipage}
 \end{EXO}
 
-\begin{EXO}{}{environ 18 min}
+\begin{EXO}{}{environ 15 min}
 \textbf{Choisis ta version.} Les trois versions A, B et C ont le même objectif. Si l'exercice 1 t'a posé des difficultés, commence par la version A. Tu peux changer de version en cours de route.
 
-Quelle est la nature du triangle $ABC$~?
+Le plan est muni d'un repère orthonormé. Quelle est la nature du triangle $ABC$~?
 \begin{tcbraster}[troisversions]
 \begin{vrs}[title={Version A {\normalfont\small -- guidée, entiers}}]{A}
 Points $A(1~;~1)$, $B(5~;~3)$ et $C(3~;~7)$.
 \begin{qvrs}
-	\item Calculer $AB^2$, $AC^2$ et $BC^2$.
+	\item Calculer les longueurs $AB$, $AC$ et $BC$.
 	\item Le triangle $ABC$ a-t-il deux côtés de même longueur~? Lesquels~?
 	\item Quel est le plus grand côté~? Comparer son carré à la somme des carrés des deux autres côtés.
 	\item En déduire la nature du triangle $ABC$.
@@ -193,7 +193,7 @@ Répondre à la question en justifiant.
 
 \begin{minipage}[t]{0.56\linewidth}
 
-On considère à nouveau les points $A(1~;~5)$, $B(-1~;~1)$ et $C(3~;~4)$.
+Dans un repère orthonormé, on considère à nouveau les points $A(1~;~5)$, $B(-1~;~1)$ et $C(3~;~4)$.
 
 On cherche les coordonnées du milieu $M$ du segment $[BC]$.
 
@@ -227,18 +227,18 @@ Nombres $-4$ et $2$~: $\dfrac{-4 + 2}{2} = \dfrac{-2}{2} = -1$.
 \begin{vrs}[title={Version A {\normalfont\small -- $M$ est donné}}]{A}
 On donne le point $M(1~;~2{,}5)$.
 \begin{qvrs}
-	\item Calculer les coordonnées de $\overrightarrow{BM}$ et de $\overrightarrow{MC}$. En déduire que $M$ est le milieu de $[BC]$, puis calculer $BM$.
+	\item Calculer les coordonnées de $\overrightarrow{BM}$ et de $\overrightarrow{MC}$. En déduire que $M$ est le milieu de $[BC]$.
 	\item Calculer la moyenne des abscisses de $B$ et de $C$, puis la moyenne de leurs ordonnées. Que remarque-t-on~?
 \end{qvrs}
-\cdp{1, 5, 7}
+\cdp{7}
 \end{vrs}
 \begin{vrs}[title={Version B {\normalfont\small -- avec la figure}}]{B}
 \begin{qvrs}
 	\item Placer le milieu $M$ de $[BC]$ sur la figure et lire ses coordonnées.
-	\item Vérifier par le calcul que $M$ est bien le milieu de $[BC]$ (comparer $\overrightarrow{BM}$ et $\overrightarrow{MC}$), puis calculer $BM$.
+	\item Vérifier par le calcul que $M$ est bien le milieu de $[BC]$ (comparer $\overrightarrow{BM}$ et $\overrightarrow{MC}$).
 	\item Comment obtenir les coordonnées de $M$ à partir de celles de $B$ et de $C$~?
 \end{qvrs}
-\cdp{1, 5, 7}
+\cdp{7}
 \end{vrs}
 \begin{vrs}[title={Version C {\normalfont\small -- par le calcul}}]{C}
 Trouver par un calcul, sans lire la figure, les coordonnées de $M$. Justifier, à l'aide de vecteurs, que c'est bien le milieu de $[BC]$, puis calculer $BM$.
@@ -256,7 +256,7 @@ Trouver par un calcul, sans lire la figure, les coordonnées de $M$. Justifier, 
 
 \begin{tcbraster}[raster columns=2, raster equal height, raster column skip=2mm, raster before skip=8pt, raster after skip=0pt, raster force size=false]
 \begin{partie}[add to width=4.5cm]{Exercice 4 -- Bonus, si tu as fini}{A}
-On considère les points $R(1~;~-1)$, $I(-2~;~0)$, $E(0~;~6)$ et $N(3~;~5)$.
+Dans un repère orthonormé, on considère les points $R(1~;~-1)$, $I(-2~;~0)$, $E(0~;~6)$ et $N(3~;~5)$.
 \begin{qvrs}
 	\item Montrer que $\overrightarrow{RI} = \overrightarrow{NE}$. Que peut-on en déduire pour le quadrilatère $RIEN$~?
 	\item Calculer $RI$, $IE$ et $RE$.
@@ -264,7 +264,7 @@ On considère les points $R(1~;~-1)$, $I(-2~;~0)$, $E(0~;~6)$ et $N(3~;~5)$.
 \end{qvrs}
 \end{partie}
 \begin{partie}[add to width=-4.5cm]{Défi}{C}
-Même question pour le quadrilatère $BANE$, avec $B(-1~;~6)$, $A(4~;~4)$, $N(2~;~-1)$ et $E(-3~;~1)$.
+Même question, dans un repère orthonormé, pour le quadrilatère $BANE$, avec $B(-1~;~6)$, $A(4~;~4)$, $N(2~;~-1)$ et $E(-3~;~1)$.
 \end{partie}
 \end{tcbraster}
 \cdp{1, 2, 4, 6}
