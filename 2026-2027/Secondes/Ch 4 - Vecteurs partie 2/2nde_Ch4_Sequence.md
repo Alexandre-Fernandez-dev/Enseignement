@@ -31,9 +31,39 @@ Les racines carrées du 16/11 préparent directement le calcul des distances.
 ## Fiches calcul
 
 - **Semaines du 23/11 et du 30/11** : racines carrées, fiche calcul 6 en deux séances qui se suivent (`../Fiches calcul/Fiche calcul 6/2nde_FicheCalcul6.tex` : séance 1 définition et produit, séance 2 quotient et racine d'une somme). Elle prépare les distances.
-- **Calculs en repère** (distances avec racines carrées à simplifier, coordonnées de milieux) : fiche prévue le 30/11, déplacée par la deuxième séance de la fiche calcul 6. Date à décider ; la fiche devra commencer par un encadré qui donne les formules (coordonnées de $\overrightarrow{AB}$, distance $AB$, coordonnées du milieu).
-- **Semaine du 07/12** : révisions du devoir commun.
-- **Semaine du 14/12** : fonction carrée, équations $x^2=a$.
+- **Lundi 07/12** : séance différenciée en plan de travail (travail INSPE sur la différenciation), à la place de la fiche calcul, en demi-groupe, juste après le cours 3 (norme, distance, nature d'un triangle). Fiche : `../Fiches calcul/Fiche calcul 7/2nde_FicheCalcul7.tex`. Le PDF prof contient la fiche (p. 1-2), les coups de pouce (p. 3), les bandelettes « Mon parcours » (p. 4) et le corrigé rédigé, une page par exercice (p. 5 à 8), à imprimer pour la **table d'appui**.
+  - Choix retenus après le retour du formateur INSPE : pas de groupes de niveau. Chaque élève choisit sa version et peut en changer. Le parcours a la même longueur pour tous : on différencie par les nombres (entiers, négatifs, fractions) et par le guidage, pas par le nombre d'exercices. Un bonus, hors parcours, occupe les plus rapides.
+  - Déroulé (55 min, dont 5 de marge ; révision du 01/12 après relecture). On corrige au tableau les deux exercices dont la correction est la même pour tous : l'ex. 1, commun, et l'ex. 3, dont les trois versions portent sur les mêmes points et donnent les mêmes résultats. L'ex. 2 a des points différents selon la version : il se corrige avec les corrigés de la table d'appui (organisation vue au cours INSPE : un exercice fait par tous au début, un exercice du milieu du parcours, tous deux corrigés en classe).
+    - 0-4 : consignes (versions, droit de changer, table d'appui, coups de pouce numérotés) ;
+    - 4-12 : ex. 1 commun ($A(1\,;\,5)$, $B(-1\,;\,1)$, $C(3\,;\,4)$ : rectangle en $A$, non isocèle) ; il sert de diagnostic pour choisir la version ;
+    - 12-15 : correction rapide de l'ex. 1 au tableau (les trois longueurs et la conclusion, avec la figure ; la rédaction complète est sur la table) ;
+    - 15-33 : ex. 2 au choix A/B/C (triangle rectangle isocèle en $B$ ; A guidée, entiers ; B négatifs ; C fractions, sans guidage), corrigé avec la table d'appui ; annoncer à 30 min le passage à l'ex. 3 ;
+    - 33-43 : ex. 3 au choix (milieu $M(1\,;\,2{,}5)$ de $[BC]$, sur les points de l'ex. 1 ; on justifie que c'est le milieu par $\overrightarrow{BM} = \overrightarrow{MC}$, puis $BM = 2{,}5$ ; A : $M$ donné, B : placer $M$ sur la figure, C : par le calcul, avec en prolongement $MA = 2{,}5$, le cercle de diamètre $[BC]$, vu seulement au corrigé) ;
+    - 43-50 : correction de l'ex. 3 limitée au résultat commun, puis « À retenir » (milieu = moyenne des coordonnées ; la formule n'est exigée qu'au cours 4, jeudi 10/12) ;
+    - 50-55 : marge ; distribuer puis ramasser les bandelettes « Mon parcours ».
+    - Règle de secours : en cas de retard, on raccourcit la correction de l'ex. 3, jamais « À retenir » ; la fin de l'ex. 2 devient le devoir.
+  - Ex. 4 bonus : $RIEN$ rectangle (ex. 82 p. 164 de Sésamath), défi $BANE$ carré (ex. 83). Pas de mise en commun.
+  - Revue du 01/12 (session VS Code), par rapport à la passation :
+    - le bonus est passé en dernier (il était en ex. 3, avant l'exercice sur le milieu) ;
+    - les versions A, B, C sont côte à côte, en trois colonnes ;
+    - un rappel « moyenne de deux nombres » (notes 12 et 15, puis $-4$ et $2$) est ajouté dans l'ex. 3, à gauche de la figure (là où il sert) ;
+    - les marges passent à 1,2 cm (celles du thème, 0,65 cm, étaient coupées à l'impression) ;
+    - le coup de pouce 1 utilise d'autres points que l'ex. 1, et le coup de pouce 5 traite aussi les décimaux de l'ex. 3 ($\sqrt{6{,}25} = 2{,}5$) ;
+    - l'ex. 3 est recentré sur le milieu de $[BC]$. La passation partait de $MA = MB = MC$ (centre du cercle circonscrit), mais cela mêlait deux notions et pouvait faire croire qu'un milieu se reconnaît à l'égalité des distances (la médiatrice entière vérifie $MB = MC$). Les distances servent maintenant à justifier le milieu ($MB = MC$ et $MB + MC = BC$, avec $BC = 5$ de l'ex. 1). Le cercle n'apparaît plus dans la version élève : seulement au corrigé du « pour aller plus loin » de la version C ($MA = 2{,}5$). Le coup de pouce 7 explique comment montrer qu'un point est le milieu d'un segment ;
+    - les ex. 1 et 3, corrigés en classe, portent la mention « (corrigé en classe) » après leur numéro ;
+    - sous le titre, une ligne dit ce qu'il y a sur la table du professeur (coups de pouce numérotés de 1 à 7, corrigés, un compas si besoin : les élèves n'en ont pas, **en apporter un**) ; chaque exercice ou version indique les numéros des coups de pouce utiles ;
+    - la figure de l'ex. 3 est agrandie et commence à la hauteur du titre de l'exercice ;
+    - l'ex. 1 a un grand repère vide à côté de l'énoncé, facultatif, pour vérifier graphiquement (triangle et angle droit en $A$ dessinés en bleu dans la version prof) ; pour tenir sur deux pages, l'encadré « choisis ta version » est devenu une phrase en tête de l'ex. 2.
+    - relecture critique du 01/12 : titre « Distances, nature d'un triangle et milieu », deux parties (« Calcul de distances et nature d'un triangle », « Distance et milieu ») ; durées « environ 8, 18 et 10 min » ; sous-titres des versions (« guidée, entiers », « négatifs », « fractions » ; « $M$ est donné », « avec la figure », « par le calcul ») ; conseil « si l'exercice 1 t'a posé des difficultés, commence par la version A » ;
+    - bandelettes de sortie « Mon parcours » (p. 4 du PDF prof, 8 par page, à découper) : versions choisies, changement de version, coups de pouce utilisés, « j'ai réussi seul(e) » sur 4 niveaux ; trace pour le dossier INSPE ;
+    - corrigé : une page par exercice (p. 5 à 8), rédaction détaillée, versions dans leurs cadres gris, résultats surlignés en gris (impression en noir et blanc), figures complétées (ex. 1, 3 et 4) ;
+    - ex. 3 : le milieu se justifie par l'égalité de vecteurs $\overrightarrow{BM} = \overrightarrow{MC}$ (cours 2), puis on calcule $BM = 2{,}5$ ; l'égalité des longueurs seule ne suffit pas (coup de pouce 7). Cela prépare la caractérisation vectorielle du milieu du cours 4. « On rappelle que $BC = 5$ » est retiré de l'énoncé ;
+    - titres de partie sans trait de soulignement ; bandelettes « Mon parcours » : 10 par page, sur 3 lignes (imprimer la page 3 fois pour 30 élèves) ;
+    - à prévoir : imprimer 2 ou 3 exemplaires de chaque page de corrigé, découper les coups de pouce en bandes, apporter un compas.
+  - Fiche de préparation pour le dossier INSPE (prérequis, objectifs, déroulé, étapes obligatoires, corrections, rôle du professeur, recueil de données) : document Claude Docs https://claude.ai/artifact/8FZU42YEpXXrZ8UUPdEqpN
+  - Préparation (dossier INSPE, à la racine du dépôt : `INSPE/CPC séance différenciée/`) : passation, notes de préparation, résumé et notes du cours INSPE du 01/12, document Éduscol, diaporama, transcription et captures du manuel Sésamath (captures non versionnées). Exercices du manuel utilisables : `Exercices/Extraction_Sesamath.md` (tableau « Parcours différenciés » p. 173, exercice 130 p. 167 « À chacun son rythme », non retenu ici).
+  - Gardés pour la fiche « calculs en repère » du 14/12 : 172 p. 173 et 143 p. 169 (sans sa question 4, qui demande un arrondi), qui utilisent le milieu.
+- **Lundi 14/12** : calculs en repère (distances avec racines carrées à simplifier, coordonnées de milieux). La fiche devra commencer par un encadré qui donne les formules (coordonnées de $\overrightarrow{AB}$, distance $AB$, coordonnées du milieu).
 
 ## Séances
 

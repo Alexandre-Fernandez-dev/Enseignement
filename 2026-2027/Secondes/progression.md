@@ -42,6 +42,7 @@ Dates = lundi de la semaine.
 - **Révision du 22/11/2026** : la fiche calcul 6 (racines carrées) se fait en deux séances qui se suivent, le 23/11 et le 30/11. La fiche « calculs en repère » passe au 07/12 (décision du 23/11).
 - **Révision du 23/11/2026 (progression du Drive)** : lundi 23/11, le cours IV a pris toute la séance ; l'exercice 7 passe en devoir. Jeudi 26/11 : correction de l'exercice 7, exercice 8, puis un des exercices 10 et 11. Fiche calcul 6, séance 1 faite (exercices 1 à 4 ; devoir : ex. 3 c, ex. 4 B et C). Fiches calcul (Drive) : calculs en repère le 07/12, révisions du devoir commun le 14/12, fonction carrée les 04/01, 11/01 et 18/01.
 - **Révision du 27/11/2026 (progression du Drive)** : contrôle mixte reporté au lundi 30/11 pour réviser (vendredi 27/11 : fin de l'exercice 10, révisions) et allégé (modélisation géométrique guidée). Le Ch4 est décalé d'une séance : du jeudi 03/12 au lundi 14/12 (cours 6, produit par un réel, le 14/12). La question flash sur la division posée passe au vendredi 04/12. AP : la fiche proportions niveau 2 s'est mal passée le 26/11 (élèves peu motivés, un peu perdus) : à retravailler.
+- **Révision du 01/12/2026 (progression du Drive)** : la fiche calcul du lundi 07/12 est remplacée par une séance différenciée sur la norme et la distance, qui introduit aussi le milieu ; « calculs en repère » passe au lundi 14/12, à la place des révisions du devoir commun. Nouvelle fiche d'exercices du Ch4 à rédiger (l'ancienne feuille n'est plus utilisée) : sélection d'exercices du manuel Sésamath dans `Ch 4 - Vecteurs partie 2/Exercices/Extraction_Sesamath.md`.
 - **À prévoir** : revoir comment obtenir l'écriture décimale d'une fraction en posant la division (ex. $\frac{2}{3}=0{,}666\ldots$), en question flash (calcul numérique, le vendredi 04/12). Les élèves ne savent pas le faire sans calculatrice : la question a été retirée de l'évaluation courte du 13/11.
 - **AP (révision du 18/11)** : le groupe 2 passe avant le groupe 3 pour les proportions : G2 le 19/11 et la semaine du 23/11 (fiches `AP/Niveau 2/Proportions 2/`, une par séance), puis G3 la semaine du 30/11.
 - **Devoirs communs** : lundi 14/12 et jeudi 17/12/2026, puis semaine du 03/05/2027.
@@ -81,8 +82,8 @@ Le développement et la factorisation avec les identités remarquables ont déj�
 | 16/11 | Modélisation : fiche calcul 5, ex. 3 à 5 | G2 : proportions niv. 2, séance 1 |
 | 23/11 | Racines carrées : fiche calcul 6, séance 1 (définition, produit, simplifier, réduire ; fait, devoir : ex. 3 c, ex. 4 B et C) | G2 : proportions niv. 2, séance 2 |
 | 30/11 | Racines carrées : fiche calcul 6, séance 2 (quotient, racine d'une somme) | G3 : proportions niv. 3 |
-| 07/12 | Calculs en repère (distances avec racines carrées, milieux) | Révisions du DC (volontaires) |
-| 14/12 | Révisions du devoir commun | G1 : proportions niv. 1 |
+| 07/12 | Séance différenciée (plan de travail) : norme, distance, nature d'un triangle ; introduction du milieu | Révisions du DC (volontaires) |
+| 14/12 | Calculs en repère (distances avec racines carrées, milieux) | G1 : proportions niv. 1 |
 | 04/01 | Fonction carrée, équations $x^2=a$ | G1 : proportions niv. 1 |
 | 11/01 | Fonction carrée, équations $x^2=a$ | *(ski)* |
 | 18/01 | Fonction carrée, équations $x^2=a$ | G2 : calculs en géométrie |

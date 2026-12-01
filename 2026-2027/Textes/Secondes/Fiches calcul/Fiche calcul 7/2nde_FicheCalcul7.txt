@@ -1,0 +1,272 @@
+% Source : 2026-2027/Secondes/Fiches calcul/Fiche calcul 7/2nde_FicheCalcul7.tex
+% --- Figures définies dans le préambule ---
+\newcommand\numb[1]{ 
+\begin{tikzpicture}[overlay,scale=.8]
+\draw[fill=couleur_numerotation,couleur_numerotation](-.4,-0.1)rectangle($(-0.4,.8)+(2em,0)$);
+\draw (-.4,.8) node[white,anchor=north west,inner sep=0.5pt]{\bfseries EX}; 
+\draw[line width=.05cm,couleur_numerotation,fill=white] (0,0)--(.5,.5)--(1,0)--(.5,-.5)--cycle;
+\draw (0.5,0) node[anchor=center,couleur_numerotation]{\large\bfseries#1};
+\end{tikzpicture}
+}
+
+\newcommand\theme[4]{
+\fancyhead[C]{
+\begin{tikzpicture}[y=0.80pt, x=0.80pt, yscale=-\globalscale, xscale=\globalscale,remember picture, overlay,transform canvas={xshift=-0.5\linewidth,yshift=2.7cm},fill=couleur_theme]
+\path[fill](523,1424)..controls(474,1413)and(404,1372)..(362,1333)..controls(322,1295)and(313,1272)..(331,1254)..controls(348,1236)and(369,1245)..(410,1283)..controls(458,1328)and(517,1356)..(575,1362)..controls(635,1368)and(646,1375)..(643,1404)..controls(641,1428)and(641,1428)..(596,1430)..controls(571,1431)and(538,1428)..(523,1424)--cycle;
+\path[fill](512,1272)..controls(490,1260)and(195,878)..(195,861)..controls(195,854)and(198,846)..(202,843)..controls(210,838)and(677,772)..(707,772)..controls(720,772)and(737,781)..(753,796)..controls(792,833)and(1057,1179)..(1057,1193)..controls(1057,1200)and(1053,1209)..(1048,1212)..controls(1038,1220)and(590,1283)..(551,1282)..controls(539,1282)and(521,1278)..(512,1272)--cycle;
+\path[fill](1061,1167)..controls(1050,1158)and(978,1068)..(900,967)..controls(792,829)and(756,777)..(753,756)--(748,729)--(724,745)..controls(704,759)and(660,767)..(456,794)..controls(322,813)and(207,825)..(200,822)..controls(193,820)and(187,812)..(187,804)..controls(188,797)and(229,688)..(279,563)..controls(349,390)and(376,331)..(391,320)..controls(406,309)and(462,299)..(649,273)..controls(780,254)and(897,240)..(907,241)..controls(918,243)and(927,249)..(928,256)..controls(930,264)and(912,315)..(889,372)..controls(866,429)and(848,476)..(849,477)..controls(851,479)and(872,432)..(897,373)..controls(936,276)and(942,266)..(960,266)..controls(975,266)and(999,292)..(1089,408)..controls(1281,654)and(1290,666)..(1290,691)..controls(1290,720)and(1104,1175)..(1090,1180)..controls(1085,1182)and (1071,1176)..(1061,1167)--cycle;
+\path[fill](1329,861)..controls(1316,848)and(1317,844)..(1339,788)..controls(1364,726)and(1367,654)..(1347,591)..controls(1330,539)and(1338,522)..(1375,526)..controls(1395,528)and(1400,533)..(1412,566)..controls(1432,624)and(1426,760)..(1401,821)..controls(1386,861)and(1380,866)..(1361,868)..controls(1348,870)and(1334,866)..(1329,861)--cycle;
+\path[fill](196,373)..controls(181,358)and(186,335)..(213,294)..controls(252,237)and(304,190)..(363,161)..controls(435,124)and(472,127)..(472,170)..controls(472,183)and(462,192)..(414,213)..controls(350,243)and(303,283)..(264,343)..controls(239,383)and(216,393)..(196,373)--cycle;
+\end{tikzpicture}
+\begin{tikzpicture}[line cap=round,line join=round,remember picture, overlay, shift={(current page.north west)},yshift=-8.5cm]
+\fill[fill=couleur_theme] (0,5) rectangle (21,6);
+\fill[fill=couleur_theme] (\xini,6)--(\xini+1.5,6)--(\xini+2.5,7)--(\xini+1.5,8)--(\xini,8)--(\xini+1,7)-- cycle;
+\fill[fill=couleur_theme] (\xini+2,6)--(\xini+2.5,6)--(\xini+3.5,7)--(\xini+2.5,8)--(\xini+2,8)--(\xini+3,7)-- cycle;  
+\fill[fill=couleur_theme] (\xini+3,6)--(\xini+3.5,6)--(\xini+4.5,7)--(\xini+3.5,8)--(\xini+3,8)--(\xini+4,7)-- cycle;   
+\node[color=white] at (10.5,5.5) {\LARGE \bfseries{ \MakeUppercase{#4}}};
+\end{tikzpicture}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east,inner sep=0pt] at ($(current page.north east)+(0,-.8cm)$) {};
+\node[anchor=west, fill=white, inner sep = 0pt] at ($(current page.north west)+(0.2,-2.3cm)$) {\footnotesize \bfseries{MathALÉA}};
+\end{tikzpicture}
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east,inner sep=0pt] at ($(current page.north east)+(0,-.8cm)$) {};
+\node[anchor=east, fill=white] at ($(current page.north east)+(-2,-1.5cm)$) {\Huge \textcolor{couleur_theme}{\bfseries{\#}} \bfseries{#2} \textcolor{couleur_theme}{\bfseries \MakeUppercase{#3}}};
+\end{tikzpicture}
+}
+\fancyfoot[R]{
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=south east] at ($(current page.south east)+(-2,0.25cm)$) {\scriptsize {\bfseries \href{https://coopmaths.fr/}{Coopmaths.fr} -- \href{http://creativecommons.fr/licences/}{CC-BY-SA}}};
+\end{tikzpicture}
+\begin{tikzpicture}[line cap=round,line join=round,remember picture, overlay,xscale=0.5,yscale=0.5, shift={(current page.south west)},xshift=35.7cm,yshift=-6cm]
+\fill[fill=couleur_theme] (\xini,6)--(\xini+1.5,6)--(\xini+2.5,7)--(\xini+1.5,8)--(\xini,8)--(\xini+1,7)-- cycle;
+\fill[fill=couleur_theme] (\xini+2,6)--(\xini+2.5,6)--(\xini+3.5,7)--(\xini+2.5,8)--(\xini+2,8)--(\xini+3,7)-- cycle;  
+\fill[fill=couleur_theme] (\xini+3,6)--(\xini+3.5,6)--(\xini+4.5,7)--(\xini+3.5,8)--(\xini+3,8)--(\xini+4,7)-- cycle;  
+\end{tikzpicture}
+}
+\fancyfoot[C]{}
+\colorlet{couleur_theme}{#1}
+\colorlet{couleur_numerotation}{couleur_theme}
+\def\iconeobjectif{icone-objectif-#1}
+\def\urliconeomethode{icone-methode-#1}
+}
+
+\newcommand*\tikzfootMA{
+\ifboolKV[Theme]{CANs}{
+\begin{tikzpicture}[remember picture,overlay,shift=(current page.north west)]
+\begin{scope}[x=\textwidth-\oddsidemargin,y=\textheight+5pt]
+\draw[correction,line width=4pt,dashed,dash pattern= on 10pt off 10pt,shift={(-\oddsidemargin,\topmargin)}] (0,0) rectangle (1,-1);
+\end{scope}
+\end{tikzpicture} 
+}{
+\ifboolKV[Theme]{Classiques}{
+\begin{tikzpicture}[remember picture,overlay,shift=(current page.south west)]
+\begin{scope}[x={(current page.south east)},y={(current page.north west)}]
+\draw[correction,line width=4pt,dashed,dash pattern= on 10pt off 10pt] ($(0,0)+(5mm,1cm)$) rectangle ($(1,1)+(-5mm,-1.75cm)$);
+\end{scope}
+\end{tikzpicture} 
+}{
+\begin{tikzpicture}[remember picture,overlay,shift=(current page.south west)]
+\begin{scope}[x={(current page.south east)},y={(current page.north west)}]
+\draw[correction,line width=4pt,dashed,dash pattern= on 10pt off 10pt] ($(0,0)+(5mm,1.5cm)$) rectangle ($(1,1)+(-5mm,-3.75cm)$);
+\end{scope}
+\end{tikzpicture} 
+}
+}
+}
+
+\newcommand\version[1]{
+\fancyhead[R]{
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east,inner sep=0pt] at ($(current page.north east)+(-.5,-.5cm)$) {\large \textcolor{couleur_theme}{\bfseries V#1}};
+\end{tikzpicture}
+}
+}
+
+% Quadrillage et axes communs aux figures des exercices 1 et 3 (à placer dans un tikzpicture)
+\newcommand{\grillerepere}{
+\draw[gray!40, very thin] (-2,-1) grid (4,6);
+\draw[->, thick] (-2,0) -- (4.4,0);
+\draw[->, thick] (0,-1) -- (0,6.4);
+\foreach \x in {-1,1,2,3} \node[below, font=\small] at (\x,0) {$\x$};
+\foreach \y in {1,2,3,4,5} \node[left, font=\small] at (0,\y) {$\y$};
+\node[below left, font=\small] at (0,0) {$0$};}
+
+% Triangle ABC des exercices 1 et 3
+\newcommand{\triangleABC}{
+\draw[thick] (1,5) -- (-1,1) -- (3,4) -- cycle;
+\foreach \p/\n/\pos in {{(1,5)}/A/above, {(-1,1)}/B/left, {(3,4)}/C/right}
+{\fill \p circle (2.2pt); \node[\pos] at \p {$\n$};}}
+% --- Fin des figures ---
+
+\flushbottom
+
+\setlength{\headwidth}{\textwidth}
+\fancyhf{}
+\fancyhead[L]{\textbf{Fiche calcul 7}}
+\fancyhead[C]{Distances et milieu dans un repère}
+\fancyhead[R]{Seconde}
+\fancyfoot[L]{A. Fernandez}
+\fancyfoot[R]{\thepage\ / \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+{\centering\Large\bfseries Fiche calcul 7 -- Distances, nature d'un triangle et milieu\par}
+
+{\centering\itshape Sur la table du professeur~: coups de pouce (numéros sous chaque exercice), corrigés, compas.\par}
+
+\tcbset{mathaleaexo/.style={unbreakable, top=1pt, bottom=0pt, before skip=6pt plus 12pt, after skip=1pt plus 6pt}}
+
+\titrepartie{Partie 1 -- Calcul de distances et nature d'un triangle}
+\begin{prop}{Rappels}
+Le plan est muni d'un repère orthonormé.
+
+\rub{Distance}$AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$, la norme du vecteur $\overrightarrow{AB}$.
+
+\rub{Triangle isocèle}Un triangle qui a deux côtés de même longueur est isocèle.
+
+\rub{Triangle rectangle}Si, dans un triangle $ABC$, $BC^2 = AB^2 + AC^2$, alors le triangle est rectangle en $A$ (réciproque du théorème de Pythagore).
+\end{prop}
+
+\begin{EXO}{}{environ 8 min, corrigé en classe}
+
+\begin{minipage}[t]{0.56\linewidth}
+
+On considère les points $A(1~;~5)$, $B(-1~;~1)$ et $C(3~;~4)$.
+\begin{enumerate}[itemsep=2pt]
+	\item Calculer les longueurs $AB$, $AC$ et $BC$.
+	\item Que peut-on dire du triangle $ABC$~? Justifier.
+\end{enumerate}
+
+Tu peux placer les points dans le repère ci-contre pour vérifier graphiquement tes résultats.
+\cdp{1, 2, 4}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+
+\begin{flushright}
+\begin{tikzpicture}[scale=0.75]
+\draw[gray!40, very thin] (-2,-1) grid (4,6);
+\draw[->, thick] (-2,0) -- (4.4,0);
+\draw[->, thick] (0,-1) -- (0,6.4);
+\foreach \x in {-1,1,2,3} \node[below, font=\small] at (\x,0) {$\x$};
+\foreach \y in {1,2,3,4,5} \node[left, font=\small] at (0,\y) {$\y$};
+\node[below left, font=\small] at (0,0) {$0$};
+
+\end{tikzpicture}
+\end{flushright}
+\end{minipage}
+\end{EXO}
+
+\begin{EXO}{}{environ 18 min}
+\textbf{Choisis ta version.} Les trois versions A, B et C ont le même objectif. Si l'exercice 1 t'a posé des difficultés, commence par la version A. Tu peux changer de version en cours de route.
+
+Quelle est la nature du triangle $ABC$~?
+\begin{tcbraster}[troisversions]
+\begin{vrs}[title={Version A {\normalfont\small -- guidée, entiers}}]{A}
+Points $A(1~;~1)$, $B(5~;~3)$ et $C(3~;~7)$.
+\begin{qvrs}
+	\item Calculer $AB^2$, $AC^2$ et $BC^2$.
+	\item Le triangle $ABC$ a-t-il deux côtés de même longueur~? Lesquels~?
+	\item Quel est le plus grand côté~? Comparer son carré à la somme des carrés des deux autres côtés.
+	\item En déduire la nature du triangle $ABC$.
+\end{qvrs}
+\cdp{1, 3, 4}
+\end{vrs}
+\begin{vrs}[title={Version B {\normalfont\small -- négatifs}}]{B}
+Points $A(-2~;~-3)$, $B(1~;~-2)$ et $C(2~;~-5)$.
+\begin{qvrs}
+	\item Calculer les longueurs $AB$, $AC$ et $BC$.
+	\item En déduire la nature du triangle $ABC$. Justifier.
+\end{qvrs}
+\cdp{1, 2, 3, 4}
+\end{vrs}
+\begin{vrs}[title={Version C {\normalfont\small -- fractions}}]{C}
+Points $A(2~;~3)$, $B\left(\dfrac12~;~1\right)$ et $C\left(-\dfrac32~;~\dfrac52\right)$.
+
+Répondre à la question en justifiant.
+\cdp{1, 2, 3, 4, 5}
+\end{vrs}
+\end{tcbraster}
+\end{EXO}
+
+\titrepartie{Partie 2 -- Distance et milieu}
+\begin{EXO}{}{environ 10 min, corrigé en classe}
+
+\begin{minipage}[t]{0.56\linewidth}
+
+On considère à nouveau les points $A(1~;~5)$, $B(-1~;~1)$ et $C(3~;~4)$.
+
+On cherche les coordonnées du milieu $M$ du segment $[BC]$.
+
+\textbf{Choisis ta version}, comme dans l'exercice 2.
+
+\begin{prop}{Rappel}
+La moyenne de deux nombres $a$ et $b$ est $\dfrac{a + b}{2}$.
+
+Notes $12$ et $15$~: $\dfrac{12 + 15}{2} = \dfrac{27}{2} = 13{,}5$.
+
+Nombres $-4$ et $2$~: $\dfrac{-4 + 2}{2} = \dfrac{-2}{2} = -1$.
+\end{prop}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+
+\begin{flushright}
+\begin{tikzpicture}[scale=0.8]
+\draw[gray!40, very thin] (-2,-1) grid (4,6);
+\draw[->, thick] (-2,0) -- (4.4,0);
+\draw[->, thick] (0,-1) -- (0,6.4);
+\foreach \x in {-1,1,2,3} \node[below, font=\small] at (\x,0) {$\x$};
+\foreach \y in {1,2,3,4,5} \node[left, font=\small] at (0,\y) {$\y$};
+\node[below left, font=\small] at (0,0) {$0$};
+\draw[thick] (1,5) -- (-1,1) -- (3,4) -- cycle;
+\foreach \p/\n/\pos in {{(1,5)}/A/above, {(-1,1)}/B/left, {(3,4)}/C/right}
+{\fill \p circle (2.2pt); \node[\pos] at \p {$\n$};}
+\end{tikzpicture}
+\end{flushright}
+\end{minipage}
+\begin{tcbraster}[troisversions, raster before skip=5pt]
+\begin{vrs}[title={Version A {\normalfont\small -- $M$ est donné}}]{A}
+On donne le point $M(1~;~2{,}5)$.
+\begin{qvrs}
+	\item Calculer les coordonnées de $\overrightarrow{BM}$ et de $\overrightarrow{MC}$. En déduire que $M$ est le milieu de $[BC]$, puis calculer $BM$.
+	\item Calculer la moyenne des abscisses de $B$ et de $C$, puis la moyenne de leurs ordonnées. Que remarque-t-on~?
+\end{qvrs}
+\cdp{1, 5, 7}
+\end{vrs}
+\begin{vrs}[title={Version B {\normalfont\small -- avec la figure}}]{B}
+\begin{qvrs}
+	\item Placer le milieu $M$ de $[BC]$ sur la figure et lire ses coordonnées.
+	\item Vérifier par le calcul que $M$ est bien le milieu de $[BC]$ (comparer $\overrightarrow{BM}$ et $\overrightarrow{MC}$), puis calculer $BM$.
+	\item Comment obtenir les coordonnées de $M$ à partir de celles de $B$ et de $C$~?
+\end{qvrs}
+\cdp{1, 5, 7}
+\end{vrs}
+\begin{vrs}[title={Version C {\normalfont\small -- par le calcul}}]{C}
+Trouver par un calcul, sans lire la figure, les coordonnées de $M$. Justifier, à l'aide de vecteurs, que c'est bien le milieu de $[BC]$, puis calculer $BM$.
+
+\textbf{Pour aller plus loin.} Calculer $MA$. Que remarque-t-on~? Pourquoi~?
+\cdp{1, 5, 7}
+\end{vrs}
+\end{tcbraster}
+\end{EXO}
+
+\begin{prop}{À retenir}
+\rub{Milieu}Le milieu $M$ d'un segment $[AB]$ a pour coordonnées~:
+\afaire[2.3em]{$M\left(\dfrac{x_A + x_B}{2}~;~\dfrac{y_A + y_B}{2}\right)$~: ce sont les moyennes des coordonnées de $A$ et de $B$.}
+\end{prop}
+
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=2mm, raster before skip=8pt, raster after skip=0pt, raster force size=false]
+\begin{partie}[add to width=4.5cm]{Exercice 4 -- Bonus, si tu as fini}{A}
+On considère les points $R(1~;~-1)$, $I(-2~;~0)$, $E(0~;~6)$ et $N(3~;~5)$.
+\begin{qvrs}
+	\item Montrer que $\overrightarrow{RI} = \overrightarrow{NE}$. Que peut-on en déduire pour le quadrilatère $RIEN$~?
+	\item Calculer $RI$, $IE$ et $RE$.
+	\item Quelle est la nature du quadrilatère $RIEN$~? Justifier.
+\end{qvrs}
+\end{partie}
+\begin{partie}[add to width=-4.5cm]{Défi}{C}
+Même question pour le quadrilatère $BANE$, avec $B(-1~;~6)$, $A(4~;~4)$, $N(2~;~-1)$ et $E(-3~;~1)$.
+\end{partie}
+\end{tcbraster}
+\cdp{1, 2, 4, 6}
+
+\raggedbottom
