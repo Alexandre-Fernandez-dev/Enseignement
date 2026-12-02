@@ -6,11 +6,13 @@
 \draw[gray!50, thin, step=1] (#2,#4) grid (#3,#5);
 \draw[->] (#2,0) -- (#3+0.4,0);
 \draw[->] (0,#4) -- (0,#5+0.4);
-\foreach \x in {#2,...,#3} {\ifnum\x=0\else\ifnum\x=1\else\node[below] at (\x,0) {\tiny $\x$};\fi\fi}
+\foreach \x in {#2,...,#3} {\ifnum\x=0\else\ifnum\x=1\else\ifnum\x=-1\ifdim#1pt<0.6pt\else\node[below] at (\x,0) {\tiny $\x$};\fi\else\node[below] at (\x,0) {\tiny $\x$};\fi\fi\fi}
 \foreach \y in {#4,...,#5} {\ifnum\y=0\else\ifnum\y=1\else\node[left] at (0,\y) {\tiny $\y$};\fi\fi}
-\draw[-{Stealth[length=1.8mm, width=1.6mm]}, line width=1.2pt] (0,0) -- (1,0) node[midway, below=4pt, inner sep=0.5pt, fill=white, fill opacity=0.8, text opacity=1] {\scriptsize $\vec\imath$};
-\draw[-{Stealth[length=1.8mm, width=1.6mm]}, line width=1.2pt] (0,0) -- (0,1) node[midway, left=4pt, inner sep=0.5pt, fill=white, fill opacity=0.8, text opacity=1] {\scriptsize $\vec\jmath$};
-\node[below left, inner sep=1.5pt] at (0,0) {\tiny $O$};
+\draw[-{Stealth[length=1.8mm, width=1.6mm]}, line width=1.2pt] (0,0) -- (1,0);
+\draw[-{Stealth[length=1.8mm, width=1.6mm]}, line width=1.2pt] (0,0) -- (0,1);
+\node[anchor=north, inner sep=0pt] at ([yshift=-2.5pt]0.5,0) {\footnotesize $\vec\imath$};
+\node[anchor=south east, inner sep=0pt] at ([xshift=-4.5pt, yshift=2pt]0,0) {\footnotesize $\vec\jmath$};
+\node[anchor=north east, inner sep=0pt] at ([xshift=-2pt, yshift=-2pt]0,0) {\footnotesize $O$};
 \end{tikzpicture}
 }
 
@@ -45,9 +47,9 @@ Dans tous les exercices, le plan est muni d'un repère orthonormé $(O~;~\vec\im
 \draw[gray!50, thin, step=1] (-5,-5) grid (6,5);
 \draw[->] (-5,0) -- (6.4,0);
 \draw[->] (0,-5) -- (0,5.4);
-\draw[-{Stealth[length=2mm, width=1.8mm]}, line width=1.3pt] (0,0) -- (1,0) node[midway, below=4pt, inner sep=0.5pt, fill=white, fill opacity=0.8, text opacity=1] {\small $\vec\imath$};
-\draw[-{Stealth[length=2mm, width=1.8mm]}, line width=1.3pt] (0,0) -- (0,1) node[midway, left=4pt, inner sep=0.5pt, fill=white, fill opacity=0.8, text opacity=1] {\small $\vec\jmath$};
-\node[below left] at (0,0) {\scriptsize $O$};
+\draw[-{Stealth[length=2mm, width=1.8mm]}, line width=1.3pt] (0,0) -- (1,0) node[midway, below=4pt, inner sep=0.5pt, fill=white, fill opacity=0.8, text opacity=1] {\normalsize $\vec\imath$};
+\draw[-{Stealth[length=2mm, width=1.8mm]}, line width=1.3pt] (0,0) -- (0,1) node[midway, left=4pt, inner sep=0.5pt, fill=white, fill opacity=0.8, text opacity=1] {\normalsize $\vec\jmath$};
+\node[below left] at (0,0) {\normalsize $O$};
 \draw[thick, ->] (-4,3) -- (-1,4) node[midway, above] {$\vec u$};
 \draw[thick, ->] (1,4) -- (1,1) node[midway, left] {$\vec v$};
 \draw[thick, ->] (-4,-1) -- (-2,-4) node[midway, left] {$\vec w$};
