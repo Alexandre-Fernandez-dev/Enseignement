@@ -9,9 +9,11 @@ Contenu :
   formule de f avec les valeurs des curseurs (mise à jour quand on les déplace) ;
 - une case à cocher « Afficher la forme développée » (décochée au départ) qui
   affiche « f(x) = ax² + bx + c » et la forme développée avec ses coefficients ;
-- les points du tableau de valeurs du dauphin (liste T) ;
-- g : la forme développée a x² + b x + c, calculée à partir des curseurs
-  (la vue Algèbre affiche ses coefficients) ;
+- les points du tableau de valeurs (liste T) : un point par valeur entière de x
+  entre les deux racines ; ils suivent la courbe quand on déplace les curseurs ;
+- b et c_0 : coefficients de la forme développée, calculés à partir des curseurs
+  (b = -a (x_1 + x_2), c_0 = a x_1 x_2), et g(x) = a x² + b x + c_0, la forme
+  développée réduite (courbe masquée, elle est confondue avec celle de f) ;
 - masqués au départ (à afficher dans la vue Algèbre pour la séance 5) :
   le curseur c et la parabole h(x) = a x² + c.
 
@@ -29,6 +31,16 @@ def curseur(nom, val, mn, mx, pas, y, visible=True):
 	<objColor r="0" g="0" b="0" alpha="0.1"/>
 	<layer val="0"/>
 	<labelMode val="1"/>
+</element>
+"""
+
+def nombre(nom, exp):
+    return f"""<expression label="{nom}" exp="{exp}"/>
+<element type="numeric" label="{nom}">
+	<show object="false" label="true"/>
+	<objColor r="0" g="0" b="0" alpha="0.1"/>
+	<layer val="0"/>
+	<labelMode val="0"/>
 </element>
 """
 
@@ -97,7 +109,7 @@ construction = (
     + texte("texte2", "&quot;f(x) = &quot; + FormulaText(f)", 285, rgb=(21, 101, 192), latex=True)
     + point("R_1", "(x_1, 0)", (211, 47, 47))
     + point("R_2", "(x_2, 0)", (211, 47, 47))
-    + """<expression label="T" exp="{(1, 0), (2, 1.5), (3, 2), (4, 1.5), (5, 0)}" type="list"/>
+    + """<expression label="T" exp="Sequence((k, f(k)), k, Min(x_1, x_2), Max(x_1, x_2))" type="list"/>
 <element type="list" label="T">
 	<show object="true" label="false"/>
 	<objColor r="230" g="120" b="0" alpha="0"/>
@@ -108,7 +120,9 @@ construction = (
 	<pointStyle val="0"/>
 </element>
 """
-    + fonction("g", "g(x) = a * x^(2) - a * (x_1 + x_2) * x + a * x_1 * x_2", (0, 0, 0), visible=False)
+    + nombre("b", "-a * (x_1 + x_2)")
+    + nombre("c_0", "a * x_1 * x_2")
+    + fonction("g", "g(x) = a * x^(2) + b * x + c_0", (0, 0, 0), visible=False)
     + fonction("h", "h(x) = a * x^(2) + c", (0, 140, 70), visible=False)
     + case("dev", "Afficher la forme développée", 350)
     + texte("texte3", "&quot;Forme développée : f(x) = a x² + b x + c&quot;", 410, condition="dev")

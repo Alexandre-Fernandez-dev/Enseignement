@@ -6,13 +6,12 @@
 %\usepackage[T1]{fontenc}
 %\usepackage[utf8]{inputenc}
 
-% ---------- Mise en page ----------
-\usepackage[margin=2.2cm]{geometry}
+% ---------- Mise en page (même style que les fiches calcul de Seconde) ----------
+\usepackage[left=1.2cm, right=1.2cm, top=2cm, bottom=2cm, headsep=0.3cm, footskip=0.8cm]{geometry}
 \usepackage{array,booktabs,tabularx}
 \usepackage{amsmath,amssymb}
 \usepackage{xcolor}
-\usepackage{tcolorbox}
-\tcbuselibrary{skins,breakable}
+\usepackage[most]{tcolorbox}
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{tikz}
@@ -27,52 +26,32 @@
 \graphicspath{ {../../Images/} }
 \input{def.tex}
 
-% ---------- Couleurs ----------
-\definecolor{bleuF}{RGB}{47,87,163}   
-\definecolor{orH}{RGB}{242,170,60}    
-\definecolor{cadre}{RGB}{47,87,163}
+% ---------- Encadrés : fond gris clair et filet à gauche (impression en noir et blanc) ----------
+\newtcolorbox{prop}[1]{enhanced, colback=gray!7, colframe=gray!7, colbacktitle=gray!7, coltitle=black, boxrule=0pt, arc=0pt, borderline west={2.5pt}{0pt}{black!60}, title={#1}, fonttitle=\bfseries\large, titlerule=0pt, toptitle=4pt, bottomtitle=0pt, lefttitle=10pt, left=10pt, right=8pt, top=3pt, bottom=5pt, before skip=8pt plus 12pt, after skip=3pt plus 6pt}
+\newenvironment{bilan}{\begin{prop}{Bilan}}{\end{prop}}
+% Énoncé : même encadré, sans titre
+\newtcolorbox{enonce}{enhanced, colback=gray!7, colframe=gray!7, boxrule=0pt, arc=0pt, borderline west={2.5pt}{0pt}{black!60}, left=10pt, right=8pt, top=5pt, bottom=5pt, before skip=6pt, after skip=8pt}
 
-% ---------- Boîtes ----------
-\newtcolorbox{objectif}{
-  colback=bleuF!6, colframe=cadre, boxrule=0.6pt, arc=2pt,
-  left=6pt, right=6pt, top=4pt, bottom=4pt,
-  title={\textbf{Objectif}}, fonttitle=\bfseries,
-  coltitle=cadre, colbacktitle=bleuF!12
-}
-\newtcolorbox{bilan}{
-  colback=orH!8, colframe=cadre, boxrule=0.6pt, arc=2pt,
-  left=6pt, right=6pt, top=4pt, bottom=4pt,
-  title={\textbf{Bilan}}, fonttitle=\bfseries,
-  coltitle=cadre, colbacktitle=orH!20,
-  breakable
-}
-\newtcolorbox{correctionbox}{
-  colback=green!5, colframe=green!40!black, boxrule=0.6pt, arc=2pt,
-  left=6pt, right=6pt, top=4pt, bottom=4pt,
-  breakable
-}
-
-% \checkmark symbol fallback (amssymb provides \checkmark)
-
-% ---------- Ligne de réponse pointillée ----------
-\newcommand{\reponse}[1]{%
-  \par\vspace{2mm}
-  \foreach \i in {1,...,#1}{\rule{0pt}{0pt}\dotfill\\[3mm]}%
-}
+% ---------- Zone de réponse (comme dans les fiches calcul) ----------
+% \zone{hauteur} : cadre en tirets gris, vide, de la largeur de la ligne
+\newlength{\zonew}
+\newcommand{\zone}[1]{\par\smallskip\noindent\setlength{\zonew}{\linewidth}%
+\begin{tikzpicture}
+	\path[use as bounding box] (0,0) rectangle (\zonew,-#1);
+	\draw[gray!70, line width=0.5pt, dash pattern=on 3pt off 2pt] (0.25pt,-0.25pt) rectangle (\zonew-0.25pt,-#1+0.25pt);
+\end{tikzpicture}\par\smallskip}
 
 \begin{document}
 
-
 \pagestyle{fancy}
-
-\fancyhf{} % clear existing header/footer entries
-\fancyhead[R]{ {\small \Niveau}}
-\fancyhead[L]{ {\small \ChapitreCourt}}
-\fancyhead[C]{ {\small \Document}}
-%\fancyhead[R]{\large \textbf{\textbf{\Document\ (B) -- 1h}}}
-\fancyfoot[L]{ A. Fernandez }
-\fancyfoot[R]{{\small \thepage\  / \pageref{LastPage}}}
-
+\setlength{\headwidth}{\textwidth}
+\fancyhf{}
+\fancyhead[L]{\textbf{\Document}}
+\fancyhead[C]{\ChapitreCourt}
+\fancyhead[R]{\Niveau}
+\fancyfoot[L]{A. Fernandez}
+\fancyfoot[R]{\thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
 
 % ---------- Dessins : dauphin et poisson ----------
 % \dauphin{x}{y}{angle}{échelle} : dauphin stylisé, le point (x ; y) est à la base de la queue
@@ -105,12 +84,12 @@
 \setlength{\parindent}{0pt}
 \newcommand{\trou}[1]{\underline{\hspace{#1}}}
 
-\begin{objectif}
-Découvrir une fonction du second degré donnée sous forme factorisée : ses racines et sa courbe, la parabole.
-\end{objectif}
+{\centering\Large\bfseries Activité 1 -- Le saut du dauphin\par}
+\vspace{3pt}
+{\centering\itshape Objectif~: découvrir une fonction du second degré donnée sous forme factorisée, ses racines et sa courbe, la parabole.\par}
+\vspace{6pt plus 6pt}
 
-\section*{Le saut du dauphin}
-
+\begin{enonce}
 Dans un bassin, à l'instant $t = 0$, un soigneur lance un poisson. Le dauphin sort de l'eau $1$ seconde plus tard. Il attrape le poisson à l'instant $t = 2$ secondes, à une hauteur de $1{,}5$ mètre, puis replonge dans l'eau à l'instant $t = 5$ secondes.
 
 \begin{center}
@@ -142,17 +121,18 @@ On note $f(t)$ la hauteur du dauphin, en mètres, au-dessus de l'eau à l'instan
 On modélise la trajectoire par une fonction de la forme
 \[ f(t) = a\,(t - t_1)(t - t_2), \]
 où $a$, $t_1$ et $t_2$ sont des nombres à déterminer, avec $a \neq 0$.
+\end{enonce}
 
 \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.3em]
 \item À quels instants le dauphin est-il au niveau de l'eau~? Que vaut alors $f(t)$~?
-\reponse{1}
+\zone{1.9cm}
 
 \item Que vaut $f(t_1)$~? Et $f(t_2)$~? En déduire les valeurs de $t_1$ et $t_2$, puis compléter :
 \[ f(t) = a\,(t - \trou{1cm})(t - \trou{1cm}). \]
-\reponse{1}
+\zone{2.8cm}
 
 \item Le dauphin est à $1{,}5$ m de hauteur à l'instant $t = 2$ : on a donc $f(2) = 1{,}5$. En déduire la valeur de $a$.
-\reponse{2}
+\zone{3.7cm}
 
 \newpage
 \item On admet que $f(t) = -0{,}5\,(t - 1)(t - 5)$.
@@ -186,14 +166,22 @@ $f(t)$ & & & & & \\
 \end{center}
 
 \item Développer l'expression $f(t) = -0{,}5\,(t - 1)(t - 5)$.
-\reponse{2}
+\zone{4cm}
 \end{enumerate}
 
 \begin{bilan}
-\begin{itemize}[leftmargin=1.2em]
-\item Une fonction de la forme $f(x) = a\,(x - x_1)(x - x_2)$, avec $a \neq 0$, est une fonction du second degré écrite sous \textbf{forme factorisée}. Sa courbe est une \trou{2.5cm}.
-\item Les nombres $x_1$ et $x_2$ sont les \textbf{racines} de $f$ : ce sont les solutions de l'équation \mbox{$f(x) = \trou{1cm}$}.
-\item En développant, on obtient la \textbf{forme développée} $f(x) = ax^2 + bx + c$. Pour le dauphin : $a = \trou{1.2cm}$, $b = \trou{1.2cm}$ et $c = \trou{1.2cm}$. Le coefficient $a$ est le même dans les deux formes.
+\begin{itemize}[leftmargin=1.2em, itemsep=8pt, topsep=4pt]
+\item Une fonction de la forme $f(x) = a\,(x - x_1)(x - x_2)$, avec $a \neq 0$, est une fonction du second degré écrite sous \textbf{forme factorisée}.
+
+Sa courbe est une \trou{2.5cm}.
+\item Les nombres $x_1$ et $x_2$ sont les \textbf{racines} de $f$.
+
+Ce sont les solutions de l'équation \mbox{$f(x) = \trou{1cm}$}.
+\item En développant, on obtient la \textbf{forme développée} $f(x) = ax^2 + bx + c$.
+
+Pour le dauphin : $a = \trou{1.2cm}$, $b = \trou{1.2cm}$ et $c = \trou{1.2cm}$.
+
+Le coefficient $a$ est le même dans les deux formes.
 \end{itemize}
 \end{bilan}
 

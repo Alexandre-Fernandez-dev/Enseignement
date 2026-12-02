@@ -59,12 +59,12 @@ Pour un nouveau dossier de document, il faut créer ce `def.tex`. Le document lu
 
 - **XeLaTeX** (le préambule charge `fontspec`) : `latexmk -xelatex fichier.tex`, lancé **dans le dossier du fichier** (les chemins `def.tex` et `graphicspath` sont relatifs).
 - `compile.sh fichier.tex` (recette LaTeX Workshop par défaut) produit les versions prof et élève. Les fichiers auxiliaires vont dans le sous-dossier `.build/` (option `-auxdir=.build`). Seul le `.synctex.gz` reste à côté du PDF.
-- Les fichiers auxiliaires sont ignorés par git. Les PDF sont versionnés.
+- Les fichiers auxiliaires sont ignorés par git. Les PDF et les fichiers GeoGebra (`.ggb`) sont versionnés.
 - Après une modification, recompiler pour vérifier qu'il n'y a pas d'erreur.
 
 ## Diffusion des PDF (Drive, clé USB, tableau)
 
-- **Drive** : le hook `scripts/hooks/post-commit` (versionné, installé par `git config core.hooksPath scripts/hooks`) met à chaque commit `Drive:Enseignement/2026-2027/PDF Lycée` en **miroir** des PDF de `2026-2027/` (`rclone sync`, en arrière-plan, une synchronisation à la fois) : un PDF supprimé ou renommé dans le dépôt disparaît aussi du Drive. Journal : `.git/rclone-sync.log`. Un fichier en double sur le Drive (« Duplicate object found » dans le journal) n'est plus mis à jour : le signaler à l'enseignant.
+- **Drive** : le hook `scripts/hooks/post-commit` (versionné, installé par `git config core.hooksPath scripts/hooks`) met à chaque commit `Drive:Enseignement/2026-2027/PDF Lycée` en **miroir** des PDF et des fichiers GeoGebra (`*.ggb`) de `2026-2027/` (`rclone sync`, en arrière-plan, une synchronisation à la fois) : un fichier supprimé ou renommé dans le dépôt disparaît aussi du Drive. Journal : `.git/rclone-sync.log`. Un fichier en double sur le Drive (« Duplicate object found » dans le journal) n'est plus mis à jour : le signaler à l'enseignant.
 - **Clé USB** (pour l'écran Vivitek NovoTouch de la classe) : lancer à la main `scripts/sync-cle.sh` quand la clé `AFERNANDEZ` est branchée, ou la tâche VS Code « Synchroniser la clé ». L'option `--dry-run` (tâche « simulation ») montre ce qui serait fait.
   - La clé reçoit un miroir exact des PDF de `2026-2027/` dans `PDF Lycée/` à la racine de la clé (mêmes sous-dossiers que le Drive). Puis chaque PDF reçoit un `.iwb` à côté de lui, généré s'il manque ou s'il est plus ancien que le PDF.
   - Fichiers jamais supprimés par le miroir : `*.iwb` (sauf ceux dont le PDF a disparu), `*.enb` (annotations créées par le tableau), `*_Annote.pdf`. Tout le reste (ex. `.ubz`) est supprimé.
