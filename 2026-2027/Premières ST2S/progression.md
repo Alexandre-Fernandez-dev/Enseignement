@@ -16,9 +16,9 @@ Horaire : 3 h/semaine en classe entière (jeudi 1 h, vendredi 2 h). Dates = lund
 | 3 | Fonctions affines | 05/10 → 16/10 puis 02/11 → 13/11 | 2 sem. + 6 séances | Commencé le 16/10 (parties 1 et 2, exercices 1 et 2). Reprise après la Toussaint jusqu'au vendredi 13/11 ; jeudi 12/11 : séance d'exercices raccourcie ; exercice 11 en devoir maison pour le 26/11 |
 | — | *Vacances de la Toussaint* | 19/10 → 30/10 | | |
 | 4 | Généralités sur les suites | 16/11 → 10/12 | 7 séances + contrôle mixte | Du jeudi 19/11 au vendredi 27/11 ; révisions le vendredi 04/12 (début d'heure) ; contrôle mixte (fonctions affines et suites) le jeudi 10/12. Tableur et Python reportés au chapitre 7 |
-| 5 | Fonctions du second degré | 04/12 → 18/12 | 7 séances (contrôle en janvier) | Synthèse en devoir. Second degré uniquement : les fonctions de degré 3 ont été retirées du programme (aménagement 2025) ; le degré 3 ne revient qu'avec la dérivation |
+| 5 | Fonctions du second degré | 04/12 → 18/12 | 7 séances, dont un formatif de 15 min (jeudi 17/12) ; retour sur les devoirs (15 min) et sommatif court (35 min) le jeudi 07/01 | Synthèse en devoir pendant les vacances, corrigé mis en ligne. Second degré uniquement : les fonctions de degré 3 ont été retirées du programme (aménagement 2025) ; le degré 3 ne revient qu'avec la dérivation |
 | — | *Vacances de Noël* | 21/12 → 01/01 | | |
-| 6 | Arbres de probabilités, épreuve de Bernoulli | 04/01 → 22/01 | 3 sem. | Ajouter l'indépendance et la formule des probabilités totales |
+| 6 | Arbres de probabilités, épreuve de Bernoulli | 08/01 → 22/01 | 3 sem. moins une séance (sommatif du Ch5 le jeudi 07/01) | Ajouter l'indépendance et la formule des probabilités totales |
 | 7 | Suites arithmétiques et géométriques | 25/01 → 26/02 | 3 sem. (à cheval sur les vacances d'hiver) | Ajouter la forme explicite ; tableur et Python (y compris la partie 5 du cours du chapitre 4, reportée) |
 | — | *Vacances d'hiver* | 08/02 → 19/02 | | |
 | 8 | Dérivation locale, tangente, dérivées usuelles | 01/03 → 19/03 | 3 sem. | Lien avec les sécantes (GeoGebra) |

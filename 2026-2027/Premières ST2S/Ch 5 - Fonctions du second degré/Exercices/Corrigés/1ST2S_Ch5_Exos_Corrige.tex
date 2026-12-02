@@ -1,0 +1,476 @@
+%LTeX: language=fr-FR
+% Corrigé (version prof) de la feuille d'exercices du Ch5 : ../1ST2S_Ch5_Exos.tex.
+% Même style que le corrigé de la feuille du Ch4 de Seconde (2nde_Ch4_Exos_Corrige.tex) :
+% cadre par exercice, une partie par page, résultats surlignés en gris, calculs sur leur propre ligne,
+% figures refaites avec la solution. Aéré pour être projeté ; le corrigé des ex. 14 et 19 est mis en ligne
+% pendant les vacances de Noël.
+\documentclass[a4paper,11pt]{article}
+
+% ---------- Préambule (repris de 2nde_Ch4_Exos_Corrige.tex) ----------
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{tkz-tab}
+\usepackage{tasks}
+\usetikzlibrary{arrows.meta}
+\usepackage[margin=1.4cm, top=1.7cm, bottom=1.5cm]{geometry}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage{currfile}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\settasks{label=\alph*., after-item-skip=10pt, before-skip=6pt, after-skip=6pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=12pt, topsep=8pt}
+
+\pagestyle{empty}
+\input{def.tex}
+
+% Environnement "exercice" : \begin{exercice}{<numéro>} ... \end{exercice}
+% Exercice dans un cadre titré (gris clair, impression en noir et blanc).
+\newtcolorbox{exobox}[1]{enhanced, unbreakable, before upper=\raggedright, colback=white, colframe=gray!45, boxrule=0.5pt, arc=1mm, left=2mm, right=2mm, top=3mm, bottom=3mm, title={Exercice #1}, fonttitle=\bfseries, coltitle=black, colbacktitle=gray!12, toptitle=0.8mm, bottomtitle=0.8mm, before skip=0pt, after skip=0pt}
+\newenvironment{exercice}[1]{%
+  \par\ifapressection\vspace{6pt}\global\apressectionfalse\else\vspace{10pt plus 18pt}\fi
+  \begin{exobox}{#1}%
+}{%
+  \end{exobox}\par
+}
+\newif\ifpremieresection \premieresectiontrue
+\newif\ifapressection \apressectionfalse
+\newcommand{\partie}[1]{\par\Needspace{12\baselineskip}\ifpremieresection\vspace{8pt}\global\premieresectionfalse\else\vspace{16pt plus 48pt}\fi\global\apressectiontrue\noindent{\large\textbf{#1}}\par\smallskip\hrule\par}
+
+% Texte à gauche, figure à droite : \cote{largeur du texte}{texte}{figure}
+\newcommand{\cote}[3]{%
+  \begin{minipage}[t]{#1\linewidth}#2\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr0.98\linewidth-#1\linewidth\relax}\vspace{-0.8em}\centering#3\end{minipage}\par}
+
+% Axes et graduations d'un repère (dans un tikzpicture) :
+% \axes{xmin}{xmax}{ymin}{ymax}{graduations x}{graduations y}
+\newcommand{\axes}[6]{%
+  \draw[->] (#1,0) -- (#2,0);
+  \draw[->] (0,#3) -- (0,#4);
+  \foreach \x in {#5} {\draw (\x,0) ++(0,-2pt) -- ++(0,4pt); \node[below, font=\scriptsize] at (\x,0) {$\x$};}
+  \foreach \y in {#6} {\draw (0,\y) ++(-2pt,0) -- ++(4pt,0); \node[left, font=\scriptsize] at (0,\y) {$\y$};}
+  \node[below left, font=\scriptsize] at (0,0) {$0$};
+}
+
+% ---------- Corrigé ----------
+% Aéré pour être projeté : interligne plus grand, fractions en grand, pas de contrainte de pages
+\linespread{1.3}
+\colorlet{surlignage}{gray!25}
+\newcommand{\res}[1]{{\setlength{\fboxsep}{1.2pt}\colorbox{surlignage}{$\boldsymbol{#1}$}}}
+% Ligne de calcul, en retrait, avec les fractions en grand
+\newcommand{\cl}[1]{\par\smallskip\hspace*{1.5em}$\displaystyle #1$\par\smallskip}
+\newcommand{\pnt}[3]{\fill (#1) circle (2.2pt); \node[#2] at (#1) {$#3$};}
+
+\begin{document}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{ {\Niveau}}
+\fancyhead[C]{ {\Chapitre}}
+\fancyhead[R]{ {\Document}}
+\fancyfoot[L]{ A. Fernandez }
+\fancyfoot[R]{{\thepage\  / \pageref{LastPage}}}
+
+\begin{center}
+{\Large\textbf{Fonctions du second degré -- Corrigé des exercices}}
+\end{center}
+\textbf{Rappels utilisés}
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+  \item Les racines de $f(x) = a\,(x - x_1)(x - x_2)$ sont $x_1$ et $x_2$. Si $x_1$ et $x_2$ sont deux racines de $ax^2 + bx + c$, alors $ax^2 + bx + c = a\,(x - x_1)(x - x_2)$.
+  \item $a\,(x - x_1)(x - x_2)$ est du signe de $a$ à l'extérieur des racines, du signe contraire entre elles.
+  \item Axe de symétrie : $x = \dfrac{x_1 + x_2}{2}$ (forme factorisée) ; pour $ax^2 + bx + c$, on résout $f(x) = c$. Si $a > 0$ : minimum ; si $a < 0$ : maximum.
+\end{itemize}
+
+% =====================================================
+\partie{Forme factorisée : racines et signe}
+
+\begin{exercice}{1}
+\begin{tasks}(2)
+  \task $f(x) = -3(x - 1)(x + 2)$ : racines $\res{1}$ et $\res{-2}$.
+  \task $g(x) = 2(x - 4)(x + 6)$ : racines $\res{4}$ et $\res{-6}$.
+  \task $h(x) = 5(x - 0)(x - 3)$ : racines $\res{0}$ et $\res{3}$.
+  \task $k(t) = -(t + 1)(t - 7)$ : racines $\res{-1}$ et $\res{7}$.
+\end{tasks}
+Pour $x + 2 = x - (-2)$ : la racine est $-2$, et non $2$.
+\end{exercice}
+
+\begin{exercice}{2}
+\cote{0.55}{%
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item La courbe coupe l'axe des abscisses en $-1$ et $3$ : $\res{x_1 = -1}$ et $\res{x_2 = 3}$.
+  \item Le point de la courbe d'abscisse $1$ (le sommet) a pour ordonnée $8$ : $\res{f(1) = 8}$.
+  \item $f(x) = a\,(x + 1)(x - 3)$, donc
+  \cl{f(1) = a \times (1 + 1) \times (1 - 3) = -4a}
+  $-4a = 8$, donc $\res{a = -2}$.
+  \item $\res{f(x) = -2(x + 1)(x - 3)}$.
+\end{enumerate}}{%
+\begin{tikzpicture}[x=0.75cm, y=0.32cm, >={Latex[length=1.5mm]}]
+  \draw[gray!45, very thin, xstep=1, ystep=1] (-2,-4) grid (4,9);
+  \axes{-2}{4.4}{-4}{9.6}{-1,1,2,3}{-2,2,4,6,8}
+  \draw[thick, domain=-1.4:3.4, samples=60] plot (\x,{-2*(\x+1)*(\x-3)});
+  \draw[densely dashed] (1,0) -- (1,8) -- (0,8);
+  \pnt{-1,0}{below left}{x_1}
+  \pnt{3,0}{below right}{x_2}
+  \pnt{1,8}{above right}{}
+\end{tikzpicture}}
+\end{exercice}
+
+\begin{exercice}{3}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item Racines de $g$ : $-4$ et $-1$. Une ligne par facteur :
+
+  \begin{tikzpicture}
+    \tkzTabInit[lgt=1.8,espcl=2.2]{$x$/0.8,$2$/0.8,$x + 4$/0.8,$x + 1$/0.8,$g(x)$/0.8}{$-\infty$,$-4$,$-1$,$+\infty$}
+    \tkzTabLine{,+,t,+,t,+,}
+    \tkzTabLine{,-,z,+,t,+,}
+    \tkzTabLine{,-,t,-,z,+,}
+    \tkzTabLine{,+,z,-,z,+,}
+  \end{tikzpicture}
+
+  On retrouve la règle : $a = 2 > 0$, donc $g(x)$ est positif à l'extérieur des racines.
+  \item \begin{enumerate}[label=\alph*.]
+    \item Racines de $h$ : $1$ et $3$ ; $a = -3 < 0$.
+
+    \begin{tikzpicture}
+      \tkzTabInit[lgt=1.8,espcl=2.2]{$x$/0.8,$-3$/0.8,$x - 1$/0.8,$x - 3$/0.8,$h(x)$/0.8}{$-\infty$,$1$,$3$,$+\infty$}
+      \tkzTabLine{,-,t,-,t,-,}
+      \tkzTabLine{,-,z,+,t,+,}
+      \tkzTabLine{,-,t,-,z,+,}
+      \tkzTabLine{,-,z,+,z,-,}
+    \end{tikzpicture}
+    \item $h(x) < 0$ sur la dernière ligne, aux endroits marqués $-$ (racines exclues) :
+    \cl{S = \res{\left]-\infty~;~1\right[ \cup \left]3~;~+\infty\right[}}
+  \end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{4 (pour aller plus loin)}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item Les racines sont $-5$ et $2$ : $B(x) = a\,(x + 5)(x - 2)$. $B(x)$ est négatif à l'extérieur des racines, donc $a < 0$. Par exemple : $\res{B(x) = -(x + 5)(x - 2)}$.
+  \item $B(0) = a \times (0 + 5) \times (0 - 2) = -10a$. On résout $-10a = 10$ : $a = -1$.
+  \cl{\res{B(x) = -(x + 5)(x - 2)}}
+\end{enumerate}
+\end{exercice}
+
+% =====================================================
+\pagebreak
+\partie{La parabole : allure, axe de symétrie, sommet, variations}
+
+\begin{exercice}{5}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item Racines : $\res{-1}$ et $\res{3}$.
+  \item L'axe passe au milieu des racines :
+  \cl{x = \frac{-1 + 3}{2} = 1 \qquad \text{axe : } \res{x = 1}}
+  \item $a = 2 > 0$ : la parabole est tournée vers le haut, $f$ admet un \textbf{minimum}, atteint en $\res{1}$.
+  \item $f(1) = 2 \times (1 + 1) \times (1 - 3) = 2 \times 2 \times (-2) = \res{-8}$.
+  \item Tableau de variations~:
+
+  \begin{tikzpicture}
+    \tkzTabInit[lgt=1.2,espcl=2.4]{$x$/0.8,$f$/1.4}{$-\infty$,$1$,$+\infty$}
+    \tkzTabVar{+/ ,-/$-8$,+/ }
+  \end{tikzpicture}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{6}
+\cote{0.55}{%
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item Racines : $\res{-1}$ et $\res{5}$. Axe : $x = \dfrac{-1 + 5}{2} = 2$.
+  \cl{f(2) = -(2 + 1)(2 - 5) = -3 \times (-3) = 9}
+  Sommet $\res{S(2~;~9)}$ ; $a = -1 < 0$ : c'est un \textbf{maximum}.
+  \item $a < 0$ : $f(x)$ est négatif à l'extérieur des racines.
+
+  \begin{tikzpicture}
+    \tkzTabInit[lgt=1.2,espcl=1.6]{$x$/0.8,$f(x)$/0.8}{$-\infty$,$-1$,$5$,$+\infty$}
+    \tkzTabLine{,-,z,+,z,-,}
+  \end{tikzpicture}
+  \item Tableau de valeurs :
+
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{|c|*{7}{>{\centering\arraybackslash}p{0.5cm}|}}
+    \hline
+    $x$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ \\ \hline
+    $f(x)$ & $0$ & $5$ & $8$ & $9$ & $8$ & $5$ & $0$ \\ \hline
+  \end{tabular}
+\end{enumerate}}{%
+\begin{tikzpicture}[x=0.65cm, y=0.36cm, >={Latex[length=1.5mm]}]
+  \draw[gray!45, very thin, xstep=1, ystep=1] (-2,-2) grid (6,10);
+  \axes{-2}{6.4}{-2}{10.6}{-1,1,2,3,4,5}{2,4,6,8,10}
+  \draw[thick, domain=-1.5:5.5, samples=60] plot (\x,{-(\x+1)*(\x-5)});
+  \draw[densely dashed] (2,-2) -- (2,10);
+  \foreach \x/\y in {-1/0,0/5,1/8,2/9,3/8,4/5,5/0} \fill (\x,\y) circle (2.2pt);
+  \node[above right] at (2,9) {$S$};
+\end{tikzpicture}}
+\end{exercice}
+
+% =====================================================
+\pagebreak
+\partie{Forme développée}
+
+\begin{exercice}{7}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item On développe le produit des parenthèses, puis on multiplie par $3$ :
+  \cl{f(x) = 3(x^2 + 5x - 2x - 10) = 3(x^2 + 3x - 10) = \res{3x^2 + 9x - 30}}
+  Donc $\res{a = 3}$, $\res{b = 9}$ et $\res{c = -30}$.
+  \item On part de la forme factorisée : pour tout réel $t$,
+  \cl{2(t + 1)(t - 3) = 2(t^2 - 3t + t - 3) = 2(t^2 - 2t - 3) = 2t^2 - 4t - 6}
+  Donc $\res{2t^2 - 4t - 6 = 2(t + 1)(t - 3)}$.
+  \item $g(x) = -0{,}5(x^2 - 6x + 2x - 12) = -0{,}5(x^2 - 4x - 12) = \res{-0{,}5x^2 + 2x + 6}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{8}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item \begin{enumerate}[label=\alph*.]
+    \item $f(0) = \res{5}$.
+    \item On résout $f(x) = 5$ :
+    \cl{x^2 - 6x + 5 = 5 \iff x^2 - 6x = 0 \iff x(x - 6) = 0}
+    Donc $\res{x = 0}$ ou $\res{x = 6}$.
+    \item L'axe passe au milieu de $0$ et $6$ : $\res{x = 3}$.
+    \cl{f(3) = 9 - 18 + 5 = -4 \qquad \text{sommet } \res{S(3~;~-4)}}
+    \item $a = 1 > 0$ : minimum $-4$ en $3$.
+
+    \begin{tikzpicture}
+      \tkzTabInit[lgt=1.2,espcl=2.4]{$x$/0.8,$f$/1.4}{$-\infty$,$3$,$+\infty$}
+      \tkzTabVar{+/ ,-/$-4$,+/ }
+    \end{tikzpicture}
+  \end{enumerate}
+  \item $g(0) = 1$. On résout $g(x) = 1$ :
+  \cl{-2x^2 + 8x + 1 = 1 \iff -2x^2 + 8x = 0 \iff x(-2x + 8) = 0 \iff x = 0 \text{ ou } x = 4}
+  Axe : $\res{x = 2}$. Sommet : $g(2) = -8 + 16 + 1 = 9$, donc $\res{S(2~;~9)}$. $a = -2 < 0$ : maximum $9$ en $2$.
+
+  \begin{tikzpicture}
+    \tkzTabInit[lgt=1.2,espcl=2.4]{$x$/0.8,$g$/1.4}{$-\infty$,$2$,$+\infty$}
+    \tkzTabVar{-/ ,+/$9$,-/ }
+  \end{tikzpicture}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{9}
+Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S(0~;~c)$.
+
+\medskip
+\begin{tabular}{@{}p{0.31\linewidth}p{0.31\linewidth}p{0.31\linewidth}@{}}
+  $f$ : sommet $\res{S(0~;~1)}$, \newline $a = -2 < 0$. & $g$ : sommet $\res{S(0~;~2)}$, \newline $a = 3 > 0$. & $h$ : sommet $\res{S(0~;~5)}$, \newline $a = -4 < 0$. \\[2pt]
+  \begin{tikzpicture}[scale=0.85]
+    \tkzTabInit[lgt=1,espcl=1.5]{$x$/0.7,$f$/1.2}{$-\infty$,$0$,$+\infty$}
+    \tkzTabVar{-/ ,+/$1$,-/ }
+  \end{tikzpicture}
+  &
+  \begin{tikzpicture}[scale=0.85]
+    \tkzTabInit[lgt=1,espcl=1.5]{$x$/0.7,$g$/1.2}{$-\infty$,$0$,$+\infty$}
+    \tkzTabVar{+/ ,-/$2$,+/ }
+  \end{tikzpicture}
+  &
+  \begin{tikzpicture}[scale=0.85]
+    \tkzTabInit[lgt=1,espcl=1.5]{$x$/0.7,$h$/1.2}{$-\infty$,$0$,$+\infty$}
+    \tkzTabVar{-/ ,+/$5$,-/ }
+  \end{tikzpicture}
+\end{tabular}
+\end{exercice}
+
+\begin{exercice}{10}
+\cote{0.58}{%
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item $\res{f(0) = -4}$ et $\res{f(1) = -2}$.
+  \item $f(0) = a \times 0^2 + c = c$, donc $\res{c = -4}$.
+  \cl{f(1) = a + c = a - 4 = -2 \quad \text{donc} \quad \res{a = 2}}
+  Ainsi $f(x) = 2x^2 - 4$.
+  \item La droite d'équation $y = 4$ coupe la courbe en $x = -2$ et $x = 2$ : $S = \res{\{-2~;~2\}}$.
+  \cl{f(2) = 2 \times 4 - 4 = 4 \qquad f(-2) = 2 \times 4 - 4 = 4}
+\end{enumerate}}{%
+\begin{tikzpicture}[x=0.85cm, y=0.34cm, >={Latex[length=1.5mm]}]
+  \draw[gray!45, very thin, xstep=1, ystep=1] (-3,-5) grid (3,6);
+  \axes{-3}{3.4}{-5}{6.6}{-2,-1,1,2}{-4,-2,2,4}
+  \draw[thick, domain=-2.45:2.45, samples=50] plot (\x,{2*\x*\x-4});
+  \draw[densely dashed] (-3,4) -- (3,4) node[right, font=\scriptsize] {$y = 4$};
+  \draw[densely dashed] (-2,4) -- (-2,0) (2,4) -- (2,0);
+  \foreach \x/\y in {0/-4,1/-2,-2/4,2/4} \fill (\x,\y) circle (2.2pt);
+\end{tikzpicture}}
+\end{exercice}
+
+\begin{exercice}{11}
+\cote{0.55}{%
+\begin{itemize}[leftmargin=*, label=--]
+  \item Une seule fonction a $a < 0$ (parabole tournée vers le bas) : $f_3$, et $f_3(0) = -2$. Donc $\res{f_3 \to \mathcal{C}_D}$.
+  \item $f_1(0) = 1$ : $\mathcal{C}_A$ est la seule courbe qui passe par $(0~;~1)$. Donc $\res{f_1 \to \mathcal{C}_A}$.
+  \item $f_2(0) = f_4(0) = 0$ : on calcule l'image de $3$.
+  \cl{f_4(3) = \frac{9}{3} = 3 \qquad f_2(3) = \frac{9}{9} = 1}
+  $\mathcal{C}_B$ passe par $(3~;~3)$ et $\mathcal{C}_C$ par $(3~;~1)$ : $\res{f_4 \to \mathcal{C}_B}$ et $\res{f_2 \to \mathcal{C}_C}$.
+\end{itemize}}{%
+\begin{tikzpicture}[x=0.42cm, y=0.3cm, >={Latex[length=1.5mm]}]
+  \draw[gray!45, very thin, xstep=1, ystep=1] (-6,-6) grid (6,9);
+  \axes{-6}{6.4}{-6}{9.6}{-6,-3,3,6}{-4,-2,2,4,6,8}
+  \draw[thick, domain=-2.83:2.83, samples=50] plot (\x,{\x*\x+1});
+  \draw[thick, domain=-5.2:5.2, samples=50] plot (\x,{\x*\x/3});
+  \draw[thick, domain=-6:6, samples=50] plot (\x,{\x*\x/9});
+  \draw[thick, domain=-4.47:4.47, samples=50] plot (\x,{-\x*\x/5-2});
+  \node[right, font=\small] at (2.83,9) {$\mathcal{C}_A$};
+  \node[right, font=\small] at (5.2,9) {$\mathcal{C}_B$};
+  \node[above, font=\small] at (5.5,4) {$\mathcal{C}_C$};
+  \node[right, font=\small] at (4.47,-6) {$\mathcal{C}_D$};
+  \draw[densely dashed] (3,0) -- (3,3);
+  \foreach \x/\y in {3/3,3/1,0/1,0/-2} \fill (\x,\y) circle (2.2pt);
+\end{tikzpicture}}
+\end{exercice}
+
+% =====================================================
+\pagebreak
+\partie{Factoriser une forme développée}
+
+\begin{exercice}{12}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item On calcule les images :
+  \cl{f(1) = 1 + 2 - 3 = 0 \qquad f(2) = 4 + 4 - 3 = 5 \neq 0 \qquad f(-3) = 9 - 6 - 3 = 0}
+  Les racines sont $\res{1}$ et $\res{-3}$ ; $2$ n'est pas une racine.
+  \item Deux racines $1$ et $-3$, et $a = 1$ : $\res{f(x) = (x - 1)(x + 3)}$.
+  \cl{(x - 1)(x + 3) = x^2 + 3x - x - 3 = x^2 + 2x - 3}
+  \item $a = 1 > 0$ : $f(x)$ est positif à l'extérieur des racines.
+
+  \begin{tikzpicture}
+    \tkzTabInit[lgt=1.6,espcl=2]{$x$/0.8,$x + 3$/0.8,$x - 1$/0.8,$f(x)$/0.8}{$-\infty$,$-3$,$1$,$+\infty$}
+    \tkzTabLine{,-,z,+,t,+,}
+    \tkzTabLine{,-,t,-,z,+,}
+    \tkzTabLine{,+,z,-,z,+,}
+  \end{tikzpicture}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{13 (entraînement)}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item On calcule les quatre images~:
+  \cl{f(-5) = 50 - 30 - 20 = \res{0} \qquad f(-1) = 2 - 6 - 20 = \res{-24}}
+  \cl{f(1) = 2 + 6 - 20 = \res{-12} \qquad f(2) = 8 + 12 - 20 = \res{0}}
+  \item Les racines sont $-5$ et $2$, et $a = 2$ : $\res{f(x) = 2(x + 5)(x - 2)}$.
+  \cl{2(x + 5)(x - 2) = 2(x^2 - 2x + 5x - 10) = 2(x^2 + 3x - 10) = 2x^2 + 6x - 20}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{14}
+\cote{0.58}{%
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item La courbe coupe l'axe des abscisses en $-3$ et $3$ : $f(x) = 0$ pour $\res{x = -3}$ ou $\res{x = 3}$.
+
+  La droite d'équation $y = 20$ coupe la courbe en $-2$ et $2$ : $f(x) = 20$ pour $\res{x = -2}$ ou $\res{x = 2}$.
+  \item On calcule les images de $3$ et de $-3$~:
+  \cl{f(3) = -4 \times 9 + 36 = 0 \qquad f(-3) = -4 \times 9 + 36 = 0}
+  Donc $3$ et $-3$ sont des racines de $f$.
+  \item Racines $3$ et $-3$, $a = -4$~:
+  \cl{\res{f(x) = -4(x - 3)(x + 3)}}
+  \item $a = -4 < 0$ : $f(x)$ est négatif à l'extérieur des racines.
+
+  \begin{tikzpicture}
+    \tkzTabInit[lgt=1.2,espcl=1.6]{$x$/0.8,$f(x)$/0.8}{$-\infty$,$-3$,$3$,$+\infty$}
+    \tkzTabLine{,-,z,+,z,-,}
+  \end{tikzpicture}
+\end{enumerate}}{%
+\begin{tikzpicture}[x=0.6cm, y=0.075cm, >={Latex[length=1.5mm]}]
+  \draw[gray!45, very thin, xstep=1, ystep=4] (-4,-8) grid (4,40);
+  \axes{-4}{4.4}{-8}{42}{-3,-2,2,3}{20,36}
+  \draw[thick, domain=-3.3:3.3, samples=50] plot (\x,{-4*\x*\x+36});
+  \draw[densely dashed] (-4,20) -- (4,20);
+  \draw[densely dashed] (-2,20) -- (-2,0) (2,20) -- (2,0);
+  \foreach \x/\y in {-3/0,3/0,-2/20,2/20} \fill (\x,\y) circle (2.2pt);
+\end{tikzpicture}}
+\end{exercice}
+
+\begin{exercice}{15}
+\begin{tasks}(2)
+  \task $f(x) = (x - 2)(x - k)$, de terme constant $(-2) \times (-k) = 2k$. $2k = -8$, donc $k = -4$ : $\res{f(x) = (x - 2)(x + 4)}$.
+
+  Vérification : $x^2 + 4x - 2x - 8 = x^2 + 2x - 8$.
+  \task $g(x) = 2(x - 3)(x - k)$, de terme constant $2 \times (-3) \times (-k) = 6k$. $6k = -6$, donc $k = -1$ : $\res{g(x) = 2(x - 3)(x + 1)}$.
+
+  Vérification : $2(x^2 + x - 3x - 3) = 2x^2 - 4x - 6$.
+  \task Facteur commun $x$ : $\res{h(x) = x(x - 6)}$.
+  \task Facteur commun $-3x$ : $\res{k(x) = -3x(x - 4)}$.
+
+  Vérification : $-3x \times x + (-3x) \times (-4) = -3x^2 + 12x$.
+\end{tasks}
+\end{exercice}
+
+\begin{exercice}{16}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item $f(3) = 4 \times 9 + 8 \times 3 - 60 = 36 + 24 - 60 = \res{0}$ : $3$ est une racine de $f$.
+  \item $f(-5) = 4 \times 25 + 8 \times (-5) - 60 = 100 - 40 - 60 = \res{0}$.
+  \item Deux racines $3$ et $-5$, et $a = 4$ : $\res{f(x) = 4(x - 3)(x + 5)}$.
+  \item $a = 4 > 0$ : $f(x)$ est positif à l'extérieur des racines.
+
+  \begin{tikzpicture}
+    \tkzTabInit[lgt=1.2,espcl=1.6]{$x$/0.8,$f(x)$/0.8}{$-\infty$,$-5$,$3$,$+\infty$}
+    \tkzTabLine{,+,z,-,z,+,}
+  \end{tikzpicture}
+
+  $f(x) \leqslant 0$ entre les racines, racines comprises : $S = \res{[-5~;~3]}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{17 (entraînement)}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item $f(2) = 2 \times 4 - 16 \times 2 + 24 = 8 - 32 + 24 = \res{0}$.
+  \item L'axe $t = 4$ passe au milieu des deux racines. $2$ est à $2$ unités à gauche de $4$, donc l'autre racine est à $2$ unités à droite : $\res{6}$. Vérification : $f(6) = 72 - 96 + 24 = 0$.
+  \item Deux racines $2$ et $6$, et $a = 2$ : $\res{f(t) = 2(t - 2)(t - 6)}$.
+\end{enumerate}
+\end{exercice}
+
+% =====================================================
+\pagebreak
+\partie{Problèmes}
+
+\begin{exercice}{18}
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item On remplace $t$ par $11$~:
+  \cl{C(11) = -8 \times 121 + 232 \times 11 - 1\,232 = -968 + 2\,552 - 1\,232 = 352}
+  À 11 h, il y a $\res{352}$ personnes dans le centre.
+  \item On part de la forme factorisée : pour tout $t \in [8~;~21]$,
+  \cl{-8(t - 7)(t - 22) = -8(t^2 - 22t - 7t + 154) = -8(t^2 - 29t + 154) = -8t^2 + 232t - 1\,232}
+  Donc $\res{C(t) = -8(t - 7)(t - 22)}$.
+  \item Les racines sont $7$ et $22$. L'axe de symétrie passe au milieu :
+  \cl{t = \frac{7 + 22}{2} = 14{,}5}
+  $a = -8 < 0$ : le maximum est atteint pour $t = 14{,}5$, soit à $\res{14 \text{ h } 30}$.
+  \item \cl{C(14{,}5) = -8 \times (14{,}5 - 7) \times (14{,}5 - 22) = -8 \times 7{,}5 \times (-7{,}5) = 450}
+  Il y a alors $\res{450}$ personnes dans le centre.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{19}
+\cote{0.5}{%
+\begin{enumerate}[label=\arabic*., leftmargin=*]
+  \item \begin{enumerate}[label=\alph*.]
+    \item La courbe coupe l'axe des abscisses en $11$ : la balle touche le sol à $\res{11 \text{ m}}$.
+    \item Le point le plus haut a pour abscisse $4$ : $\res{4 \text{ m}}$.
+  \end{enumerate}
+\end{enumerate}}{%
+\begin{tikzpicture}[x=0.6cm, y=1.1cm, >={Latex[length=1.5mm]}]
+  \draw[gray!45, very thin, xstep=1, ystep=0.5] (0,0) grid (12,3);
+  \axes{0}{12.4}{0}{3.4}{1,2,3,4,5,6,7,8,9,10,11}{1,2,3}
+  \draw[thick, domain=0:11, samples=60] plot (\x,{-0.05*\x*\x+0.4*\x+1.65});
+  \draw[densely dashed] (4,0) -- (4,2.45);
+  \draw[densely dotted] (0,1.65) -- (8,1.65);
+  \foreach \x/\y in {0/1.65,8/1.65,4/2.45,11/0} \fill (\x,\y) circle (2.2pt);
+  \node[above, font=\scriptsize] at (4,2.45) {$2{,}45$};
+\end{tikzpicture}}
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=2]
+  \item \begin{enumerate}[label=\alph*.]
+    \item On remplace $x$ par $11$~:
+    \cl{f(11) = -0{,}05 \times 121 + 0{,}4 \times 11 + 1{,}65 = -6{,}05 + 4{,}4 + 1{,}65 = \res{0}}
+    On retrouve que la balle touche le sol à $11$ m.
+    \item On remplace $x$ par $-3$~:
+    \cl{f(-3) = -0{,}05 \times 9 + 0{,}4 \times (-3) + 1{,}65 = -0{,}45 - 1{,}2 + 1{,}65 = 0}
+    Donc $-3$ est une racine de $f$.
+    \item Deux racines $-3$ et $11$, et $a = -0{,}05$ : $\res{f(x) = -0{,}05(x + 3)(x - 11)}$.
+    \item L'axe passe au milieu des racines :
+    \cl{x = \frac{-3 + 11}{2} = 4 \qquad f(4) = -0{,}05 \times 16 + 1{,}6 + 1{,}65 = 2{,}45}
+    Axe $\res{x = 4}$ ; $a < 0$, donc la hauteur maximale est $\res{2{,}45 \text{ m}}$.
+    \item $f(0) = 1{,}65$. Le symétrique de $0$ par rapport à l'axe $x = 4$ est $8$, donc $f(8) = 1{,}65$.
+    \cl{f(x) = 1{,}65 \iff x = 0 \text{ ou } x = 8}
+    La balle repasse à la hauteur de la frappe ($1{,}65$ m) à $\res{8 \text{ m}}$ du joueur.
+  \end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\end{document}

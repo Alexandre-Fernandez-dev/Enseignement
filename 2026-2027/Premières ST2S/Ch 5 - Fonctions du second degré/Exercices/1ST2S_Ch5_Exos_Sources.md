@@ -1,7 +1,7 @@
 # Feuille d'exercices du Ch5 : exercices du manuel Lelivrescolaire utilisés
 
 Fichier prof. Manuel Lelivrescolaire, Mathématiques 1re technologique (2021), chapitre 2 « Fonctions polynômes de degré 2 et 3 ». Les captures sont dans `../livrescolaire-2021/` et ne sont pas versionnées. La sélection complète, avec les exercices écartés (degré 3 notamment), est dans `Extraction_Livrescolaire.md`.
-Feuille : `1ST2S_Ch5_Exos.tex` (19 exercices, 4 pages, recto verso, dans l'ordre des parties du cours ; les exercices et questions marqués « entraînement » ne sont prévus ni en classe ni en devoir) ; corrigé prof à faire : `Corrigés/1ST2S_Ch5_Exos_Corrige.tex`. « Repris » : valeurs du manuel. « D'après » : même idée, autres valeurs.
+Feuille : `1ST2S_Ch5_Exos.tex` (19 exercices, 4 pages, recto verso, dans l'ordre des parties du cours ; les exercices et questions marqués « entraînement » ne sont prévus ni en classe ni en devoir) ; corrigé prof : `Corrigés/1ST2S_Ch5_Exos_Corrige.tex`. « Repris » : valeurs du manuel. « D'après » : même idée, autres valeurs.
 
 | Ex. | Thème | Lelivrescolaire | Adaptation |
 |---|---|---|---|

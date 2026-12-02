@@ -1,6 +1,6 @@
 # Déroulement de la séquence — Première ST2S, Ch. 5 : Fonctions du second degré
 
-Période : du vendredi 04/12 au vendredi 18/12/2026 : 7 séances de cours (pas de cours le jeudi 03/12 ; le jeudi 10/12 est pris par le contrôle mixte). Le contrôle formatif du chapitre 5 est à placer en janvier.
+Période : du vendredi 04/12 au vendredi 18/12/2026 : 7 séances de cours (pas de cours le jeudi 03/12 ; le jeudi 10/12 est pris par le contrôle mixte). Formatif de 15 min le jeudi 17/12 ; retour sur les devoirs et sommatif court (35 min) le jeudi 07/01.
 Le chapitre ne traite que du second degré : les fonctions de degré 3 ont été retirées du programme lors de l'aménagement de 2025. Les polynômes de degré 3 ne reviennent qu'avec la dérivation (chapitres 8 et 10).
 
 ## Cadre du programme (BO, première technologique)
@@ -35,9 +35,9 @@ Le cours de spécialité est construit autour du discriminant et de la forme can
 | Activité 1 (dauphin) et corrigé | `Activités/Activité 1/1ST2S_Ch5_Act1.tex`, `1ST2S_Ch5_Act1_Corrige.tex` |
 | Fichier GeoGebra (parabole, curseurs $a$, $x_1$, $x_2$, $c$) | `Activités/Activité 1/1ST2S_Ch5_Parabole.ggb`, généré par `genere_ggb.py` |
 | Cours (prof et élève) | `Cours/1ST2S_Ch5_Cours.tex` |
-| Fiche d'exercices (19 exercices, 4 pages, recto verso) | `Exercices/1ST2S_Ch5_Exos.tex` ; corrigé à faire : `Exercices/Corrigés/1ST2S_Ch5_Exos_Corrige.tex` |
+| Fiche d'exercices (19 exercices, 4 pages, recto verso) | `Exercices/1ST2S_Ch5_Exos.tex` ; corrigé prof : `Exercices/Corrigés/1ST2S_Ch5_Exos_Corrige.tex` |
 | Sélection dans le manuel Lelivrescolaire 2021, sources de la feuille | `Exercices/Extraction_Livrescolaire.md`, `Exercices/1ST2S_Ch5_Exos_Sources.md` (captures dans `livrescolaire-2021/`, non versionnées) |
-| Contrôle formatif A/B | `Contrôles/Form 1/` |
+| Contrôle formatif A/B (15 min, jeudi 17/12) | à faire : `Contrôles/Form 1/` |
 
 ## Questions flash de la période
 
@@ -89,12 +89,13 @@ Exercices et questions « entraînement », prévus ni en classe ni en devoir (�
 ### Séance 4 — Forme développée : développer, axe en résolvant $f(x) = c$ (vendredi 11/12, 2e heure)
 - **Cours** : 3.1, rappel de la question 5 de l'activité (développer ; « montrer que », avec la rédaction de l'exemple) ; 3.2, $f(0) = c$ et axe en résolvant $f(x) = c$, exemple $-x^2 + 4x + 5$.
 - **En classe** : ex. 7 q1 ; ex. 8 q1.
-- **Devoir** pour le jeudi 17/12 : ex. 6 (étude et tracé) et ex. 7 q2 (montrer que).
+- **Devoir** pour le jeudi 17/12 : ex. 6 (étude et tracé) et ex. 7 q2 (montrer que) ; réviser le formatif de jeudi (parties 1 et 2 du cours).
 
-### Séance 5 — Cas $ax^2 + c$, associer une parabole à son expression (jeudi 17/12)
-- Questions flash (thèmes du 14/12), 8 min ; correction des ex. 6 et 7, 10 min.
-- **Cours** : 3.3, cas $b = 0$ (**démonstration GeoGebra** : afficher le curseur $c$ et la courbe $h$ dans la vue Algèbre) ; 3.4, méthode pour associer une parabole à son expression, exemple des quatre courbes.
-- **En classe** : ex. 9 à l'oral ; ex. 11.
+### Séance 5 — Formatif (15 min), cas $ax^2 + c$, associer une parabole à son expression (jeudi 17/12)
+- **Contrôle formatif A/B (15 min)**, à la place des questions flash : parties 1 et 2 du cours (racines d'une forme factorisée, retrouver $a$, tableau de signes ; axe, sommet, variations). Jeudi qui suit le contrôle mixte sur les suites (10/12).
+- Correction des ex. 6 et 7, 10 min.
+- **Cours** : 3.3, cas $b = 0$ (**démonstration GeoGebra** : afficher le curseur $c$ et la courbe $h$ dans la vue Algèbre), ex. 9 à l'oral pendant le cours ; 3.4, méthode pour associer une parabole à son expression, exemple des quatre courbes.
+- **En classe** : ex. 11.
 - **Devoir** pour le lendemain (court) : ex. 10.
 
 ### Séance 6 — Vérifier une racine, factoriser (vendredi 18/12, 1re heure)
@@ -106,12 +107,18 @@ Exercices et questions « entraînement », prévus ni en classe ni en devoir (�
 ### Séance 7 — Signe d'une forme développée, synthèse (vendredi 18/12, 2e heure)
 - **Cours** : 4.3, signe d'une forme développée : on factorise, puis on étudie le signe de la forme factorisée (exemple $x^2 - 5x + 6$).
 - **En classe** : ex. 12 q3 (court) ; ex. 16 (racine donnée, factorisation, signe, inéquation). Ex. 18 (centre de vaccination) si le temps le permet.
-- **Devoir** pour la rentrée de janvier (vacances de Noël) : ex. 14 ($-4x^2 + 36$) et ex. 19 (synthèse : tennis), et ex. 18 s'il n'est pas fini.
+- **Devoir** pour la rentrée de janvier (vacances de Noël) : ex. 14 ($-4x^2 + 36$) et ex. 19 (synthèse : tennis), et ex. 18 s'il n'est pas fini. Corrigé mis en ligne pendant les vacances ; retour rapide (15 min) le jeudi 07/01, avant le sommatif.
+- Prévenir : sommatif du Ch5 le jeudi 07/01.
 
-### Séance 8 — Contrôle formatif (à placer en janvier)
-- Sujets A et B, même structure et même difficulté, calculatrice autorisée.
-- Correction des ex. 14 et 19 à la première séance de janvier, avant le contrôle.
-- Contenu : associer parabole et expression, racines et signe à partir de la forme factorisée, axe et sommet (forme factorisée et forme développée), tableau de variations, factorisation simple.
+### Contrôles
+- **Formatif** (15 min, sujets A et B) : jeudi 17/12, début de la séance 5 (voir ci-dessus). Fichiers à faire : `Contrôles/Form 1/`.
+- **Sommatif court** (35 min, sujets A et B) : jeudi 07/01, première séance après les vacances, sur tout le chapitre. Il est précédé d'un retour sur les devoirs des vacances (15 min : questions des élèves sur les ex. 14 et 19, dont le corrigé est mis en ligne). Le chapitre 6 commence le vendredi 08/01. Fichiers à faire : `Contrôles/Sommatif/`.
+
+## À faire (décidé le 02/12, à préparer plus tard)
+
+- [x] **Corrigé de la fiche d'exercices** (`Exercices/Corrigés/1ST2S_Ch5_Exos_Corrige.tex`, fait le 02/12, 10 pages, une partie par page) : mettre en ligne le corrigé des ex. 14 et 19 pendant les vacances de Noël (pas de correction en classe).
+- [ ] **Formatif A/B (15 min, jeudi 17/12)** dans `Contrôles/Form 1/` : parties 1 et 2 du cours. Proposition : racines et tableau de signes d'une forme factorisée ; retrouver $a$ sur une courbe ; axe, sommet et variations.
+- [ ] **Sommatif court A/B (35 min, jeudi 07/01)** dans `Contrôles/Sommatif/`, précédé de 15 min de retour sur les devoirs. Proposition : trois ou quatre exercices courts, sans calcul long : racines et signe d'une forme factorisée ; axe, sommet et variations ; axe d'une forme développée en résolvant $f(x) = c$ ; factoriser connaissant deux racines.
 
 ## Points de vigilance
 
