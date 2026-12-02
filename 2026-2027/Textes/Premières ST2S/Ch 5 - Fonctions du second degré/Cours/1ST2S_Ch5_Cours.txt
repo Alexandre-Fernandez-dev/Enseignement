@@ -1,4 +1,27 @@
 % Source : 2026-2027/Premières ST2S/Ch 5 - Fonctions du second degré/Cours/1ST2S_Ch5_Cours.tex
+\setcounter{tocdepth}{1}
+
+\begin{savoir}{}{}
+\begin{itemize}[label=--, itemsep=1pt, topsep=2pt]
+  \item Racines d'une forme factorisée ; retrouver $a$ avec les racines et un point.
+  \item Tableau de signes d'une forme factorisée.
+  \item Allure, axe de symétrie, sommet et variations d'une forme factorisée.
+  \item Développer ; montrer que deux expressions sont égales.
+  \item Axe de symétrie d'une forme développée, en résolvant $f(x) = c$.
+  \item Associer une parabole à son expression.
+  \item Vérifier une racine ; factoriser (deux racines, une racine, ou par $x$).
+  \item Signe d'une forme développée, en la factorisant.
+\end{itemize}
+\end{savoir}
+
+\NewEnviron{reponse}[1][0pt]{
+  \par\nopagebreak[4]\smallskip\nopagebreak[4]\noindent
+  {\setlength{\fboxsep}{5pt}
+  \begin{lrbox}{\hidebox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\BODY\par\end{minipage}\end{lrbox}
+  \fbox{}}
+  \par\smallskip
+}
+
 \newcommand{\wvec}[1]{\overrightarrow{#1}}
 \newcommand{\ssi}[0]{\emph{ssi}\ }
 \newcommand{\setR}[0]{$\mathbb{R}$}
@@ -28,21 +51,62 @@
   \node[below left] at (0,0) {\scriptsize $0$};
 }
 
-\section{Forme factorisée et racines}
+\section{Forme factorisée : racines et signe}
+\subsection{Définitions et racines}
 
+\Needspace*{16\baselineskip}
 \begin{example}
-  Dans l'activité 1, la hauteur du dauphin est $f(t) = -0{,}5\,(t - 1)(t - 5)$. Le dauphin est au niveau de l'eau quand $f(t) = 0$, c'est-à-dire pour $t = \hideM{1}$ et $t = \hideM{5}$. En développant, on obtient $f(t) = \hideM{-0{,}5t^2 + 3t - 2{,}5}$.
+  \begin{minipage}[t]{0.4\linewidth}
+
+    Dans l'activité 1, la hauteur du dauphin est $f(t) = -0{,}5\,(t - 1)(t - 5)$.
+
+    Quand est-il au niveau de l'eau~?
+    \begin{reponse}
+      Quand $f(t) = 0$ : $t = 1$ ou $t = 5$.
+    \end{reponse}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.57\linewidth}
+
+    \begin{tikzpicture}[x=1.45cm, y=1.25cm]
+\fill[blue!12] (-0.2,0) rectangle (6,-0.75);
+\draw[blue!60, thick] (-0.2,0) -- (6,0);
+\node[blue!70!black, font=\small] at (3.7,-0.38) {surface de l'eau : hauteur $0$};
+\draw[thick, dashed, blue!70!black, domain=1:5, samples=80] plot (\x,{-0.5*(\x-1)*(\x-5)});
+\draw[dotted, thick] (2,0) -- (2,1.5);
+\node[font=\small, right] at (2,0.75) {$1{,}5$ m};
+\poisson{2.05}{1.62}
+\draw[->, gray] (1.0,2.2) node[left, black, font=\small] {poisson} .. controls (1.5,2.2) .. (1.88,1.72);
+\dauphin{0.62}{-0.55}{55}{0.33}
+\foreach \t/\lab in {1/{$t = 1$}, 2/{$t = 2$}, 5/{$t = 5$}} {
+\fill (\t,0) circle (1.6pt);
+\node[font=\small, below] at (\t,-0.75) {\lab};
+\draw[gray, very thin] (\t,0) -- (\t,-0.75);
+}
+\end{tikzpicture}
+  \end{minipage}
 \end{example}
 
 \begin{definition}{Fonction du second degré}{}
   \begin{multihide}
-    Une fonction $f$ définie sur $\mathbb{R}$ est une \textbf{fonction polynôme du second degré} si elle peut s'écrire $f(x) = ax^2 + bx + c$, avec $a \neq 0$ (\textbf{forme développée}).
+    Une \textbf{fonction du second degré} s'écrit $f(x) = ax^2 + bx + c$, avec $a \neq 0$ : c'est la \textbf{forme développée}.
 
-    Certaines s'écrivent aussi $f(x) = a\,(x - x_1)(x - x_2)$ : c'est la \textbf{forme factorisée}.
+    Une fonction $f(x) = a\,(x - x_1)(x - x_2)$, avec $a \neq 0$, est aussi du second degré : c'est la \textbf{forme factorisée}. En la développant, on obtient la forme développée.
 
     Un nombre $r$ est une \textbf{racine} de $f$ si $f(r) = 0$.
   \end{multihide}
 \end{definition}
+
+\Needspace*{8\baselineskip}
+\begin{example}
+  Ces fonctions sont-elles du second degré~? Sous quelle forme~?
+  \[ f(x) = 3x^2 - 2x + 1 \qquad g(x) = 2(x - 1)(x + 4) \qquad h(x) = 5x - 1 \]
+  \begin{reponse}
+    $f$ : oui, forme développée ($a = 3$, $b = -2$, $c = 1$).
+
+    $g$ : oui, forme factorisée ($a = 2$). \quad $h$ : non, c'est une fonction affine.
+  \end{reponse}
+\end{example}
 
 \begin{proposition}{}{}
   \begin{multihide}
@@ -51,57 +115,82 @@
 \end{proposition}
 
 \begin{remark}
-  Un produit est nul si et seulement si l'un de ses facteurs est nul : $f(x) = 0 \iff x - x_1 = 0$ ou $x - x_2 = 0$.
+  Un produit est nul si et seulement si l'un de ses facteurs est nul.
 \end{remark}
 
+\Needspace*{8\baselineskip}
 \begin{examples}
   Donner les racines de chaque fonction.
 
   \begin{minipage}[t]{0.31\linewidth}
     $f(x) = 3(x - 2)(x - 7)$
-    \begin{multihideW}[0.5em]
+    \begin{reponse}[0.45cm]
       Racines : $2$ et $7$.
-    \end{multihideW}
+    \end{reponse}
   \end{minipage}
   \hfill
   \begin{minipage}[t]{0.31\linewidth}
     $g(x) = -2x(x - 5)$
-    \begin{multihideW}[0.5em]
+    \begin{reponse}
       $g(x) = -2(x - 0)(x - 5)$ : racines $0$ et $5$.
-    \end{multihideW}
+    \end{reponse}
   \end{minipage}
   \hfill
   \begin{minipage}[t]{0.31\linewidth}
     $h(x) = (x + 4)(x - 1)$
-    \begin{multihideW}[0.5em]
+    \begin{reponse}
       $x + 4 = x - (-4)$ : racines $-4$ et $1$.
-    \end{multihideW}
+    \end{reponse}
   \end{minipage}
 \end{examples}
 
-\begin{method}{Vérifier qu'un nombre est racine}{}
-  On calcule l'image de ce nombre : il est racine si et seulement si son image vaut $0$.
+\Needspace*{16\baselineskip}
+\subsection{Retrouver $a$ à partir des racines et d'un point}
+
+\begin{method}{Retrouver $a$ à partir des racines et d'un point}{}
+  \begin{enumerate}
+    \item Avec les racines : $f(x) = a\,(x - x_1)(x - x_2)$.
+    \item Un autre point $(x_0~;~y_0)$ de la courbe donne l'équation $a\,(x_0 - x_1)(x_0 - x_2) = y_0$, d'où $a$.
+  \end{enumerate}
 \end{method}
 
+\Needspace*{12\baselineskip}
 \begin{example}
-  Soit $f(x) = x^2 - 5x + 6$. Le nombre $2$ est-il racine de $f$~? Et le nombre $1$~?
-  \begin{multihideW}[0.5em]
-    $f(2) = 2^2 - 5 \times 2 + 6 = 4 - 10 + 6 = 0$ : $2$ est une racine de $f$.
+  \begin{minipage}[t]{0.6\linewidth}
 
-    $f(1) = 1^2 - 5 \times 1 + 6 = 2 \neq 0$ : $1$ n'est pas une racine de $f$.
-  \end{multihideW}
+    Déterminer l'expression de la fonction $f$ représentée ci-contre.
+    \begin{reponse}[0.8cm]
+      Racines $0$ et $4$ : $f(x) = a\,x(x - 4)$.
+
+      Point $(2~;~2)$ : $a \times 2 \times (2 - 4) = 2$, soit $-4a = 2$, donc $a = -0{,}5$.
+
+      $f(x) = -0{,}5\,x(x - 4)$.
+    \end{reponse}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.36\linewidth}
+
+    \begin{tikzpicture}[x=0.88cm, y=0.8cm]
+\repereG{-1}{5}{-2}{3}{1,2,3,4}{-1,1,2}
+\draw[blue, thick, domain=-0.6:4.6, samples=60] plot (\x,{-0.5*\x*(\x-4)});
+\end{tikzpicture}
+  \end{minipage}
 \end{example}
 
+\Needspace*{16\baselineskip}
+\subsection{Signe d'une forme factorisée}
+
 \begin{method}{Étudier le signe d'une forme factorisée}{}
-  On dresse un tableau de signes avec \textbf{une ligne par facteur} (méthode du chapitre 3 pour le signe de $ax + b$), puis on applique la règle des signes d'un produit sur la dernière ligne.
+  On fait un tableau de signes avec \textbf{une ligne par facteur}, comme au chapitre 3. La dernière ligne donne le signe du produit.
 \end{method}
 
+\Needspace*{8\baselineskip}
 \begin{example}
   Dresser le tableau de signes de $f(x) = 2(x - 1)(x - 5)$.
 
   \begin{center}
     \begin{tikzpicture}
-\tkzTabInit[lgt=2,espcl=2.2]{$x$/0.8,$2$/0.8,$x - 1$/0.8,$x - 5$/0.8,$f(x)$/0.8}{$-\infty$,$1$,$5$,$+\infty$}
+\tkzTabInit[lgt=2,espcl=2.6]{$x$/0.8,$2$/0.8,$x - 1$/0.8,$x - 5$/0.8,$f(x)$/0.8}{$-\infty$,$1$,$5$,$+\infty$}
 \hidetk{
 \tkzTabLine{,+,t,+,t,+,}
 \tkzTabLine{,-,z,+,t,+,}
@@ -114,33 +203,37 @@
 
 \begin{proposition}{}{}
   \begin{multihide}
-    Une fonction $f(x) = a\,(x - x_1)(x - x_2)$ est \textbf{du signe de $a$ à l'extérieur des racines}, et du signe contraire entre les racines.
+    $f(x) = a\,(x - x_1)(x - x_2)$, avec $x_1 < x_2$, est \textbf{du signe de $a$ à l'extérieur des racines}, et du signe contraire entre elles.
+
+    \begin{tikzpicture}
+\tkzTabInit[lgt=1.6,espcl=3.2]{$x$/0.8,$f(x)$/0.9}{$-\infty$,$x_1$,$x_2$,$+\infty$}
+\tkzTabLine{,\text{signe de } a,z,\text{signe de } {-a},z,\text{signe de } a,}
+\end{tikzpicture}
   \end{multihide}
 \end{proposition}
 
-\section{Allure, axe de symétrie, sommet, variations}
+\Needspace*{17\baselineskip}
+\section{La parabole : allure, axe de symétrie, sommet, variations}
+\subsection{Allure de la courbe}
 
 \begin{proposition}{}{}
   \begin{multihide}
-    La courbe d'une fonction du second degré est une \textbf{parabole}.
-    \begin{itemize}
-      \item Si $a > 0$, la parabole est tournée vers le haut.
-      \item Si $a < 0$, la parabole est tournée vers le bas.
-    \end{itemize}
-    Elle admet un \textbf{axe de symétrie} vertical. Le point de la parabole situé sur cet axe est le \textbf{sommet}.
+    La courbe d'une fonction du second degré est une \textbf{parabole}, tournée vers le haut si $a > 0$, vers le bas si $a < 0$.
+
+    Elle a un \textbf{axe de symétrie} vertical, qui coupe la parabole en son \textbf{sommet}.
   \end{multihide}
 \end{proposition}
 
 \begin{center}
   \begin{tabular}{C{0.4\linewidth}C{0.4\linewidth}}
     $a > 0$ & $a < 0$ \\[0.3em]
-    \begin{tikzpicture}[scale=0.5]
+    \begin{tikzpicture}[scale=1]
 \draw[->] (-3,0) -- (3.3,0); \draw[->] (0,-1.2) -- (0,3.5);
 \hidetk{\draw[blue, thick, domain=-1.8:1.8, samples=50] plot (\x,{\x*\x-0.5});
 \draw[dashed] (0,-0.5) -- (0,3.2); \fill (0,-0.5) circle (3pt) node[below right] {\scriptsize sommet};}
 \end{tikzpicture}
     &
-    \begin{tikzpicture}[scale=0.5]
+    \begin{tikzpicture}[scale=1]
 \draw[->] (-3,0) -- (3.3,0); \draw[->] (0,-1.2) -- (0,3.5);
 \hidetk{\draw[blue, thick, domain=-1.8:1.8, samples=50] plot (\x,{-\x*\x+2.8});
 \draw[dashed] (0,-1) -- (0,2.8); \fill (0,2.8) circle (3pt) node[above right] {\scriptsize sommet};}
@@ -148,13 +241,49 @@
   \end{tabular}
 \end{center}
 
+\begin{remark}
+  La parabole est au-dessus de l'axe des abscisses là où $f(x) > 0$, au-dessous là où $f(x) < 0$.
+\end{remark}
+
+\Needspace*{17\baselineskip}
+\subsection{Axe de symétrie et sommet}
+
 \begin{proposition}{Axe de symétrie d'une forme factorisée}{}
   \begin{multihide}
-    La parabole de $f(x) = a\,(x - x_1)(x - x_2)$ admet pour axe de symétrie la droite d'équation $x = \dfrac{x_1 + x_2}{2}$ : elle passe \textbf{au milieu des deux racines}.
+    L'axe de symétrie passe \textbf{au milieu des racines} : c'est la droite d'équation $x = \dfrac{x_1 + x_2}{2}$.
 
-    Le sommet $S$ a pour abscisse $x_S = \dfrac{x_1 + x_2}{2}$ et pour ordonnée $f(x_S)$.
+    Le sommet $S$ est sur cet axe : $x_S = \dfrac{x_1 + x_2}{2}$ et $y_S = f(x_S)$.
   \end{multihide}
 \end{proposition}
+
+\Needspace*{8\baselineskip}
+\begin{example}
+  \begin{minipage}[t]{0.6\linewidth}
+
+    Donner l'axe de symétrie et le sommet de la parabole de $f(x) = -(x + 2)(x - 4)$.
+    \begin{reponse}[1.6cm]
+      Racines $-2$ et $4$ : axe $x = \dfrac{-2 + 4}{2} = 1$.
+
+      Sommet : $f(1) = -(1 + 2)(1 - 4) = 9$, donc $S(1~;~9)$.
+    \end{reponse}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.36\linewidth}
+
+    \begin{tikzpicture}[x=0.66cm, y=0.38cm]
+\repereG{-3}{5}{-2}{10}{-2,2,4}{4,8}
+\hidetk{
+\draw[blue, thick, domain=-2.35:4.35, samples=60] plot (\x,{-(\x+2)*(\x-4)});
+\draw[dashed, red] (1,-2) -- (1,10);
+\fill (1,9) circle (2.5pt) node[above right] {\scriptsize $S$};
+\fill (-2,0) circle (2pt) (4,0) circle (2pt);
+}
+\end{tikzpicture}
+  \end{minipage}
+\end{example}
+
+\Needspace*{26\baselineskip}
+\subsection{Variations}
 
 \begin{proposition}{Variations}{}
   \begin{multihide}
@@ -180,29 +309,28 @@
   \end{multihide}
 \end{proposition}
 
+\Needspace*{14\baselineskip}
 \begin{example}
   \begin{minipage}[t]{0.56\linewidth}
 
     Étude de $f(x) = 2(x - 1)(x - 5)$.
-    \begin{multihideW}[0.5em]
-      Racines : $1$ et $5$.
+    \begin{reponse}[2.1cm]
+      Racines : $1$ et $5$. Axe : $x = \dfrac{1 + 5}{2} = 3$.
 
-      Axe de symétrie : $x = \dfrac{1 + 5}{2} = 3$.
+      Sommet : $f(3) = 2 \times 2 \times (-2) = -8$, donc $S(3~;~-8)$.
 
-      Sommet : $f(3) = 2 \times (3 - 1) \times (3 - 5) = 2 \times 2 \times (-2) = -8$, donc $S(3~;~-8)$.
-
-      $a = 2 > 0$ : la parabole est tournée vers le haut, $f$ admet un minimum $-8$ en $3$.
+      $a = 2 > 0$ : minimum $-8$ en $3$.
 
       \begin{tikzpicture}[scale=0.8]
 \tkzTabInit[lgt=1.2,espcl=1.8]{$x$/0.8,$f$/1.4}{$-\infty$,$3$,$+\infty$}
 \tkzTabVar{+/ ,-/$-8$,+/ }
 \end{tikzpicture}
-    \end{multihideW}
+    \end{reponse}
   \end{minipage}
   \hfill
   \begin{minipage}[t]{0.4\linewidth}
 
-    \begin{tikzpicture}[x=0.7cm, y=0.22cm]
+    \begin{tikzpicture}[x=0.74cm, y=0.34cm]
 \repereG{-1}{7}{-9}{11}{2,4,6}{-8,-4,4,8}
 \hidetk{
 \draw[blue, thick, domain=-0.2:6.2, samples=60] plot (\x,{2*(\x-1)*(\x-5)});
@@ -214,59 +342,67 @@
   \end{minipage}
 \end{example}
 
-\section{Forme développée $ax^2 + bx + c$}
+\Needspace*{19\baselineskip}
+\section{Forme développée}
+\subsection{Développer, montrer une égalité}
 
-\begin{method}{Passer de la forme factorisée à la forme développée}{}
-  On développe le produit (double distributivité), puis on réduit.
+\begin{method}{Développer ; montrer que deux expressions sont égales}{}
+  \textbf{Développer} : double distributivité, puis on réduit.
+
+  \textbf{Montrer que} $f(x) = a\,(x - x_1)(x - x_2)$ : on développe la forme factorisée et on retrouve $f(x)$.
+
+  Le coefficient $a$ est le même dans les deux formes.
 \end{method}
 
-\begin{example}
-  Développer $f(x) = 2(x - 1)(x - 5)$.
-  \begin{multihideW}[0.5em]
-    $f(x) = 2(x^2 - 5x - x + 5) = 2(x^2 - 6x + 5) = 2x^2 - 12x + 10$.
-  \end{multihideW}
-\end{example}
+\Needspace*{8\baselineskip}
+\begin{examples}
+  \begin{enumerate}
+    \item Développer la hauteur du dauphin $f(t) = -0{,}5\,(t - 1)(t - 5)$.
+    \begin{reponse}
+      $f(t) = -0{,}5\,(t^2 - 5t - t + 5) = -0{,}5\,(t^2 - 6t + 5) = -0{,}5t^2 + 3t - 2{,}5$.
+    \end{reponse}
+    \item Soit $f(x) = 2x^2 - 12x + 10$. Montrer que $f(x) = 2(x - 1)(x - 5)$.
+    \begin{reponse}
+      Pour tout réel $x$, $2(x - 1)(x - 5) = 2(x^2 - 5x - x + 5) = 2(x^2 - 6x + 5) = 2x^2 - 12x + 10$.
 
-\begin{remark}
-  Pour $f(x) = ax^2 + bx + c$, on a $f(0) = c$ : la parabole coupe l'axe des ordonnées au point $(0~;~c)$.
-\end{remark}
+      Donc $f(x) = 2(x - 1)(x - 5)$.
+    \end{reponse}
+  \end{enumerate}
+\end{examples}
+
+\Needspace*{21\baselineskip}
+\subsection{Axe de symétrie d'une forme développée}
 
 \begin{method}{Trouver l'axe de symétrie d'une forme développée}{}
   \begin{enumerate}
-    \item On résout l'équation $f(x) = c$ : elle se ramène à $ax^2 + bx = 0$, que l'on factorise par $x$.
-    \item Ses deux solutions sont symétriques par rapport à l'axe : l'axe passe \textbf{au milieu} de ces deux solutions.
-    \item On calcule l'ordonnée du sommet avec l'image de son abscisse.
+    \item $f(0) = c$ : on résout $f(x) = c$, c'est-à-dire $ax^2 + bx = 0$, ou $x(ax + b) = 0$.
+    \item L'axe passe \textbf{au milieu} des deux solutions.
+    \item L'ordonnée du sommet est l'image de son abscisse.
   \end{enumerate}
-  Aucune formule n'est à connaître.
 \end{method}
 
+\Needspace*{13\baselineskip}
 \begin{example}
   \begin{minipage}[t]{0.62\linewidth}
 
     Étude de $g(x) = -x^2 + 4x + 5$.
-    \begin{multihideW}[0.5em]
-      $g(0) = 5$. On résout $g(x) = 5$ :
+    \begin{reponse}[0.95cm]
+      $g(x) = 5 \iff x(-x + 4) = 0$, donc $x = 0$ ou $x = 4$.
 
-      $-x^2 + 4x + 5 = 5 \iff -x^2 + 4x = 0 \iff x(-x + 4) = 0$
+      Axe : $x = \dfrac{0 + 4}{2} = 2$. Sommet : $g(2) = 9$, donc $S(2~;~9)$.
 
-      $\iff x = 0$ ou $x = 4$.
-
-      Axe de symétrie : $x = \dfrac{0 + 4}{2} = 2$.
-
-      Sommet : $g(2) = -2^2 + 4 \times 2 + 5 = -4 + 8 + 5 = 9$, donc $S(2~;~9)$.
-
-      $a = -1 < 0$ : la parabole est tournée vers le bas, $g$ admet un maximum $9$ en $2$.
+      $a = -1 < 0$ : maximum $9$ en $2$.
 
       \begin{tikzpicture}[scale=0.8]
 \tkzTabInit[lgt=1.2,espcl=1.8]{$x$/0.8,$g$/1.4}{$-\infty$,$2$,$+\infty$}
 \tkzTabVar{-/ ,+/$9$,-/ }
 \end{tikzpicture}
-    \end{multihideW}
+    \end{reponse}
   \end{minipage}
   \hfill
   \begin{minipage}[t]{0.35\linewidth}
 
-    \begin{tikzpicture}[x=0.6cm, y=0.25cm]
+    \begin{tikzpicture}[x=0.64cm, y=0.34cm]
 \repereG{-2}{6}{-6}{10}{-1,2,4}{-4,4,8}
 \hidetk{
 \draw[blue, thick, domain=-1.5:5.5, samples=60] plot (\x,{-\x*\x+4*\x+5});
@@ -279,86 +415,161 @@
   \end{minipage}
 \end{example}
 
-\section{Les fonctions $x \mapsto ax^2$ et $x \mapsto ax^2 + c$}
+\Needspace*{12\baselineskip}
+\subsection{Cas $b = 0$ : les fonctions $x \mapsto ax^2$ et $x \mapsto ax^2 + c$}
+
+Avec $b = 0$, l'équation $f(x) = c$ donne $ax^2 = 0$, donc $x = 0$.
 
 \begin{proposition}{}{}
   \begin{multihide}
-    Pour $f(x) = ax^2 + c$ (cas où $b = 0$) : l'axe de symétrie est \textbf{l'axe des ordonnées} et le sommet est le point $S(0~;~c)$. Pour $f(x) = ax^2$, le sommet est l'origine du repère.
+    Pour $f(x) = ax^2 + c$ : l'axe de symétrie est \textbf{l'axe des ordonnées} et le sommet est $S(0~;~c)$.
+
+    Pour $f(x) = ax^2$, le sommet est l'origine du repère.
   \end{multihide}
 \end{proposition}
 
+\Needspace*{8\baselineskip}
+\begin{example}
+  \begin{minipage}[t]{0.6\linewidth}
+
+    Donner l'axe de symétrie, le sommet et les variations de $f(x) = -2x^2 + 8$.
+    \begin{reponse}[1.9cm]
+      Axe de symétrie : l'axe des ordonnées. Sommet : $S(0~;~8)$.
+
+      $a = -2 < 0$ : $f$ est croissante puis décroissante, avec un maximum $8$ en $0$.
+    \end{reponse}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.36\linewidth}
+
+    \begin{tikzpicture}[x=0.85cm, y=0.48cm]
+\repereG{-3}{3}{-2}{9}{-2,2}{4,8}
+\hidetk{
+\draw[blue, thick, domain=-2.15:2.15, samples=50] plot (\x,{-2*\x*\x+8});
+\draw[dashed, red] (0,-2) -- (0,9);
+\fill (0,8) circle (2.5pt) node[above right] {\scriptsize $S$};
+}
+\end{tikzpicture}
+  \end{minipage}
+\end{example}
+
+\Needspace*{26\baselineskip}
+\subsection{Associer une parabole à son expression}
+
 \begin{method}{Associer une parabole à son expression}{}
-  \begin{enumerate}
-    \item Le signe de $a$ : parabole tournée vers le haut ($a > 0$) ou vers le bas ($a < 0$).
-    \item L'image de $0$ : point d'intersection avec l'axe des ordonnées.
-    \item Les racines : points d'intersection avec l'axe des abscisses.
-  \end{enumerate}
+  On regarde le signe de $a$ (parabole vers le haut ou vers le bas), l'image de $0$ (intersection avec l'axe des ordonnées) et les racines (intersections avec l'axe des abscisses).
 \end{method}
 
+\Needspace*{18\baselineskip}
 \begin{example}
-  Associer chaque parabole à son expression : $f_1(x) = x^2 - 4$, \quad $f_2(x) = -0{,}5x^2 + 2$, \quad $f_3(x) = (x - 1)(x - 3)$, \quad $f_4(x) = -(x + 1)(x - 3)$.
+  Associer chaque parabole à son expression.
+  \[ f_1(x) = x^2 - 4 \qquad f_2(x) = -0{,}5x^2 + 2 \qquad f_3(x) = (x - 1)(x - 3) \qquad f_4(x) = -(x + 1)(x - 3) \]
 
   \begin{tabular}{@{}C{0.23\linewidth}C{0.23\linewidth}C{0.23\linewidth}C{0.23\linewidth}@{}}
-    \begin{tikzpicture}[scale=0.42]
+    \begin{tikzpicture}[scale=0.5]
 \repereG{-3}{4}{-4}{4}{-2,2}{-4,2}
 \draw[blue, thick, domain=-1.6:3.6, samples=50] plot (\x,{-(\x+1)*(\x-3)});
 \end{tikzpicture}
     &
-    \begin{tikzpicture}[scale=0.42]
+    \begin{tikzpicture}[scale=0.5]
 \repereG{-3}{4}{-4}{4}{-2,2}{-4,2}
 \draw[blue, thick, domain=-2.45:2.45, samples=50] plot (\x,{\x*\x-4});
 \end{tikzpicture}
     &
-    \begin{tikzpicture}[scale=0.42]
+    \begin{tikzpicture}[scale=0.5]
 \repereG{-3}{4}{-4}{4}{-2,2}{-4,2}
 \draw[blue, thick, domain=-0.3:4, samples=50] plot (\x,{(\x-1)*(\x-3)});
 \end{tikzpicture}
     &
-    \begin{tikzpicture}[scale=0.42]
+    \begin{tikzpicture}[scale=0.5]
 \repereG{-3}{4}{-4}{4}{-2,2}{-4,2}
 \draw[blue, thick, domain=-3:3, samples=50] plot (\x,{-0.5*\x*\x+2});
 \end{tikzpicture}
     \\
-    Courbe A : \hideM{f_4} & Courbe B : \hideM{f_1} & Courbe C : \hideM{f_3} & Courbe D : \hideM{f_2}
+    Courbe A & Courbe B & Courbe C & Courbe D
   \end{tabular}
+  \begin{reponse}
+    Courbe A : $f_4$ (tournée vers le bas, racines $-1$ et $3$).
+
+    Courbe B : $f_1$ (tournée vers le haut, $f_1(0) = -4$).
+
+    Courbe C : $f_3$ (tournée vers le haut, racines $1$ et $3$).
+
+    Courbe D : $f_2$ (tournée vers le bas, $f_2(0) = 2$).
+  \end{reponse}
 \end{example}
 
-\section{Factoriser connaissant une racine}
+\Needspace*{11\baselineskip}
+\section{Factoriser une forme développée}
+\subsection{Vérifier qu'un nombre est racine}
+
+\begin{method}{Vérifier qu'un nombre est racine}{}
+  On calcule l'image de ce nombre : il est racine si et seulement si son image vaut $0$.
+\end{method}
+
+\Needspace*{8\baselineskip}
+\begin{example}
+  Soit $f(x) = x^2 - 5x + 6$. Le nombre $2$ est-il racine de $f$~? Et le nombre $1$~?
+  \begin{reponse}
+    $f(2) = 4 - 10 + 6 = 0$ : $2$ est une racine. $f(1) = 1 - 5 + 6 = 2 \neq 0$ : $1$ n'en est pas une.
+  \end{reponse}
+\end{example}
+
+\Needspace*{16\baselineskip}
+\subsection{Factoriser}
+
+\begin{proposition}{Factorisation}{}
+  \begin{multihide}
+    Si $x_1$ et $x_2$ sont deux racines distinctes de $f(x) = ax^2 + bx + c$, alors
+    \[ f(x) = a\,(x - x_1)(x - x_2). \]
+  \end{multihide}
+\end{proposition}
+
+\Needspace*{8\baselineskip}
+\begin{example}
+  Soit $f(x) = 3x^2 - 9x + 6$. Calculer $f(1)$ et $f(2)$, puis en déduire une forme factorisée de $f(x)$.
+  \begin{reponse}
+    $f(1) = 3 - 9 + 6 = 0$ et $f(2) = 12 - 18 + 6 = 0$ : racines $1$ et $2$.
+
+    Avec $a = 3$ : $f(x) = 3(x - 1)(x - 2)$.
+  \end{reponse}
+\end{example}
 
 \begin{method}{Factoriser dans des cas simples}{}
   \begin{itemize}
-    \item \textbf{Sans terme constant} ($c = 0$) : on factorise par $x$. Par exemple, $x^2 - 4x = x(x - 4)$.
-    \item \textbf{Une racine $r$ est connue} : on écrit $f(x) = a\,(x - r)(x - k)$, où $a$ est le coefficient de $x^2$. On trouve $k$ en comparant les termes constants, puis on vérifie en développant.
+    \item \textbf{Sans terme constant} ($c = 0$) : on factorise par $x$, par exemple $x^2 - 4x = x(x - 4)$.
+    \item \textbf{Une racine $r$ est connue} : on écrit $f(x) = a\,(x - r)(x - k)$, puis on trouve $k$ en comparant les termes constants.
   \end{itemize}
 \end{method}
 
-\begin{examples}
-  \begin{enumerate}
-    \item Factoriser $f(x) = x^2 - 5x + 6$, sachant que $2$ est une racine.
-    \begin{multihideW}[0.5em]
-      $f(x) = (x - 2)(x - k)$. Le terme constant de $(x - 2)(x - k)$ est $(-2) \times (-k) = 2k$, donc $2k = 6$ et $k = 3$.
+\Needspace*{8\baselineskip}
+\begin{example}
+  Factoriser $f(x) = x^2 + x - 6$, sachant que $2$ est une racine.
+  \begin{reponse}
+    $f(x) = (x - 2)(x - k)$, de terme constant $(-2) \times (-k) = 2k$. Donc $2k = -6$ et $k = -3$.
 
-      $f(x) = (x - 2)(x - 3)$. Vérification : $(x - 2)(x - 3) = x^2 - 3x - 2x + 6 = x^2 - 5x + 6$.
-    \end{multihideW}
+    $f(x) = (x - 2)(x + 3)$. Vérification : $x^2 + 3x - 2x - 6 = x^2 + x - 6$.
+  \end{reponse}
+\end{example}
 
-    \item Vérifier que $3$ est une racine de $h(x) = 2x^2 - 2x - 12$, puis factoriser $h(x)$.
-    \begin{multihideW}[0.5em]
-      $h(3) = 2 \times 9 - 2 \times 3 - 12 = 18 - 6 - 12 = 0$ : $3$ est une racine.
+\Needspace*{10\baselineskip}
+\subsection{Étudier le signe d'une forme développée}
 
-      $h(x) = 2(x - 3)(x - k)$. Terme constant : $2 \times (-3) \times (-k) = 6k$, donc $6k = -12$ et $k = -2$.
+\begin{method}{Étudier le signe d'une forme développée}{}
+  On factorise $f(x)$, puis on étudie le signe de la forme factorisée (partie 1.3).
+\end{method}
 
-      $h(x) = 2(x - 3)(x + 2)$. Vérification : $2(x^2 + 2x - 3x - 6) = 2(x^2 - x - 6) = 2x^2 - 2x - 12$.
-    \end{multihideW}
-  \end{enumerate}
-\end{examples}
+\Needspace*{12\baselineskip}
+\begin{example}
+  Étudier le signe de $f(x) = x^2 - 5x + 6$.
+  \begin{reponse}
+    $f(2) = 0$ et $f(3) = 0$, et $a = 1$ : $f(x) = (x - 2)(x - 3)$.
 
-\begin{savoir}{}{}
-\begin{itemize}[label=--]
-  \item Donner les racines d'une forme factorisée ; vérifier qu'un nombre est racine,
-  \item Dresser le tableau de signes d'une forme factorisée,
-  \item Déterminer l'axe de symétrie, le sommet et les variations (forme factorisée ou développée),
-  \item Développer une forme factorisée ; trouver l'axe en résolvant $f(x) = c$,
-  \item Associer une parabole à son expression,
-  \item Factoriser dans des cas simples, connaissant une racine.
-\end{itemize}
-\end{savoir}
+    $a > 0$ : $f(x)$ est positif à l'extérieur des racines, négatif entre elles.
+
+    \begin{tikzpicture}[scale=0.8]
+\tkzTabInit[lgt=1.4,espcl=2]{$x$/0.8,$f(x)$/0.8}{$-\infty$,$2$,$3$,$+\infty$}
+\tkzTabLine{,+,z,-,z,+,}
+\end{tikzpicture}
+  \end{reponse}
+\end{example}

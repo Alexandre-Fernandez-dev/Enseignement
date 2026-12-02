@@ -1,0 +1,291 @@
+% Source : 2026-2027/Premières ST2S/Ch 5 - Fonctions du second degré/Exercices/1ST2S_Ch5_Exos.tex
+% --- Figures définies dans le préambule ---
+% Axes et graduations d'un repère (dans un tikzpicture) :
+% \axes{xmin}{xmax}{ymin}{ymax}{graduations x}{graduations y}
+\newcommand{\axes}[6]{
+\draw[->] (#1,0) -- (#2,0);
+\draw[->] (0,#3) -- (0,#4);
+\foreach \x in {#5} {\draw (\x,0) ++(0,-2pt) -- ++(0,4pt); \node[below, font=\scriptsize] at (\x,0) {$\x$};}
+\foreach \y in {#6} {\draw (0,\y) ++(-2pt,0) -- ++(4pt,0); \node[left, font=\scriptsize] at (0,\y) {$\y$};}
+\node[below left, font=\scriptsize] at (0,0) {$0$};
+}
+% --- Fin des figures ---
+
+\flushbottom
+
+\fancyhf{}
+\fancyhead[L]{ {\Niveau}}
+\fancyhead[C]{ {\Chapitre}}
+\fancyhead[R]{ {\Document}}
+\fancyfoot[L]{ A. Fernandez }
+\fancyfoot[R]{{\thepage\  / \pageref{LastPage}}}
+
+\begin{center}
+{\Large\textbf{Fonctions du second degré -- Exercices}}
+\end{center}
+
+\partie{Forme factorisée : racines et signe}
+
+\begin{exercice}{1}
+Donner les racines de chaque fonction, c'est-à-dire les solutions de l'équation $f(x) = 0$.
+\begin{tasks}(2)
+  \task $f(x) = -3(x - 1)(x + 2)$
+  \task $g(x) = 2(x - 4)(x + 6)$
+  \task $h(x) = 5x(x - 3)$
+  \task $k(t) = -(t + 1)(t - 7)$
+\end{tasks}
+\end{exercice}
+
+\begin{exercice}{2}
+\cote{0.5}{
+La courbe ci-contre représente une fonction $f$ de la forme $f(x) = a(x - x_1)(x - x_2)$, avec $x_1 < x_2$.
+\begin{enumerate}[label=\arabic*.]
+  \item Lire les racines $x_1$ et $x_2$.
+  \item Lire $f(1)$.
+  \item En déduire la valeur de $a$.
+  \item En déduire l'expression de $f(x)$.
+\end{enumerate}}{
+\begin{tikzpicture}[x=0.75cm, y=0.32cm, >={Latex[length=1.5mm]}]
+\draw[gray!45, very thin, xstep=1, ystep=1] (-2,-4) grid (4,9);
+\axes{-2}{4.4}{-4}{9.6}{-1,1,2,3}{-2,2,4,6,8}
+\draw[thick, domain=-1.4:3.4, samples=60] plot (\x,{-2*(\x+1)*(\x-3)});
+\node[right, font=\small] at (2.9,3) {$\mathcal{C}_f$};
+\end{tikzpicture}}
+\end{exercice}
+
+\begin{exercice}{3}
+\begin{enumerate}[label=\arabic*.]
+  \item Dresser le tableau de signes de $g(x) = 2(x + 1)(x + 4)$ sur $\mathbb{R}$.
+  \item Soit $h(x) = -3(x - 1)(x - 3)$.
+  \begin{enumerate}[label=\alph*.]
+    \item Dresser le tableau de signes de $h(x)$ sur $\mathbb{R}$.
+    \item En déduire les solutions de l'inéquation $h(x) < 0$ (entraînement).
+  \end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{4 (pour aller plus loin)}
+\begin{enumerate}[label=\arabic*.]
+  \item Donner une expression d'une fonction $B$ du second degré qui a le tableau de signes suivant.
+
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{|c|C{0.9cm}C{0.5cm}C{0.9cm}C{0.5cm}C{0.9cm}C{0.5cm}C{0.9cm}|}
+    \hline
+    $x$ & $-\infty$ & & $-5$ & & $2$ & & $+\infty$ \\ \hline
+    $B(x)$ & & $-$ & $0$ & $+$ & $0$ & $-$ & \\ \hline
+  \end{tabular}
+  \item On suppose de plus que $B(0) = 10$. Donner l'expression de $B(x)$.
+\end{enumerate}
+\end{exercice}
+
+\partie{La parabole : allure, axe de symétrie, sommet, variations}
+
+\begin{exercice}{5}
+Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = 2(x + 1)(x - 3)$.
+\begin{enumerate}[label=\arabic*.]
+  \item Déterminer les racines de $f$.
+  \item Donner l'équation de l'axe de symétrie de la courbe représentative de $f$.
+  \item La fonction $f$ admet-elle un minimum ou un maximum sur $\mathbb{R}$~? En quelle valeur est-il atteint~?
+  \item Que vaut cet extremum~?
+  \item Dresser le tableau de variations de $f$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{6}
+Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = -(x + 1)(x - 5)$.
+\begin{enumerate}[label=\arabic*.]
+  \item Déterminer les racines de $f$, puis les coordonnées du sommet de sa courbe. S'agit-il d'un minimum ou d'un maximum~?
+  \item Dresser le tableau de signes de $f(x)$.
+  \item Compléter le tableau de valeurs, puis tracer la courbe de $f$ dans le repère.
+\end{enumerate}
+
+\begin{minipage}[c]{0.48\linewidth}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|*{7}{C{0.55cm}|}}
+  \hline
+  $x$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ \\ \hline
+  $f(x)$ & & & & & & & \\ \hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+
+\begin{tikzpicture}[x=0.7cm, y=0.3cm, >={Latex[length=1.5mm]}]
+\draw[gray!45, very thin, xstep=1, ystep=1] (-2,-2) grid (6,10);
+\axes{-2}{6.4}{-2}{10.6}{-1,1,2,3,4,5}{2,4,6,8,10}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\partie{Forme développée}
+
+\begin{exercice}{7}
+\begin{enumerate}[label=\arabic*.]
+  \item Développer et réduire $f(x) = 3(x - 2)(x + 5)$, puis donner les coefficients $a$, $b$ et $c$.
+  \item Montrer que, pour tout réel $t$, $2t^2 - 4t - 6 = 2(t + 1)(t - 3)$.
+  \item Développer et réduire $g(x) = -0{,}5(x + 2)(x - 6)$ (entraînement).
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{8}
+\begin{enumerate}[label=\arabic*.]
+  \item Soit $f(x) = x^2 - 6x + 5$.
+  \begin{enumerate}[label=\alph*.]
+    \item Calculer $f(0)$.
+    \item Résoudre l'équation $f(x) = 5$.
+    \item En déduire l'axe de symétrie de la parabole, puis les coordonnées de son sommet.
+    \item Dresser le tableau de variations de $f$.
+  \end{enumerate}
+  \item Même étude pour $g(x) = -2x^2 + 8x + 1$ (entraînement).
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{9}
+Dresser le tableau de variations de chaque fonction, définie sur $\mathbb{R}$. Préciser les coordonnées du sommet de la parabole.
+\begin{tasks}(3)
+  \task $f(x) = -2x^2 + 1$
+  \task $g(x) = 3x^2 + 2$
+  \task $h(x) = 5 - 4x^2$
+\end{tasks}
+\end{exercice}
+
+\begin{exercice}{10}
+\cote{0.58}{
+La courbe ci-contre représente une fonction $f$ de la forme $f(x) = ax^2 + c$.
+\begin{enumerate}[label=\arabic*.]
+  \item Lire $f(0)$ et $f(1)$.
+  \item En déduire la valeur de $c$, puis celle de $a$.
+  \item Lire graphiquement les solutions de l'équation $f(x) = 4$, puis les vérifier par le calcul.
+\end{enumerate}}{
+\begin{tikzpicture}[x=0.85cm, y=0.34cm, >={Latex[length=1.5mm]}]
+\draw[gray!45, very thin, xstep=1, ystep=1] (-3,-5) grid (3,6);
+\axes{-3}{3.4}{-5}{6.6}{-2,-1,1,2}{-4,-2,2,4}
+\draw[thick, domain=-2.45:2.45, samples=50] plot (\x,{2*\x*\x-4});
+\node[right, font=\small] at (1.2,-2) {$\mathcal{C}_f$};
+\end{tikzpicture}}
+\end{exercice}
+
+\begin{exercice}{11}
+\cote{0.42}{
+Associer chaque fonction à sa courbe :
+\[ f_1(x) = x^2 + 1, \qquad f_2(x) = \frac{x^2}{9}, \]
+\[ f_3(x) = -\frac{x^2}{5} - 2, \qquad f_4(x) = \frac{x^2}{3}. \]
+Justifier. On pourra calculer l'image de $0$, puis celle de $3$.}{
+\begin{tikzpicture}[x=0.45cm, y=0.3cm, >={Latex[length=1.5mm]}]
+\draw[gray!45, very thin, xstep=1, ystep=1] (-6,-6) grid (6,9);
+\axes{-6}{6.4}{-6}{9.6}{-6,-3,3,6}{-4,-2,2,4,6,8}
+\draw[thick, domain=-2.83:2.83, samples=50] plot (\x,{\x*\x+1});
+\draw[thick, domain=-5.2:5.2, samples=50] plot (\x,{\x*\x/3});
+\draw[thick, domain=-6:6, samples=50] plot (\x,{\x*\x/9});
+\draw[thick, domain=-4.47:4.47, samples=50] plot (\x,{-\x*\x/5-2});
+\node[right, font=\small] at (2.83,9) {$\mathcal{C}_A$};
+\node[right, font=\small] at (5.2,9) {$\mathcal{C}_B$};
+\node[above, font=\small] at (5.5,4) {$\mathcal{C}_C$};
+\node[right, font=\small] at (4.47,-6) {$\mathcal{C}_D$};
+\end{tikzpicture}}
+\end{exercice}
+
+\partie{Factoriser une forme développée}
+
+\begin{exercice}{12}
+Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^2 + 2x - 3$.
+\begin{enumerate}[label=\arabic*.]
+  \item Parmi les nombres $1$, $2$ et $-3$, lesquels sont des racines de $f$~? Justifier par un calcul.
+  \item En déduire une forme factorisée de $f(x)$, puis la vérifier en développant.
+  \item Dresser le tableau de signes de $f(x)$ sur $\mathbb{R}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{13 (entraînement)}
+Soit $f(x) = 2x^2 + 6x - 20$.
+\begin{enumerate}[label=\arabic*.]
+  \item Calculer $f(-5)$, $f(-1)$, $f(1)$ et $f(2)$.
+  \item En déduire une forme factorisée de $f(x)$. Vérifier en développant.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{14}
+\cote{0.6}{
+Soit $f(x) = -4x^2 + 36$. Sa courbe est donnée ci-contre.
+\begin{enumerate}[label=\arabic*.]
+  \item Résoudre graphiquement $f(x) = 0$, puis $f(x) = 20$.
+  \item Vérifier par le calcul que $3$ et $-3$ sont des racines de $f$.
+  \item En déduire une forme factorisée de $f(x)$.
+  \item Dresser le tableau de signes de $f(x)$.
+\end{enumerate}}{
+\begin{tikzpicture}[x=0.6cm, y=0.07cm, >={Latex[length=1.5mm]}]
+\draw[gray!45, very thin, xstep=1, ystep=4] (-4,-8) grid (4,40);
+\axes{-4}{4.4}{-8}{42}{-3,-2,2,3}{20,36}
+\draw[thick, domain=-3.3:3.3, samples=50] plot (\x,{-4*\x*\x+36});
+\end{tikzpicture}}
+\end{exercice}
+
+\begin{exercice}{15}
+Factoriser chaque expression, puis vérifier en développant.
+\begin{tasks}(2)
+  \task $f(x) = x^2 + 2x - 8$, sachant que $2$ est une racine
+  \task $g(x) = 2x^2 - 4x - 6$, sachant que $3$ est une racine
+  \task $h(x) = x^2 - 6x$
+  \task $k(x) = -3x^2 + 12x$
+\end{tasks}
+\end{exercice}
+
+\begin{exercice}{16}
+Soit $f(x) = 4x^2 + 8x - 60$.
+\begin{enumerate}[label=\arabic*.]
+  \item Montrer que $3$ est une racine de $f$.
+  \item Calculer $f(-5)$.
+  \item En déduire une forme factorisée de $f(x)$.
+  \item Dresser le tableau de signes de $f(x)$, puis résoudre l'inéquation $f(x) \leqslant 0$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{17 (entraînement)}
+Soit $f(t) = 2t^2 - 16t + 24$.
+\begin{enumerate}[label=\arabic*.]
+  \item Vérifier que $2$ est une racine de $f$.
+  \item On admet que la droite d'équation $t = 4$ est l'axe de symétrie de la courbe de $f$. En déduire la deuxième racine de $f$.
+  \item En déduire une forme factorisée de $f(t)$.
+\end{enumerate}
+\end{exercice}
+
+\partie{Problèmes}
+
+\begin{exercice}{18}
+Un centre de vaccination est ouvert de 8 h à 21 h. Le nombre de personnes présentes dans le centre à l'heure $t$ est modélisé par
+\[ C(t) = -8t^2 + 232t - 1\,232, \qquad t \in [8~;~21]. \]
+\begin{enumerate}[label=\arabic*.]
+  \item Combien de personnes sont présentes à 11 h~?
+  \item Montrer que, pour tout $t \in [8~;~21]$, $C(t) = -8(t - 7)(t - 22)$.
+  \item En déduire l'heure à laquelle l'affluence est maximale.
+  \item Combien de personnes sont alors présentes dans le centre~?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{19}
+Un joueur renvoie une balle de tennis. La hauteur de la balle, en mètres, en fonction de la distance horizontale $x$ au joueur, en mètres, est modélisée par la fonction $f$ définie sur $[0~;~11]$ par
+\[ f(x) = -0{,}05x^2 + 0{,}4x + 1{,}65. \]
+\cote{0.4}{
+\begin{enumerate}[label=\arabic*.]
+  \item Déterminer graphiquement :
+  \begin{enumerate}[label=\alph*.]
+    \item la distance parcourue lorsque la balle touche le sol ;
+    \item la distance parcourue lorsque la balle atteint sa hauteur maximale.
+  \end{enumerate}
+\end{enumerate}}{
+\begin{tikzpicture}[x=0.66cm, y=1.05cm, >={Latex[length=1.5mm]}]
+\draw[gray!45, very thin, xstep=1, ystep=0.5] (0,0) grid (12,3);
+\axes{0}{12.4}{0}{3.4}{1,2,3,4,5,6,7,8,9,10,11}{1,2,3}
+\draw[thick, domain=0:11, samples=60] plot (\x,{-0.05*\x*\x+0.4*\x+1.65});
+\node[below, font=\scriptsize] at (10.5,-0.45) {distance (m)};
+\node[above right, font=\scriptsize] at (0,3.3) {hauteur (m)};
+\end{tikzpicture}}
+\begin{enumerate}[label=\arabic*., start=2]
+  \item \begin{enumerate}[label=\alph*.]
+    \item Calculer $f(11)$. Que retrouve-t-on~?
+    \item Montrer que $-3$ est une racine de $f$.
+    \item En déduire une forme factorisée de $f(x)$.
+    \item Retrouver par le calcul l'équation de l'axe de symétrie de la courbe, puis la hauteur maximale de la balle.
+    \item En utilisant la symétrie de la courbe, résoudre l'équation $f(x) = 1{,}65$. Interpréter le résultat.
+  \end{enumerate}
+\end{enumerate}
+\end{exercice}

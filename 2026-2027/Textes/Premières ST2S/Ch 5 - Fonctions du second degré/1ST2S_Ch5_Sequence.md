@@ -21,7 +21,7 @@ Le cours de spécialité est construit autour du discriminant et de la forme can
 
 | Document 2024-2025 | Utilisation en ST2S |
 |---|---|
-| Activité 1 « saut du dauphin » | **Reprise et raccourcie** : elle n'introduit que la partie 1 du cours (forme factorisée, racines, forme développée). Le dauphin sort de l'eau à $t = 1$ et replonge à $t = 5$, d'où $f(t) = a(t - 1)(t - 5)$ : le lien avec la forme factorisée est direct. Avec $f(2) = 1{,}5$, on trouve $a = -0{,}5$ ; toutes les valeurs du tableau se calculent sans calculatrice ($0$ ; $1{,}5$ ; $2$ ; $1{,}5$ ; $0$). La seconde racine est passée de $7$ à $5$ (retour d'un collègue, 27/11) pour raccourcir le tableau. L'axe de symétrie et le sommet sont laissés à la séance 3. |
+| Activité 1 « saut du dauphin » | **Reprise et raccourcie** : elle introduit la partie 1 du cours (forme factorisée, racines) ; sa question 5 (développer) prépare la partie 3. Le dauphin sort de l'eau à $t = 1$ et replonge à $t = 5$, d'où $f(t) = a(t - 1)(t - 5)$ : le lien avec la forme factorisée est direct. Avec $f(2) = 1{,}5$, on trouve $a = -0{,}5$ ; toutes les valeurs du tableau se calculent sans calculatrice ($0$ ; $1{,}5$ ; $2$ ; $1{,}5$ ; $0$). La seconde racine est passée de $7$ à $5$ (retour d'un collègue, 27/11) pour raccourcir le tableau. L'axe de symétrie et le sommet sont laissés à la séance 3. |
 | Activité 2 « racines » (GeoGebra) | Remplacée par le fichier `1ST2S_Ch5_Parabole.ggb` (curseurs $a$, $x_1$, $x_2$ ; $c$ masqué). La partie 4 (complétion du carré, $\Delta$) est supprimée. |
 | Cours, parties « Équations de degré 3 et 4 » | Non reprises : hors du chapitre. |
 | Exercices 1 à 13 | Presque tous demandent $\Delta$ : on ne garde que les équations produit nul (« $(x - 5)(x + 7) = 0$ ») et l'étude de signe de $(x - 1)(x - 4)$. |
@@ -35,7 +35,8 @@ Le cours de spécialité est construit autour du discriminant et de la forme can
 | Activité 1 (dauphin) et corrigé | `Activités/Activité 1/1ST2S_Ch5_Act1.tex`, `1ST2S_Ch5_Act1_Corrige.tex` |
 | Fichier GeoGebra (parabole, curseurs $a$, $x_1$, $x_2$, $c$) | `Activités/Activité 1/1ST2S_Ch5_Parabole.ggb`, généré par `genere_ggb.py` |
 | Cours (prof et élève) | `Cours/1ST2S_Ch5_Cours.tex` |
-| Fiche d'exercices et corrigé | `Exercices/1ST2S_Ch5_Exos.tex`, `Exercices/Corrigés/1ST2S_Ch5_Exos_Corrige.tex` |
+| Fiche d'exercices (19 exercices, 4 pages, recto verso) | `Exercices/1ST2S_Ch5_Exos.tex` ; corrigé à faire : `Exercices/Corrigés/1ST2S_Ch5_Exos_Corrige.tex` |
+| Sélection dans le manuel Lelivrescolaire 2021, sources de la feuille | `Exercices/Extraction_Livrescolaire.md`, `Exercices/1ST2S_Ch5_Exos_Sources.md` (captures dans `livrescolaire-2021/`, non versionnées) |
 | Contrôle formatif A/B | `Contrôles/Form 1/` |
 
 ## Questions flash de la période
@@ -45,57 +46,71 @@ Le cours de spécialité est construit autour du discriminant et de la forme can
 | 30/11 | Ordres de grandeur | Développer $(a+b)^2$, $(a-b)^2$ | Probabilités |
 | 14/12 | Conversions | Suites | Pourcentages, coefficient multiplicateur |
 
-Les questions flash du 02/11 (signe des fonctions affines, tableaux de signes graphiquement) et du 16/11 (équations produit nul) ont préparé ce chapitre : on s'appuie dessus dès la séance 2. Le développement de $(a+b)^2$ commence en questions flash avec le chapitre (30/11) et accompagne la forme développée (séance 4).
+Les questions flash du 02/11 (signe des fonctions affines, tableaux de signes graphiquement) et du 16/11 (équations produit nul) ont préparé ce chapitre : on s'appuie dessus dès la séance 2 (racines, signe) et à la séance 6 (factorisation). Le développement de $(a+b)^2$ commence en questions flash avec le chapitre (30/11) et accompagne le développement (séance 4).
 
 ## Séances
 
 Une séance d'1 h compte environ 10 min de questions flash. En classe, on garde les exercices qui installent la notion. La suite d'un exercice commencé, ou un exercice du même type, est donnée en devoir (environ 15 min de travail).
 
+Les séances 1 et 2, 3 et 4, 6 et 7 se suivent le même vendredi : un devoir n'est donné qu'en fin de 2e heure ou le jeudi. Au plus deux exercices en classe par séance (l'un court ou à l'oral).
+
+Plan du cours : une forme à la fois. On tire tout de la forme factorisée (celle de l'activité), puis on passe à la forme développée, et enfin on factorise une forme développée pour retrouver racines et signe. Les numéros d'exercices renvoient à `Exercices/1ST2S_Ch5_Exos.tex`, rangés dans le même ordre :
+1. Forme factorisée : racines et signe (1.1 définitions et racines ; 1.2 retrouver $a$ à partir des racines et d'un point ; 1.3 signe) : ex. 1 à 4.
+2. La parabole (2.1 allure ; 2.2 axe et sommet ; 2.3 variations) : ex. 5 et 6.
+3. Forme développée (3.1 développer, montrer une égalité ; 3.2 axe en résolvant $f(x) = c$ ; 3.3 cas $b = 0$, $ax^2$ et $ax^2 + c$ ; 3.4 associer une parabole à son expression) : ex. 7 à 11.
+4. Factoriser une forme développée (4.1 vérifier qu'un nombre est racine ; 4.2 factoriser : deux racines connues, une seule racine, ou par $x$ ; 4.3 signe d'une forme développée en la factorisant) : ex. 12 à 17.
+5. Problèmes : ex. 18 et 19.
+
+Exercices et questions « entraînement », prévus ni en classe ni en devoir (élèves rapides, révisions avant le contrôle de janvier) : ex. 3 q2 b, ex. 7 q3, ex. 8 q2, ex. 13, ex. 15 b et d, ex. 17 ; ex. 4 pour aller plus loin.
+
 ### Séance 1 — Découverte : le saut du dauphin, puis cours (vendredi 04/12, 1re heure, après les révisions sur les suites)
+- Pas de questions flash : la séance commence par les révisions sur les suites (correction de l'exercice 13 du Ch4, environ 15 min).
 - **Activité 1** (environ 25 min) : la trajectoire est modélisée par $f(t) = a(t - t_1)(t - t_2)$.
   - Questions 1 et 2 : le dauphin est au niveau de l'eau à $t = 1$ et $t = 5$, donc $f(1) = f(5) = 0$, d'où $t_1 = 1$, $t_2 = 5$ et $f(t) = a(t - 1)(t - 5)$.
   - Question 3 : $f(2) = 1{,}5$ donne $a \times 1 \times (-3) = 1{,}5$, donc $a = -0{,}5$.
   - Question 4 : tableau de valeurs ($0$ ; $1{,}5$ ; $2$ ; $1{,}5$ ; $0$ ; $f(1)$, $f(2)$ et $f(5)$ sont déjà connus ; on peut répartir $f(3)$ et $f(4)$ entre les rangées), points placés dans le repère, puis courbe projetée avec `1ST2S_Ch5_Parabole.ggb` (la liste T affiche les points du tableau) : c'est une parabole.
   - Question 5 : $f(t) = -0{,}5(t^2 - 6t + 5) = -0{,}5t^2 + 3t - 2{,}5$.
   - Bilan : forme factorisée, racines (solutions de $f(x) = 0$), forme développée ; $a$ est le même dans les deux formes. Avec GeoGebra, faire varier $x_1$ et $x_2$ (la courbe coupe l'axe des abscisses en $x_1$ et $x_2$) puis, après la question 5, cocher « Afficher la forme développée » : la formule développée s'affiche et suit les curseurs.
-- **Cours**, dans la foulée : partie 1, exemple du dauphin, définition (forme développée, forme factorisée, racine), proposition sur les racines d'une forme factorisée et exemples.
-- **Devoir** : donner les racines de deux ou trois formes factorisées.
+- **Cours**, dans la foulée (environ 15 min) : 1.1 (exemple du dauphin, définition, proposition sur les racines, exemples).
+- Pas de devoir (la 2e heure suit).
 
-### Séance 2 — Forme factorisée : racines et signe (vendredi 04/12, 2e heure)
-- **Cours** : fin de la partie 1 : vérifier qu'un nombre est racine ; tableau de signes avec un facteur par ligne (lien avec le signe de $ax + b$, chapitre 3).
-- **En classe** : racines et tableau de signes de deux expressions factorisées.
-- **Devoir** : une troisième étude de signe ; vérifier qu'une valeur donnée est racine.
+### Séance 2 — Retrouver $a$, signe d'une forme factorisée (vendredi 04/12, 2e heure)
+- Questions flash (thèmes du 30/11), 8 min.
+- **Cours** : 1.2, rappel de la question 3 de l'activité (méthode et exemple, rapidement) ; 1.3, signe d'une forme factorisée (une ligne par facteur, comme au chapitre 3 ; proposition et tableau type).
+- **En classe** : ex. 1 à l'oral (3 min) ; ex. 3 q1.
+- **Devoir** pour le vendredi 11/12 : ex. 2 (retrouver $a$ sur une courbe) et ex. 3 q2 a.
 
-### Séance 3 — Forme factorisée : allure, axe, sommet, variations (vendredi 11/12, 1re heure)
-- **Démonstration GeoGebra projetée** (`1ST2S_Ch5_Parabole.ggb`, curseur $a$) : effet du signe de $a$ sur l'ouverture de la parabole ; retour au dauphin pour l'axe $t = 3$ et la hauteur maximale $f(3) = 2$ m.
-- **Cours** : allure selon le signe de $a$ ; l'axe de symétrie passe par le milieu des racines, $x = \frac{x_1 + x_2}{2}$ (justifié par la symétrie, sans formule générale) ; coordonnées du sommet ; tableau de variations.
-- **En classe** : étude complète de $f(x) = 2(x - 1)(x - 5)$ : racines, signe, axe, sommet, variations, allure.
-- **Devoir** : même étude pour une parabole tournée vers le bas.
+### Séance 3 — La parabole : allure, axe, sommet, variations (vendredi 11/12, 1re heure)
+- Questions flash, 8 min ; correction des ex. 2 et 3, 10 min.
+- **Cours** : partie 2 en entier. **Démonstration GeoGebra** (`1ST2S_Ch5_Parabole.ggb`, curseur $a$) : parabole tournée vers le haut ou le bas, axe au milieu des racines, sommet ; retour au dauphin (axe $t = 3$, hauteur maximale $f(3) = 2$ m). Exemple $2(x - 1)(x - 5)$.
+- **En classe** : ex. 5 (étude complète).
+- Pas de devoir (la 2e heure suit).
 
-### Séance 4 — Forme développée $ax^2 + bx + c$ (vendredi 11/12, 2e heure)
-- **Cours** : passer de la forme factorisée à la forme développée (développer) ; $f(0) = c$ ; trouver l'axe de symétrie en résolvant $f(x) = c$, c'est-à-dire $x(ax + b) = 0$ ; en déduire le sommet et les variations.
-- **En classe** : axe et sommet de deux fonctions sous forme développée.
-- **Devoir** : développer une forme factorisée et vérifier le résultat sur un exemple numérique.
+### Séance 4 — Forme développée : développer, axe en résolvant $f(x) = c$ (vendredi 11/12, 2e heure)
+- **Cours** : 3.1, rappel de la question 5 de l'activité (développer ; « montrer que », avec la rédaction de l'exemple) ; 3.2, $f(0) = c$ et axe en résolvant $f(x) = c$, exemple $-x^2 + 4x + 5$.
+- **En classe** : ex. 7 q1 ; ex. 8 q1.
+- **Devoir** pour le jeudi 17/12 : ex. 6 (étude et tracé) et ex. 7 q2 (montrer que).
 
-### Séance 5 — Paraboles $x \mapsto ax^2$ et $x \mapsto ax^2 + c$ ; associer une parabole à son expression (jeudi 17/12)
-- **Démonstration GeoGebra projetée** (`1ST2S_Ch5_Parabole.ggb` : afficher le curseur $c$ et la courbe $h$ dans la vue Algèbre) : effet de $c$ (translation verticale).
-- **Cours** : cas particuliers de la forme développée ($b = 0$) : axe de symétrie confondu avec l'axe des ordonnées, sommet $(0~;~c)$, variations selon le signe de $a$.
-- Associer une parabole à une expression $ax^2$, $ax^2 + c$ ou $a(x - x_1)(x - x_2)$ : signe de $a$, ordonnée à l'origine, racines.
-- **En classe** : un exercice d'association de quatre paraboles et quatre expressions.
-- **Devoir** : tableau de valeurs et tracé d'une parabole $ax^2 + c$.
+### Séance 5 — Cas $ax^2 + c$, associer une parabole à son expression (jeudi 17/12)
+- Questions flash (thèmes du 14/12), 8 min ; correction des ex. 6 et 7, 10 min.
+- **Cours** : 3.3, cas $b = 0$ (**démonstration GeoGebra** : afficher le curseur $c$ et la courbe $h$ dans la vue Algèbre) ; 3.4, méthode pour associer une parabole à son expression, exemple des quatre courbes.
+- **En classe** : ex. 9 à l'oral ; ex. 11.
+- **Devoir** pour le lendemain (court) : ex. 10.
 
-### Séance 6 — Factoriser connaissant une racine (vendredi 18/12, 1re heure)
-- **Cours** : factoriser dans des cas simples : facteur commun ($x^2 - 4x = x(x - 4)$), ou racine donnée et identification du deuxième facteur ; vérifier en développant. On peut alors étudier le signe d'une forme développée en la factorisant.
-- **En classe** : deux factorisations guidées, puis l'étude de signe de l'une des deux formes obtenues.
-- **Devoir** : une factorisation connaissant une racine.
+### Séance 6 — Vérifier une racine, factoriser (vendredi 18/12, 1re heure)
+- Correction de l'ex. 10, 5 min (pas de questions flash : la séance est chargée).
+- **Cours** : 4.1, vérifier qu'un nombre est racine ; 4.2, propriété de factorisation (deux racines connues : $f(x) = a(x - x_1)(x - x_2)$, exemple $3x^2 - 9x + 6$), puis cas simples (une seule racine connue, on compare les termes constants ; ou par $x$).
+- **En classe** : ex. 12 q1 et q2 ; ex. 15 a et c.
+- Pas de devoir (la 2e heure suit).
 
-### Séance 7 — Problèmes et synthèse (vendredi 18/12, 2e heure)
-- Pas de résolution graphique ni de balayage (retirés du cours).
-- **En classe** : un problème de modélisation en contexte sanitaire ou social (par exemple, nombre de patients pendant une épidémie modélisé par une parabole, bénéfice d'une association selon le prix d'un ticket).
-- **Devoir** : finir le problème ; exercice de synthèse (forme factorisée et forme développée) avant le contrôle.
+### Séance 7 — Signe d'une forme développée, synthèse (vendredi 18/12, 2e heure)
+- **Cours** : 4.3, signe d'une forme développée : on factorise, puis on étudie le signe de la forme factorisée (exemple $x^2 - 5x + 6$).
+- **En classe** : ex. 12 q3 (court) ; ex. 16 (racine donnée, factorisation, signe, inéquation). Ex. 18 (centre de vaccination) si le temps le permet.
+- **Devoir** pour la rentrée de janvier (vacances de Noël) : ex. 14 ($-4x^2 + 36$) et ex. 19 (synthèse : tennis), et ex. 18 s'il n'est pas fini.
 
 ### Séance 8 — Contrôle formatif (à placer en janvier)
 - Sujets A et B, même structure et même difficulté, calculatrice autorisée.
+- Correction des ex. 14 et 19 à la première séance de janvier, avant le contrôle.
 - Contenu : associer parabole et expression, racines et signe à partir de la forme factorisée, axe et sommet (forme factorisée et forme développée), tableau de variations, factorisation simple.
 
 ## Points de vigilance
@@ -105,4 +120,5 @@ Une séance d'1 h compte environ 10 min de questions flash. En classe, on garde 
 - Les tableaux de signes reprennent la méthode du chapitre 3 (signe de $ax + b$), une ligne par facteur.
 - Les variations se lisent grâce à la symétrie et au signe de $a$ : la dérivation n'arrive qu'au chapitre 8.
 - Choisir des contextes sanitaires et sociaux, comme le demande le niveau.
+- Le manuel Lelivrescolaire 2021 traite aussi le degré 3 (retiré du programme en 2025) et résout $x^2 = d$ : ces exercices sont écartés ou adaptés (voir `Exercices/Extraction_Livrescolaire.md`).
 - Le développement de $(a + b)^2$ n'est travaillé en questions flash que depuis le 30/11 : à la séance 4, privilégier encore le développement par double distributivité.
