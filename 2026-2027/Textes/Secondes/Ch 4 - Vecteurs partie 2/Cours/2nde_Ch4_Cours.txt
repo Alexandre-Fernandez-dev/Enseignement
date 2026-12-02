@@ -13,9 +13,11 @@
   \draw[gray!35, very thin, step=1] (#1,#3) grid (#2,#4);
   \draw[-{Latex[length=2mm]}] (#1,0) -- (#2+0.3,0);
   \draw[-{Latex[length=2mm]}] (0,#3) -- (0,#4+0.3);
-  \foreach \x in {#1,...,#2} {\ifnum\x=0 \else \node[below, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (\x,-0.18) {\small $\x$};\fi}
-  \foreach \y in {#3,...,#4} {\ifnum\y=0 \else \node[left, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (-0.1,\y) {\small $\y$};\fi}
-  \node[below left, inner sep=1pt] at (-0.05,-0.18) {\small $0$};
+  \foreach \x in {#1,...,#2} {\ifnum\x=0 \else\ifnum\x=1 \else \node[below, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (\x,-0.18) {\small $\x$};\fi\fi}
+  \foreach \y in {#3,...,#4} {\ifnum\y=0 \else\ifnum\y=1 \else \node[left, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] at (-0.1,\y) {\small $\y$};\fi\fi}
+  \draw[-{Stealth[length=2.2mm, width=2mm]}, line width=1.4pt] (0,0) -- (1,0) node[midway, below=4pt, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1] {$\vec\imath$};
+  \draw[-{Stealth[length=2.2mm, width=2mm]}, line width=1.4pt] (0,0) -- (0,1) node[midway, left=4pt, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1] {$\vec\jmath$};
+  \node[below left, inner sep=1pt] at (-0.05,-0.05) {\small $O$};
 }
 \newcommand{\croix}[1]{\node[inner sep=0pt] at (#1) {$\times$};}
 
@@ -61,7 +63,7 @@
   Le triplet $(O\,;\,\vec\imath,\vec\jmath)$ est un \textbf{repère} du plan, et le couple $(\vec\imath,\vec\jmath)$ est sa \textbf{base}.
   \begin{itemize}
     \item Le repère est \textbf{orthogonal} si $\vec\imath$ et $\vec\jmath$ ont des directions perpendiculaires.
-    \item Il est \textbf{normé} si $\vec\imath$ et $\vec\jmath$ ont la même norme.
+    \item Il est \textbf{normé} si $\vec\imath$ et $\vec\jmath$ ont la même norme (leurs directions ne sont pas forcément perpendiculaires).
     \item Il est \textbf{orthonormé} s'il est à la fois orthogonal et normé.
   \end{itemize}
   Quand on ne sait rien de plus sur $\vec\imath$ et $\vec\jmath$, on parle de repère \textbf{quelconque}.
@@ -69,42 +71,32 @@
 \end{definition}
 
 \begin{example}
-  Donner la nature de chaque repère.
+  Donner la nature de chaque repère~: quelconque, orthogonal, normé ou orthonormé.
 
-  \begin{center}
-  \begin{tabular}{ccc}
-    \begin{tikzpicture}[scale=1.2]
-\draw[gray!35, very thin, xstep=1, ystep=0.5] (-1,-1) grid (3,1.5);
-\draw[vec] (0,0) -- (1,0) node[midway, below] {$\vec\imath$};
-\draw[vec] (0,0) -- (0,0.5) node[midway, left] {$\vec\jmath$};
-\node[below left] at (0,0) {$O$};
-\end{tikzpicture}
-    &
-    \begin{tikzpicture}[scale=1.2]
+  \newcommand{\reperebase}[4]{
+    \begin{tikzpicture}[scale=1.5]
 \begin{scope}
-\clip (-1.5,-1) rectangle (2.5,1.5);
-\foreach \k in {-4,...,4} \draw[gray!35, very thin] ({\k-2*0.6},-2*0.8) -- ({\k+2*0.6},2*0.8);
-\foreach \k in {-2,...,2} \draw[gray!35, very thin] ({-3+\k*0.6},\k*0.8) -- ({4+\k*0.6},\k*0.8);
+\clip (-1.3,-1.1) rectangle (2.6,1.9);
+\foreach \k in {-6,...,6} \draw[gray!40, very thin] ({\k*#1-6*#3},{\k*#2-6*#4}) -- ({\k*#1+6*#3},{\k*#2+6*#4});
+\foreach \k in {-6,...,6} \draw[gray!40, very thin] ({\k*#3-6*#1},{\k*#4-6*#2}) -- ({\k*#3+6*#1},{\k*#4+6*#2});
 \end{scope}
-\draw[vec] (0,0) -- (1,0) node[midway, below] {$\vec\imath$};
-\draw[vec] (0,0) -- (0.6,0.8) node[midway, left] {$\vec\jmath$};
+\draw[vec] (0,0) -- (#1,#2) node[midway, below] {$\vec\imath$};
+\draw[vec] (0,0) -- (#3,#4) node[midway, left] {$\vec\jmath$};
 \node[below left] at (0,0) {$O$};
-\end{tikzpicture}
-    &
-    \begin{tikzpicture}[scale=1.2]
-\draw[gray!35, very thin, step=1] (-1,-1) grid (2,1.5);
-\draw[vec] (0,0) -- (1,0) node[midway, below] {$\vec\imath$};
-\draw[vec] (0,0) -- (0,1) node[midway, left] {$\vec\jmath$};
-\node[below left] at (0,0) {$O$};
-\end{tikzpicture}
-    \\[0.5em]
-    Repère 1 & Repère 2 & Repère 3
+\end{tikzpicture}}
+  \begin{center}
+  \begin{tabular}{C{0.42\linewidth}C{0.42\linewidth}}
+    \reperebase{1}{0}{0}{0.5} & \reperebase{1}{0}{0.8}{1.3} \\[0.3em]
+    Repère 1~: \hide{orthogonal} & Repère 2~: \hide{quelconque} \\[1.5em]
+    \reperebase{1}{0}{0.6}{0.8} & \reperebase{1}{0}{0}{1} \\[0.3em]
+    Repère 3~: \hide{normé} & Repère 4~: \hide{orthonormé}
   \end{tabular}
   \end{center}
-  \begin{reponse}
-    Repère 1 : orthogonal. \qquad Repère 2 : quelconque. \qquad Repère 3 : orthonormé.
-  \end{reponse}
 \end{example}
+
+\begin{remark}
+  Pour reconnaître un repère normé, on compare les longueurs de $\vec\imath$ et de $\vec\jmath$ (à la règle ou avec le quadrillage). Dans le repère 3, $\vec\imath$ et $\vec\jmath$ ont la même longueur, mais ne sont pas perpendiculaires.
+\end{remark}
 
 \begin{remark}
   Dans toute la suite du chapitre, on se place dans un \textbf{repère orthonormé} $(O\,;\,\vec\imath,\vec\jmath)$.
@@ -147,7 +139,7 @@
     \begin{tikzpicture}[x=0.65cm, y=0.65cm]
 \axesG{-4}{4}{-4}{4}
 \draw[vec] (-3,4) -- (1,2) node[midway, above right] {$\vec u$};
-\draw[vec] (3,2) -- (1,-2) node[midway, right] {$\vec v$};
+\draw[vec] (3,2) -- (1,-2) node[pos=0.25, right] {$\vec v$};
 \draw[vec] (-2,-1) -- (-2,-4) node[midway, left] {$\vec w$};
 \pt{-3,1}{left}{D}
 \hidetk{\draw[vec, blue!70!black] (-3,1) -- (0,2) node[midway, above left] {$\vec t$};}
@@ -184,7 +176,7 @@
   \hfill
   \begin{minipage}{0.42\linewidth}
     \begin{center}
-    \begin{tikzpicture}[x=0.55cm, y=0.55cm]
+    \begin{tikzpicture}[x=0.65cm, y=0.65cm]
 \axesG{-4}{5}{-3}{4}
 \pt{-2,3}{above left}{A} \pt{4,-1}{right}{B} \pt{-3,-2}{below left}{C}
 \hidetk{\draw[vec, blue!70!black] (-2,3) -- (4,-1);}
@@ -212,15 +204,34 @@
 \end{method}
 \footnotetext{\emph{ssi}~: abréviation de « si et seulement si ». Ici, cela veut dire deux choses~: si $ABCD$ est un parallélogramme, alors $\wvec{AB} = \wvec{DC}$~; et réciproquement, si $\wvec{AB} = \wvec{DC}$, alors $ABCD$ est un parallélogramme. Les deux affirmations sont équivalentes.}
 
+\Needspace{12\baselineskip}
 \begin{example}
-  On donne $A(1\,;\,1)$, $B(4\,;\,2)$ et $C(3\,;\,5)$. Déterminer les coordonnées du point $D$ tel que $ABCD$ soit un parallélogramme.
-  \begin{reponse}
-    $\wvec{AB}\col{4-1}{2-1} = \col{3}{1}$ et $\wvec{DC}\col{3 - x_D}{5 - y_D}$.
+  \begin{minipage}[t]{0.55\linewidth}
+    On donne $A(1\,;\,1)$, $B(5\,;\,2)$ et $C(3\,;\,5)$. Déterminer les coordonnées du point $D$ tel que $ABCD$ soit un parallélogramme.
+    \begin{reponse}
+      $\wvec{AB}\col{5-1}{2-1} = \col{4}{1}$ et $\wvec{DC}\col{3 - x_D}{5 - y_D}$.
 
-    $ABCD$ est un parallélogramme \ssi $\wvec{AB} = \wvec{DC}$, c'est-à-dire $3 - x_D = 3$ et $5 - y_D = 1$.
+      $ABCD$ est un parallélogramme \ssi $\wvec{AB} = \wvec{DC}$, c'est-à-dire $3 - x_D = 4$ et $5 - y_D = 1$.
 
-    Donc $x_D = 0$ et $y_D = 4$ : $D(0\,;\,4)$.
-  \end{reponse}
+      Donc $x_D = -1$ et $y_D = 4$ : $D(-1\,;\,4)$.
+    \end{reponse}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.42\linewidth}
+
+    \begin{center}
+    \begin{tikzpicture}[x=0.7cm, y=0.7cm]
+\axesG{-2}{6}{-1}{6}
+\pt{1,1}{below right}{A} \pt{5,2}{right}{B} \pt{3,5}{above right}{C}
+\draw[vec] (1,1) -- (5,2);
+\hidetk{
+\draw[thick, dashed, blue!70!black] (5,2) -- (3,5) (-1,4) -- (1,1);
+\draw[vec, blue!70!black] (-1,4) -- (3,5);
+\fill[blue!70!black] (-1,4) circle (2pt); \node[above left, blue!70!black] at (-1,4) {$D$};
+}
+\end{tikzpicture}
+    \end{center}
+  \end{minipage}
 \end{example}
 
 \section{Distance entre deux points}
@@ -353,13 +364,18 @@
 
 \begin{proposition}{}{}
   \begin{multihide}
-    Si $\vec u\col{x}{y}$ et $\vec v\col{x'}{y'}$, alors $\vec u + \vec v$ a pour coordonnées $\col{x + x'}{y + y'}$, et $\vec u - \vec v$ a pour coordonnées $\col{x - x'}{y - y'}$.
+    Si $\vec u\col{x}{y}$ et $\vec v\col{x'}{y'}$, alors~:
+    \[
+      \vec u + \vec v \text{ a pour coordonnées } \col{x + x'}{y + y'}
+      \qquad \text{et} \qquad
+      \vec u - \vec v \text{ a pour coordonnées } \col{x - x'}{y - y'}.
+    \]
   \end{multihide}
 \end{proposition}
 
 \Needspace{8\baselineskip}
 \begin{example}
-  \begin{minipage}{0.5\linewidth}
+  \begin{minipage}{0.44\linewidth}
     On a représenté deux vecteurs $\vec u$ et $\vec v$.
     \begin{enumerate}[label=\arabic*.]
       \item Lire les coordonnées de $\vec u$ et $\vec v$, puis calculer celles de $\vec u + \vec v$.
@@ -372,9 +388,9 @@
     \end{reponse}
   \end{minipage}
   \hfill
-  \begin{minipage}{0.45\linewidth}
+  \begin{minipage}{0.53\linewidth}
     \begin{center}
-    \begin{tikzpicture}[x=0.6cm, y=0.6cm]
+    \begin{tikzpicture}[x=1cm, y=1cm]
 \draw[gray!35, very thin, step=1] (-1,-1) grid (7,4);
 \draw[vec] (0,2) -- (4,3) node[midway, above] {$\vec u$};
 \draw[vec] (6,3) -- (5,0) node[midway, right] {$\vec v$};
@@ -387,13 +403,32 @@
   \end{minipage}
 \end{example}
 
+\Needspace{14\baselineskip}
 \begin{remark}
-  On retrouve la relation de Chasles. Avec $A(-2\,;\,3)$, $B(4\,;\,-1)$ et $C(-3\,;\,-2)$ :
-  \[
-    \wvec{AB} + \wvec{BC}~:~\col{6}{-4} + \col{-7}{-1} = \hideM{\col{-1}{-5}}
-    \qquad \text{et} \qquad
-    \wvec{AC}\,\hideM{\col{-3-(-2)}{-2-3} = \col{-1}{-5}}
-  \]
+  \begin{minipage}[t]{0.5\linewidth}
+    On retrouve la relation de Chasles~: $\wvec{AB} + \wvec{BC} = \wvec{AC}$.
+
+    Avec $A(-2\,;\,3)$, $B(4\,;\,-1)$ et $C(-3\,;\,-2)$~:
+
+    $\wvec{AB} + \wvec{BC}~:~\col{6}{-4} + \col{-7}{-1} = \hideM{\col{-1}{-5}}$
+
+    $\wvec{AC}\,\hideM{\col{-3-(-2)}{-2-3} = \col{-1}{-5}}$
+
+    \hide{On trouve bien les mêmes coordonnées.}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.46\linewidth}
+
+    \begin{center}
+    \begin{tikzpicture}[x=0.75cm, y=0.75cm]
+\axesG{-4}{5}{-3}{4}
+\pt{-2,3}{above left}{A} \pt{4,-1}{right}{B} \pt{-3,-2}{below left}{C}
+\draw[vec] (-2,3) -- (4,-1) node[midway, above right] {$\wvec{AB}$};
+\draw[vec] (4,-1) -- (-3,-2) node[midway, below] {$\wvec{BC}$};
+\hidetk{\draw[vec, blue!70!black] (-2,3) -- (-3,-2) node[midway, left] {$\wvec{AC}$};}
+\end{tikzpicture}
+    \end{center}
+  \end{minipage}
 \end{remark}
 
 \section{Produit d'un vecteur par un réel}
