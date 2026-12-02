@@ -1,0 +1,213 @@
+%LTeX: language=fr-FR
+\documentclass[12pt,a4paper]{article}
+
+% ---------- Langue et encodage ----------
+\usepackage[french]{babel}
+%\usepackage[T1]{fontenc}
+%\usepackage[utf8]{inputenc}
+
+% ---------- Mise en page ----------
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{array,booktabs,tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{makecell}
+\usepackage{pgffor}
+\usepackage{currfile}
+\usepackage{lastpage}
+
+\graphicspath{ {../../Images/} }
+\input{def.tex}
+
+% ---------- Couleurs ----------
+\definecolor{bleuF}{RGB}{47,87,163}   
+\definecolor{orH}{RGB}{242,170,60}    
+\definecolor{cadre}{RGB}{47,87,163}
+
+% ---------- Boîtes ----------
+\newtcolorbox{objectif}{
+  colback=bleuF!6, colframe=cadre, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  title={\textbf{Objectif}}, fonttitle=\bfseries,
+  coltitle=cadre, colbacktitle=bleuF!12
+}
+\newtcolorbox{bilan}{
+  colback=orH!8, colframe=cadre, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  title={\textbf{Bilan}}, fonttitle=\bfseries,
+  coltitle=cadre, colbacktitle=orH!20,
+  breakable
+}
+\newtcolorbox{correctionbox}{
+  colback=green!5, colframe=green!40!black, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  breakable
+}
+
+% \checkmark symbol fallback (amssymb provides \checkmark)
+
+% ---------- Ligne de réponse pointillée ----------
+\newcommand{\reponse}[1]{%
+  \par\vspace{2mm}
+  \foreach \i in {1,...,#1}{\rule{0pt}{0pt}\dotfill\\[3mm]}%
+}
+
+\begin{document}
+
+
+\pagestyle{fancy}
+
+\fancyhf{} % clear existing header/footer entries
+\fancyhead[R]{ {\small \Niveau}}
+\fancyhead[L]{ {\small \ChapitreCourt}}
+\fancyhead[C]{ {\small \Document{} -- Corrigé}}
+%\fancyhead[R]{\large \textbf{\textbf{\Document\ (B) -- 1h}}}
+\fancyfoot[L]{ A. Fernandez }
+\fancyfoot[R]{{\small \thepage\  / \pageref{LastPage}}}
+
+
+% ---------- Dessins : dauphin et poisson ----------
+% \dauphin{x}{y}{angle}{échelle} : dauphin stylisé, le point (x ; y) est à la base de la queue
+\newcommand{\dauphin}[4]{%
+  \begin{scope}[shift={(#1,#2)}, rotate=#3, scale=#4, transform shape]
+    \filldraw[fill=gray!55!blue!45, draw=gray!40!blue!70!black, line width=0.4pt, line join=round]
+      (0,0) .. controls (0.6,0.55) and (1.7,0.95) .. (2.5,0.5)
+      .. controls (2.7,0.38) .. (3.0,0.18) -- (3.05,0.1)
+      .. controls (2.85,0.05) .. (2.6,0.02)
+      .. controls (1.9,-0.45) and (0.7,-0.35) .. (0,0) -- cycle;
+    \filldraw[fill=gray!55!blue!45, draw=gray!40!blue!70!black, line width=0.4pt, line join=round]
+      (0.12,0.04) .. controls (-0.25,0.15) .. (-0.55,0.45) .. controls (-0.45,0.12) .. (-0.32,0)
+      .. controls (-0.45,-0.12) .. (-0.55,-0.45) .. controls (-0.25,-0.15) .. (0.12,-0.04) -- cycle;
+    \filldraw[fill=gray!55!blue!45, draw=gray!40!blue!70!black, line width=0.4pt, line join=round]
+      (1.15,0.6) .. controls (1.3,1.0) .. (1.65,1.12) .. controls (1.5,0.85) .. (1.65,0.7) -- cycle;
+    \filldraw[fill=gray!55!blue!45, draw=gray!40!blue!70!black, line width=0.4pt, line join=round]
+      (1.95,-0.22) .. controls (1.85,-0.5) .. (1.55,-0.65) .. controls (1.62,-0.38) .. (1.6,-0.24) -- cycle;
+    \fill[white, opacity=0.7] (0.45,-0.12) .. controls (1.3,-0.33) and (2.1,-0.25) .. (2.6,0.0)
+      .. controls (2.1,-0.12) and (1.3,-0.15) .. (0.45,-0.12);
+    \fill[black] (2.4,0.3) circle (0.05);
+  \end{scope}}
+% \poisson{x}{y}
+\newcommand{\poisson}[2]{%
+  \begin{scope}[shift={(#1,#2)}, scale=0.35]
+    \fill[orange!80] (0,0) ellipse (0.45 and 0.22);
+    \fill[orange!80] (-0.4,0) -- (-0.75,0.22) -- (-0.75,-0.22) -- cycle;
+    \fill[black] (0.25,0.05) circle (0.04);
+  \end{scope}}
+
+\setlength{\parindent}{0pt}
+% Corrigé : réponses en couleur, trous remplis
+\newcommand{\cor}[1]{{\color{red!70!black}#1}}
+\newcommand{\trou}[2][]{\underline{\cor{\,#2\,}}}
+
+\begin{objectif}
+Découvrir une fonction du second degré donnée sous forme factorisée : ses racines et sa courbe, la parabole.
+\end{objectif}
+
+\section*{Le saut du dauphin}
+
+Dans un bassin, à l'instant $t = 0$, un soigneur lance un poisson. Le dauphin sort de l'eau $1$ seconde plus tard. Il attrape le poisson à l'instant $t = 2$ secondes, à une hauteur de $1{,}5$ mètre, puis replonge dans l'eau à l'instant $t = 5$ secondes.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm, y=1.5cm]
+  % bassin
+  \fill[blue!12] (-0.2,0) rectangle (6,-0.75);
+  \draw[blue!60, thick] (-0.2,0) -- (6,0);
+  \node[blue!70!black, font=\small] at (3.7,-0.38) {surface de l'eau : hauteur $0$};
+  % trajectoire
+  \draw[thick, dashed, blue!70!black, domain=1:5, samples=80] plot (\x,{-0.5*(\x-1)*(\x-5)});
+  % poisson attrapé à t = 2
+  \draw[dotted, thick] (2,0) -- (2,1.5);
+  \node[font=\small, right] at (2,0.75) {$1{,}5$ m};
+  \poisson{2.05}{1.62}
+  \draw[->, gray] (1.0,2.2) node[left, black, font=\small] {poisson} .. controls (1.5,2.2) .. (1.88,1.72);
+  % dauphin qui sort de l'eau
+  \dauphin{0.62}{-0.55}{55}{0.33}
+  % instants
+  \foreach \t/\lab in {1/{$t = 1$}, 2/{$t = 2$}, 5/{$t = 5$}} {
+    \fill (\t,0) circle (1.6pt);
+    \node[font=\small, below] at (\t,-0.75) {\lab};
+    \draw[gray, very thin] (\t,0) -- (\t,-0.75);
+  }
+\end{tikzpicture}
+\end{center}
+
+On note $f(t)$ la hauteur du dauphin, en mètres, au-dessus de l'eau à l'instant $t$, en secondes, pour $t$ entre $1$ et $5$. La surface de l'eau correspond à la hauteur $0$.
+
+On modélise la trajectoire par une fonction de la forme
+\[ f(t) = a\,(t - t_1)(t - t_2), \]
+où $a$, $t_1$ et $t_2$ sont des nombres à déterminer, avec $a \neq 0$.
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.3em]
+\item À quels instants le dauphin est-il au niveau de l'eau~? Que vaut alors $f(t)$~?
+
+\cor{Le dauphin est au niveau de l'eau quand il sort de l'eau, à $t = 1$, et quand il replonge, à $t = 5$. Sa hauteur est alors nulle : $f(1) = 0$ et $f(5) = 0$.}
+
+\item Que vaut $f(t_1)$~? Et $f(t_2)$~? En déduire les valeurs de $t_1$ et $t_2$, puis compléter :
+
+\cor{$f(t_1) = a\,(t_1 - t_1)(t_1 - t_2) = a \times 0 \times (t_1 - t_2) = 0$. De même, $f(t_2) = a\,(t_2 - t_1) \times 0 = 0$.
+
+Donc $t_1$ et $t_2$ sont les instants où le dauphin est au niveau de l'eau : $t_1 = 1$ et $t_2 = 5$.}
+\[ f(t) = a\,(t - \trou{1})(t - \trou{5}). \]
+
+\item Le dauphin est à $1{,}5$ m de hauteur à l'instant $t = 2$ : on a donc $f(2) = 1{,}5$. En déduire la valeur de $a$.
+
+\cor{$f(2) = a\,(2 - 1)(2 - 5) = a \times 1 \times (-3) = -3a$.
+
+On résout $-3a = 1{,}5$ : $a = \dfrac{1{,}5}{-3} = -0{,}5$.}
+
+\newpage
+\item On admet que $f(t) = -0{,}5\,(t - 1)(t - 5)$.
+\begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.5em]
+\item Compléter le tableau de valeurs.
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|c|*{5}{>{\centering\arraybackslash}m{1.5cm}|}}
+\hline
+$t$ & $1$ & $2$ & $3$ & $4$ & $5$ \\
+\hline
+$f(t)$ & \cor{$0$} & \cor{$1{,}5$} & \cor{$2$} & \cor{$1{,}5$} & \cor{$0$} \\
+\hline
+\end{tabular}
+\end{center}
+\cor{Par exemple : $f(3) = -0{,}5 \times (3 - 1)(3 - 5) = -0{,}5 \times 2 \times (-2) = 2$ et $f(4) = -0{,}5 \times 3 \times (-1) = 1{,}5$. Les valeurs $f(1)$, $f(2)$ et $f(5)$ viennent des questions 1 et 3.}
+\item Placer les points dans le repère. Le professeur trace la courbe avec GeoGebra : la reproduire. Cette courbe s'appelle une \textbf{parabole}.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.75\textwidth, height=6cm,
+  xmin=0, xmax=5.5, ymin=0, ymax=2.5,
+  xtick={0,...,5}, ytick={0,0.5,...,2.5}, minor x tick num=1, minor y tick num=1,
+  yticklabel style={/pgf/number format/use comma},
+  grid=both, major grid style={gray!45}, minor grid style={gray!20},
+  axis lines=left, xlabel={$t$ (s)}, ylabel={hauteur (m)},
+  ylabel style={font=\small}, xlabel style={at={(1,0)}, anchor=west},
+  ]
+  \addplot[very thick, red!70!black, domain=1:5, samples=80] {-0.5*(x-1)*(x-5)};
+  \addplot[only marks, mark=*, mark size=2.2pt, black] coordinates {(1,0) (2,1.5) (3,2) (4,1.5) (5,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item Développer l'expression $f(t) = -0{,}5\,(t - 1)(t - 5)$.
+
+\cor{$f(t) = -0{,}5\,(t^2 - 5t - t + 5) = -0{,}5\,(t^2 - 6t + 5) = -0{,}5t^2 + 3t - 2{,}5$.}
+\end{enumerate}
+
+\begin{bilan}
+\begin{itemize}[leftmargin=1.2em]
+\item Une fonction de la forme $f(x) = a\,(x - x_1)(x - x_2)$, avec $a \neq 0$, est une fonction du second degré écrite sous \textbf{forme factorisée}. Sa courbe est une \trou{\text{parabole}}.
+\item Les nombres $x_1$ et $x_2$ sont les \textbf{racines} de $f$ : ce sont les solutions de l'équation \mbox{$f(x) = \trou{0}$}.
+\item En développant, on obtient la \textbf{forme développée} $f(x) = ax^2 + bx + c$. Pour le dauphin : $a = \trou{-0{,}5}$, $b = \trou{3}$ et $c = \trou{-2{,}5}$. Le coefficient $a$ est le même dans les deux formes.
+\end{itemize}
+\end{bilan}
+
+\end{document}

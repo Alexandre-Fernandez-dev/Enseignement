@@ -1,0 +1,144 @@
+%LTeX: language=fr-FR
+\documentclass[11pt,a4paper]{article}
+\usepackage[french]{babel}
+\usepackage[margin=1.5cm, vmargin=1.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{currfile}
+
+\tcbuselibrary{skins}
+\input{def.tex}
+
+\definecolor{bandeau}{HTML}{E8EEF7}
+\definecolor{titrebleu}{HTML}{1A4FA0}
+
+% Bandeau de titre pour chaque exercice
+\newtcbox{\exobox}{
+  colback=bandeau, colframe=bandeau, boxrule=0pt,
+  arc=0pt, left=4pt, right=4pt, top=3pt, bottom=3pt,
+  fontupper=\bfseries, width=\linewidth, halign=left
+}
+
+% \exercice{numéro}{points} : même numérotation que la fiche d'exercices du chapitre 3
+\newcommand{\exercice}[2]{%
+  \vspace{0.5em}
+  \noindent\exobox{Exercice #1 \quad (#2 points)}\par
+  \vspace{0.6em}
+}
+
+% Points d'une question, dans la marge de la correction
+\newcommand{\pts}[1]{{\color{titrebleu}\bfseries (#1~pt)}~}
+
+% Résultat mis en valeur dans la correction
+\newcommand{\res}[1]{\ensuremath{\mathbf{#1}}}
+
+\pagestyle{empty}
+\setlist{topsep=2pt, itemsep=3pt, parsep=0pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Corrigé et barème du DM --- Fonctions affines}\\[0.4em]
+  {\itshape \Niveau \quad $\bullet$ \quad Chapitre 3, exercices 10 et 11 \quad $\bullet$ \quad noté sur 10}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[colback=bandeau, colframe=bandeau, boxrule=0pt, arc=0pt, left=6pt, right=6pt]
+\textbf{Barème sur 10.} Chaque question vaut $1$~point. Une réponse juste sans calcul ni phrase vaut la moitié du point.
+
+\smallskip
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{2.6cm}|c|p{12.6cm}|}
+  \hline
+  \textbf{Question} & \textbf{Points} & \textbf{Ce qui est attendu} \\ \hline
+  Ex.~10, q.~1 & $1$ & Départ à $100$, baisse de $8$ par heure, donc $-8t$ : $B(t) = -8t + 100$. \\ \hline
+  Ex.~10, q.~2 & $1$ & Décroissante car $a = -8 < 0$ ; prévisible (la batterie se décharge). \\ \hline
+  Ex.~10, q.~3 & $1$ & Équation $-8t + 100 = 20$ résolue : $10$ heures. \\ \hline
+  Ex.~10, q.~4 & $1$ & $t = 12{,}5$ et interprétation : batterie vide au bout de $12$~h~$30$~min. \\ \hline
+  Ex.~11, q.~1 & $1$ & $f(x) = 12x$ et $g(x) = 7x + 60$ ; fonctions affines ($f$ est linéaire). \\ \hline
+  Ex.~11, q.~2 & $1$ & Les deux droites justes (la moitié pour une seule droite). \\ \hline
+  Ex.~11, q.~3 & $1$ & $12$ entrées, lues sur le graphique. \\ \hline
+  Ex.~11, q.~4 & $1$ & $12x = 7x + 60$ résolue : $x = 12$. La moitié si l'équation est posée mais mal résolue. \\ \hline
+  Ex.~11, q.~5 & $1$ & À partir de $13$ entrées (accepter « plus de $12$ entrées »). \\ \hline
+  Ex.~11, q.~6 & $1$ & $16$ entrées avec A, $20$ avec B : formule B. \\ \hline
+  \multicolumn{1}{|r|}{\textbf{Total}} & $\mathbf{10}$ & \\ \hline
+\end{tabular}
+\end{tcolorbox}
+
+\exercice{10}{4}
+Batterie chargée à $100\,\%$, qui perd $8\,\%$ de charge par heure de vidéo. $B(t)$ est le niveau de charge, en \%, après $t$ heures.
+\begin{enumerate}[label=\arabic*.]
+  \item \pts{1} Au départ, la charge est de $100\,\%$. Chaque heure, elle baisse de $8\,\%$ : après $t$ heures, elle a baissé de $8 \times t$. Donc $B(t) = 100 - 8t = \res{-8t + 100}$.
+
+  $B$ est une fonction affine, avec $a = -8$ et $b = 100$.
+  \item \pts{1} $a = -8 < 0$, donc $B$ est \textbf{décroissante}. C'était prévisible : la batterie se décharge au cours du temps.
+  \item \pts{1} On résout $B(t) = 20$ :
+  \[ -8t + 100 = 20 \iff -8t = -80 \iff t = \frac{-80}{-8} = 10. \]
+  La batterie atteint $20\,\%$ au bout de \res{10} heures.
+  \item \pts{1} On résout $B(t) = 0$ :
+  \[ -8t + 100 = 0 \iff -8t = -100 \iff t = \frac{-100}{-8} = 12{,}5. \]
+  La batterie est vide au bout de $12{,}5$ heures, c'est-à-dire \res{12~\text{h}~30~\text{min}}.
+\end{enumerate}
+
+\newpage
+\exercice{11}{6}
+Formule A : $12$~€ l'entrée. Formule B : carte annuelle à $60$~€, puis $7$~€ l'entrée. $x$ est le nombre d'entrées dans l'année.
+
+\noindent
+\begin{minipage}[t]{0.52\linewidth}
+\vspace{0pt}
+\begin{enumerate}[label=\arabic*.]
+  \item \pts{1} Formule A : $12$~€ par entrée, donc \textcolor{blue}{$f(x) = 12x$}.
+
+  Formule B : $60$~€, plus $7$~€ par entrée, donc \textcolor{red}{$g(x) = 7x + 60$}.
+
+  Ce sont deux fonctions \textbf{affines}. $f$ est même \textbf{linéaire} ($b = 0$) : sa droite passe par l'origine.
+  \item \pts{1} On calcule deux points pour chaque droite.
+
+  Pour $f$ : $f(0) = 0$ et $f(20) = 240$.
+
+  Pour $g$ : $g(0) = 60$ et $g(20) = 7 \times 20 + 60 = 200$.
+  \item \pts{1} Les droites se coupent au point d'abscisse $12$ : pour \res{12} entrées, les deux formules coûtent le même prix.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[x=0.25cm, y=0.017cm]
+  \draw[very thin, gray!40, xstep=1, ystep=20] (0,0) grid (24,300);
+  \draw[thin, gray!70, xstep=4, ystep=100] (0,0) grid (24,300);
+  \draw[->] (0,0) -- (25.5,0);
+  \node[below=14pt] at (12,0) {\small nombre d'entrées};
+  \draw[->] (0,0) -- (0,315) node[above] {\small prix (€)};
+  \foreach \x in {4,8,...,24} \node[below] at (\x,0) {\scriptsize $\x$};
+  \foreach \y in {100,200,300} \node[left] at (0,\y) {\scriptsize $\y$};
+  \node[below left] at (0,0) {\scriptsize $0$};
+  \draw[thick, blue] (0,0) -- (24,288) node[above left] {$f$};
+  \draw[thick, red] (0,60) -- (24,228) node[below left] {$g$};
+  \draw[dashed] (12,0) -- (12,144) -- (0,144) node[left] {\scriptsize $144$};
+  \fill (12,144) circle[radius=2pt];
+  \fill[blue] (20,240) circle[radius=1.5pt];
+  \fill[red] (20,200) circle[radius=1.5pt];
+\end{tikzpicture}
+\end{minipage}
+
+\begin{enumerate}[label=\arabic*., start=4]
+  \item \pts{1} On résout $f(x) = g(x)$ :
+  \[ 12x = 7x + 60 \iff 12x - 7x = 60 \iff 5x = 60 \iff x = \frac{60}{5} = 12. \]
+  On retrouve \res{12} entrées. Les deux formules coûtent alors $f(12) = 12 \times 12 = 144$~€.
+  \item \pts{1} Après $x = 12$, la droite de $g$ est en dessous de celle de $f$ : la formule B est moins chère. Elle est donc plus avantageuse à partir de \res{13} entrées.
+  \item \pts{1} \textbf{Formule A :} $12 \times 16 = 192 \leqslant 200$ et $12 \times 17 = 204 > 200$ : Léa peut faire $16$ entrées.
+
+  \textbf{Formule B :} on résout $7x + 60 \leqslant 200$, soit $7x \leqslant 140$, donc $x \leqslant 20$ : Léa peut faire $20$ entrées.
+
+  Avec $200$~€, Léa fait plus d'entrées avec la \res{\text{formule B}}.
+\end{enumerate}
+
+\end{document}

@@ -111,33 +111,33 @@ Découvrir une fonction du second degré donnée sous forme factorisée : ses ra
 
 \section*{Le saut du dauphin}
 
-Dans un bassin, à l'instant $t = 0$, un soigneur lance un poisson. Le dauphin sort de l'eau $1$ seconde plus tard. Il attrape le poisson à l'instant $t = 2$ secondes, à une hauteur de $2{,}5$ mètres, puis replonge dans l'eau à l'instant $t = 7$ secondes.
+Dans un bassin, à l'instant $t = 0$, un soigneur lance un poisson. Le dauphin sort de l'eau $1$ seconde plus tard. Il attrape le poisson à l'instant $t = 2$ secondes, à une hauteur de $1{,}5$ mètre, puis replonge dans l'eau à l'instant $t = 5$ secondes.
 
 \begin{center}
-\begin{tikzpicture}[x=1.3cm, y=0.62cm]
+\begin{tikzpicture}[x=1.7cm, y=1.5cm]
   % bassin
-  \fill[blue!12] (-0.2,0) rectangle (8,-1.3);
-  \draw[blue!60, thick] (-0.2,0) -- (8,0);
-  \node[blue!70!black, font=\small] at (4.8,-0.65) {surface de l'eau : hauteur $0$};
+  \fill[blue!12] (-0.2,0) rectangle (6,-0.75);
+  \draw[blue!60, thick] (-0.2,0) -- (6,0);
+  \node[blue!70!black, font=\small] at (3.7,-0.38) {surface de l'eau : hauteur $0$};
   % trajectoire
-  \draw[thick, dashed, blue!70!black, domain=1:7, samples=80] plot (\x,{-0.5*(\x-1)*(\x-7)});
+  \draw[thick, dashed, blue!70!black, domain=1:5, samples=80] plot (\x,{-0.5*(\x-1)*(\x-5)});
   % poisson attrapé à t = 2
-  \draw[dotted, thick] (2,0) -- (2,2.5);
-  \node[font=\small, right] at (2,1.25) {$2{,}5$ m};
-  \poisson{2.05}{2.68}
-  \draw[->, gray] (0.9,3.6) node[left, black, font=\small] {poisson} .. controls (1.4,3.6) .. (1.85,2.85);
+  \draw[dotted, thick] (2,0) -- (2,1.5);
+  \node[font=\small, right] at (2,0.75) {$1{,}5$ m};
+  \poisson{2.05}{1.62}
+  \draw[->, gray] (1.0,2.2) node[left, black, font=\small] {poisson} .. controls (1.5,2.2) .. (1.88,1.72);
   % dauphin qui sort de l'eau
-  \dauphin{0.55}{-0.95}{55}{0.55}
+  \dauphin{0.62}{-0.55}{55}{0.33}
   % instants
-  \foreach \t/\lab in {1/{$t = 1$}, 2/{$t = 2$}, 7/{$t = 7$}} {
+  \foreach \t/\lab in {1/{$t = 1$}, 2/{$t = 2$}, 5/{$t = 5$}} {
     \fill (\t,0) circle (1.6pt);
-    \node[font=\small, below] at (\t,-1.3) {\lab};
-    \draw[gray, very thin] (\t,0) -- (\t,-1.3);
+    \node[font=\small, below] at (\t,-0.75) {\lab};
+    \draw[gray, very thin] (\t,0) -- (\t,-0.75);
   }
 \end{tikzpicture}
 \end{center}
 
-On note $f(t)$ la hauteur du dauphin, en mètres, au-dessus de l'eau à l'instant $t$, en secondes, pour $t$ entre $1$ et $7$. La surface de l'eau correspond à la hauteur $0$.
+On note $f(t)$ la hauteur du dauphin, en mètres, au-dessus de l'eau à l'instant $t$, en secondes, pour $t$ entre $1$ et $5$. La surface de l'eau correspond à la hauteur $0$.
 
 On modélise la trajectoire par une fonction de la forme
 \[ f(t) = a\,(t - t_1)(t - t_2), \]
@@ -151,20 +151,20 @@ où $a$, $t_1$ et $t_2$ sont des nombres à déterminer, avec $a \neq 0$.
 \[ f(t) = a\,(t - \trou{1cm})(t - \trou{1cm}). \]
 \reponse{1}
 
-\item Le dauphin est à $2{,}5$ m de hauteur à l'instant $t = 2$ : on a donc $f(2) = 2{,}5$. En déduire la valeur de $a$.
+\item Le dauphin est à $1{,}5$ m de hauteur à l'instant $t = 2$ : on a donc $f(2) = 1{,}5$. En déduire la valeur de $a$.
 \reponse{2}
 
 \newpage
-\item On admet que $f(t) = -0{,}5\,(t - 1)(t - 7)$.
+\item On admet que $f(t) = -0{,}5\,(t - 1)(t - 5)$.
 \begin{enumerate}[label=\textbf{\alph*)}, leftmargin=1.5em]
 \item Compléter le tableau de valeurs.
 \begin{center}
 \renewcommand{\arraystretch}{1.8}
-\begin{tabular}{|c|*{7}{>{\centering\arraybackslash}p{1.2cm}|}}
+\begin{tabular}{|c|*{5}{>{\centering\arraybackslash}p{1.5cm}|}}
 \hline
-$t$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ \\
+$t$ & $1$ & $2$ & $3$ & $4$ & $5$ \\
 \hline
-$f(t)$ & & & & & & & \\
+$f(t)$ & & & & & \\
 \hline
 \end{tabular}
 \end{center}
@@ -174,8 +174,9 @@ $f(t)$ & & & & & & & \\
 \begin{tikzpicture}
 \begin{axis}[
   width=0.75\textwidth, height=6cm,
-  xmin=0, xmax=7.5, ymin=0, ymax=5,
-  xtick={0,...,7}, ytick={0,...,5}, minor x tick num=1, minor y tick num=1,
+  xmin=0, xmax=5.5, ymin=0, ymax=2.5,
+  xtick={0,...,5}, ytick={0,0.5,...,2.5}, minor x tick num=1, minor y tick num=1,
+  yticklabel style={/pgf/number format/use comma},
   grid=both, major grid style={gray!45}, minor grid style={gray!20},
   axis lines=left, xlabel={$t$ (s)}, ylabel={hauteur (m)},
   ylabel style={font=\small}, xlabel style={at={(1,0)}, anchor=west},
@@ -184,7 +185,7 @@ $f(t)$ & & & & & & & \\
 \end{tikzpicture}
 \end{center}
 
-\item Développer l'expression $f(t) = -0{,}5\,(t - 1)(t - 7)$.
+\item Développer l'expression $f(t) = -0{,}5\,(t - 1)(t - 5)$.
 \reponse{2}
 \end{enumerate}
 

@@ -21,7 +21,7 @@ Le cours de spécialité est construit autour du discriminant et de la forme can
 
 | Document 2024-2025 | Utilisation en ST2S |
 |---|---|
-| Activité 1 « saut du dauphin » | **Reprise et raccourcie** : elle n'introduit que la partie 1 du cours (forme factorisée, racines, forme développée). Le dauphin sort de l'eau à $t = 1$ et replonge à $t = 7$, d'où $f(t) = a(t - 1)(t - 7)$ : le lien avec la forme factorisée est direct. Avec $f(2) = 2{,}5$, on trouve $a = -0{,}5$ ; toutes les valeurs du tableau se calculent sans calculatrice ($0$ ; $2{,}5$ ; $4$ ; $4{,}5$ ; $4$ ; $2{,}5$ ; $0$). L'axe de symétrie et le sommet sont laissés à la séance 3. |
+| Activité 1 « saut du dauphin » | **Reprise et raccourcie** : elle n'introduit que la partie 1 du cours (forme factorisée, racines, forme développée). Le dauphin sort de l'eau à $t = 1$ et replonge à $t = 5$, d'où $f(t) = a(t - 1)(t - 5)$ : le lien avec la forme factorisée est direct. Avec $f(2) = 1{,}5$, on trouve $a = -0{,}5$ ; toutes les valeurs du tableau se calculent sans calculatrice ($0$ ; $1{,}5$ ; $2$ ; $1{,}5$ ; $0$). La seconde racine est passée de $7$ à $5$ (retour d'un collègue, 27/11) pour raccourcir le tableau. L'axe de symétrie et le sommet sont laissés à la séance 3. |
 | Activité 2 « racines » (GeoGebra) | Remplacée par le fichier `1ST2S_Ch5_Parabole.ggb` (curseurs $a$, $x_1$, $x_2$ ; $c$ masqué). La partie 4 (complétion du carré, $\Delta$) est supprimée. |
 | Cours, parties « Équations de degré 3 et 4 » | Non reprises : hors du chapitre. |
 | Exercices 1 à 13 | Presque tous demandent $\Delta$ : on ne garde que les équations produit nul (« $(x - 5)(x + 7) = 0$ ») et l'étude de signe de $(x - 1)(x - 4)$. |
@@ -32,7 +32,7 @@ Le cours de spécialité est construit autour du discriminant et de la forme can
 | Document | Fichier |
 |---|---|
 | Progression du chapitre | `1ST2S_Ch5_Progression.tex` |
-| Activité 1 (dauphin) | `Activités/Activité 1/1ST2S_Ch5_Act1.tex` (corrigé à faire) |
+| Activité 1 (dauphin) et corrigé | `Activités/Activité 1/1ST2S_Ch5_Act1.tex`, `1ST2S_Ch5_Act1_Corrige.tex` |
 | Fichier GeoGebra (parabole, curseurs $a$, $x_1$, $x_2$, $c$) | `Activités/Activité 1/1ST2S_Ch5_Parabole.ggb`, généré par `genere_ggb.py` |
 | Cours (prof et élève) | `Cours/1ST2S_Ch5_Cours.tex` |
 | Fiche d'exercices et corrigé | `Exercices/1ST2S_Ch5_Exos.tex`, `Exercices/Corrigés/1ST2S_Ch5_Exos_Corrige.tex` |
@@ -53,11 +53,11 @@ Une séance d'1 h compte environ 10 min de questions flash. En classe, on garde 
 
 ### Séance 1 — Découverte : le saut du dauphin, puis cours (vendredi 04/12, 1re heure, après les révisions sur les suites)
 - **Activité 1** (environ 25 min) : la trajectoire est modélisée par $f(t) = a(t - t_1)(t - t_2)$.
-  - Questions 1 et 2 : le dauphin est au niveau de l'eau à $t = 1$ et $t = 7$, donc $f(1) = f(7) = 0$, d'où $t_1 = 1$, $t_2 = 7$ et $f(t) = a(t - 1)(t - 7)$.
-  - Question 3 : $f(2) = 2{,}5$ donne $a \times 1 \times (-5) = 2{,}5$, donc $a = -0{,}5$.
-  - Question 4 : tableau de valeurs ($0$ ; $2{,}5$ ; $4$ ; $4{,}5$ ; $4$ ; $2{,}5$ ; $0$ ; on peut répartir les calculs entre les élèves), points placés dans le repère, puis courbe projetée avec `1ST2S_Ch5_Parabole.ggb` (la liste T affiche les points du tableau) : c'est une parabole.
-  - Question 5 : $f(t) = -0{,}5(t^2 - 8t + 7) = -0{,}5t^2 + 4t - 3{,}5$.
-  - Bilan : forme factorisée, racines (solutions de $f(x) = 0$), forme développée ; $a$ est le même dans les deux formes. Avec GeoGebra, faire varier $x_1$ et $x_2$ (la courbe coupe l'axe des abscisses en $x_1$ et $x_2$) et regarder $g$ dans la vue Algèbre (coefficients de la forme développée).
+  - Questions 1 et 2 : le dauphin est au niveau de l'eau à $t = 1$ et $t = 5$, donc $f(1) = f(5) = 0$, d'où $t_1 = 1$, $t_2 = 5$ et $f(t) = a(t - 1)(t - 5)$.
+  - Question 3 : $f(2) = 1{,}5$ donne $a \times 1 \times (-3) = 1{,}5$, donc $a = -0{,}5$.
+  - Question 4 : tableau de valeurs ($0$ ; $1{,}5$ ; $2$ ; $1{,}5$ ; $0$ ; $f(1)$, $f(2)$ et $f(5)$ sont déjà connus ; on peut répartir $f(3)$ et $f(4)$ entre les rangées), points placés dans le repère, puis courbe projetée avec `1ST2S_Ch5_Parabole.ggb` (la liste T affiche les points du tableau) : c'est une parabole.
+  - Question 5 : $f(t) = -0{,}5(t^2 - 6t + 5) = -0{,}5t^2 + 3t - 2{,}5$.
+  - Bilan : forme factorisée, racines (solutions de $f(x) = 0$), forme développée ; $a$ est le même dans les deux formes. Avec GeoGebra, faire varier $x_1$ et $x_2$ (la courbe coupe l'axe des abscisses en $x_1$ et $x_2$) puis, après la question 5, cocher « Afficher la forme développée » : la formule développée s'affiche et suit les curseurs.
 - **Cours**, dans la foulée : partie 1, exemple du dauphin, définition (forme développée, forme factorisée, racine), proposition sur les racines d'une forme factorisée et exemples.
 - **Devoir** : donner les racines de deux ou trois formes factorisées.
 
@@ -67,7 +67,7 @@ Une séance d'1 h compte environ 10 min de questions flash. En classe, on garde 
 - **Devoir** : une troisième étude de signe ; vérifier qu'une valeur donnée est racine.
 
 ### Séance 3 — Forme factorisée : allure, axe, sommet, variations (vendredi 11/12, 1re heure)
-- **Démonstration GeoGebra projetée** (`1ST2S_Ch5_Parabole.ggb`, curseur $a$) : effet du signe de $a$ sur l'ouverture de la parabole ; retour au dauphin pour l'axe $t = 4$ et la hauteur maximale $f(4) = 4{,}5$ m.
+- **Démonstration GeoGebra projetée** (`1ST2S_Ch5_Parabole.ggb`, curseur $a$) : effet du signe de $a$ sur l'ouverture de la parabole ; retour au dauphin pour l'axe $t = 3$ et la hauteur maximale $f(3) = 2$ m.
 - **Cours** : allure selon le signe de $a$ ; l'axe de symétrie passe par le milieu des racines, $x = \frac{x_1 + x_2}{2}$ (justifié par la symétrie, sans formule générale) ; coordonnées du sommet ; tableau de variations.
 - **En classe** : étude complète de $f(x) = 2(x - 1)(x - 5)$ : racines, signe, axe, sommet, variations, allure.
 - **Devoir** : même étude pour une parabole tournée vers le bas.

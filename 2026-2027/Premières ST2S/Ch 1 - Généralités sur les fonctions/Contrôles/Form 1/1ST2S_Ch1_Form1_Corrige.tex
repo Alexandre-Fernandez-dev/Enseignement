@@ -1,0 +1,216 @@
+%LTeX: language=fr-FR
+\documentclass[11pt,a4paper]{article}
+\usepackage[french]{babel}
+\usepackage[margin=1.6cm, vmargin=1.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\tcbuselibrary{skins}
+
+\definecolor{bandeau}{HTML}{E8EEF7}
+\definecolor{titrebleu}{HTML}{1A4FA0}
+
+% Bandeau de titre pour chaque exercice
+\newtcbox{\exobox}{
+  colback=bandeau, colframe=bandeau, boxrule=0pt,
+  arc=0pt, left=4pt, right=4pt, top=3pt, bottom=3pt,
+  fontupper=\bfseries, width=\linewidth, halign=left
+}
+
+% \exercice{numéro}{titre}{barème}
+\newcommand{\exercice}[3]{%
+  \vspace{0.4em}
+  \noindent\exobox{Exercice #1 --- #2 \quad (#3 points)}\par
+  \vspace{0.3em}
+}
+
+% Titre d'un sujet
+\newcommand{\sujet}[1]{%
+  \begin{center}
+    {\Large\bfseries Corrigé --- Sujet #1}
+  \end{center}
+}
+
+% Points d'une question
+\newcommand{\pts}[1]{{\color{titrebleu}\bfseries (#1~pt)}~}
+
+% Résultat mis en valeur
+\newcommand{\res}[1]{\ensuremath{\mathbf{#1}}}
+
+\pagestyle{empty}
+\setlist{topsep=2pt, itemsep=3pt, parsep=0pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Contrôle --- Généralités sur les fonctions}\\[0.4em]
+  {\itshape 1\textsuperscript{ère} ST2S \quad $\bullet$ \quad Corrigé et barème des sujets A, B et C \quad $\bullet$ \quad noté sur 20}
+\end{center}
+
+\begin{tcolorbox}[colback=bandeau, colframe=bandeau, boxrule=0pt, arc=0pt, left=6pt, right=6pt]
+\textbf{Barème sur 20, commun aux trois sujets.} Une réponse juste sans justification ni rédaction vaut la moitié des points de la question.
+
+\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{3.2cm}|c|p{11.9cm}|}
+  \hline
+  \textbf{Question} & \textbf{Points} & \textbf{Ce qui est attendu} \\ \hline
+  Ex.~1 a) & $2$ & Calcul de l'image détaillé (remplacer $x$ par $2$). \\ \hline
+  Ex.~1 b) & $2$ & Équation posée ($\dots = -5$) et résolue, avec une phrase de conclusion. \\ \hline
+  Ex.~2 & $3$ & $2$ : résolution correcte ; $1$ : ensemble des solutions écrit sous forme d'intervalle. \\ \hline
+  Ex.~3 & $4$ & $2$ : calcul de l'image de l'abscisse du point (attention : $-(-3)^2 = -9$) ; $2$ : comparaison avec l'ordonnée et conclusion. \\ \hline
+  Ex.~4, q.~1 & $1$ & L'image de $0$ et l'égalité $f(0) = \dots$ \\ \hline
+  Ex.~4, q.~2 & $3$ & $1$ par image. \\ \hline
+  Ex.~4, q.~3 & $2$ & $1$ par antécédent (un seul antécédent suffit). \\ \hline
+  Ex.~4, q.~4 & $2$ & $1$ par équation : toutes les solutions, écrites $S = \{\dots\}$ ou en phrase. \\ \hline
+  Ex.~4, q.~5 & $1$ & Les deux intervalles, bornes comprises. \\ \hline
+  \multicolumn{1}{|r|}{\textbf{Total}} & $\mathbf{20}$ & \\ \hline
+\end{tabular}
+\end{tcolorbox}
+
+% =====================================================================
+\sujet{A}
+
+\exercice{1}{Fonction affine}{4}
+$f(x) = -3x + 4$.
+\begin{enumerate}[label=\alph*)]
+  \item \pts{2} $f(2) = -3 \times 2 + 4 = -6 + 4 = \res{-2}$.
+  \item \pts{2} On résout $f(x) = -5$ : $-3x + 4 = -5 \iff -3x = -9 \iff x = \dfrac{-9}{-3} = 3$.
+
+  L'antécédent de $-5$ par $f$ est \res{3}.
+\end{enumerate}
+
+\exercice{2}{Inéquation}{3}
+$3x - 4 < 0 \iff 3x < 4 \iff x < \dfrac{4}{3}$ \quad (on divise par $3 > 0$ : le sens ne change pas).
+
+\pts{3} $S = \res{\left]-\infty~;~\tfrac{4}{3}\right[}$.
+
+\exercice{3}{Appartenance à une courbe}{4}
+\pts{4} $g(-3) = -(-3)^2 + 4 = -9 + 4 = -5$. C'est l'ordonnée de $F$ : le point $F(-3~;~-5)$ \res{\text{appartient}} à $\mathscr{C}_g$.
+
+\exercice{4}{Lecture graphique}{9}
+\begin{minipage}[t]{0.6\linewidth}
+\vspace{0pt}
+\begin{enumerate}
+  \item \pts{1} L'image de $0$ est $-2$ : $\res{f(0) = -2}$.
+  \item \pts{3} $f(-1) = -1$ ; $f(2) = -1$ ; $f(4) = 3$.
+  \item \pts{2} Un antécédent de $1$ : $-2$ (ou $3$). Un antécédent de $3$ : $-3$ (ou $4$).
+  \item \pts{2}
+  \begin{enumerate}[label=\alph*.]
+    \item $f(x) = -2$ : $S = \{0~;~1\}$.
+    \item $f(x) = -1$ : $S = \{-1~;~2\}$.
+  \end{enumerate}
+  \item \pts{1} $f(x) \geqslant 1$ : $S = [-3~;~-2] \cup [3~;~4]$.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth]{courbe_f.png}
+\end{minipage}
+
+% =====================================================================
+\newpage
+\sujet{B}
+
+\exercice{1}{Fonction affine}{4}
+$h(x) = -2x + 3$.
+\begin{enumerate}[label=\alph*)]
+  \item \pts{2} $h(2) = -2 \times 2 + 3 = -4 + 3 = \res{-1}$.
+  \item \pts{2} On résout $h(x) = -5$ : $-2x + 3 = -5 \iff -2x = -8 \iff x = \dfrac{-8}{-2} = 4$.
+
+  L'antécédent de $-5$ par $h$ est \res{4}.
+\end{enumerate}
+
+\exercice{2}{Inéquation}{3}
+$2x - 5 < 0 \iff 2x < 5 \iff x < \dfrac{5}{2}$ \quad (on divise par $2 > 0$ : le sens ne change pas).
+
+\pts{3} $S = \res{\left]-\infty~;~\tfrac{5}{2}\right[}$.
+
+\exercice{3}{Appartenance à une courbe}{4}
+\pts{4} $k(-2) = -(-2)^2 + 7 = -4 + 7 = 3$. C'est l'ordonnée de $G$ : le point $G(-2~;~3)$ \res{\text{appartient}} à $\mathscr{C}_k$.
+
+\exercice{4}{Lecture graphique}{9}
+\begin{minipage}[t]{0.6\linewidth}
+\vspace{0pt}
+\begin{enumerate}
+  \item \pts{1} L'image de $0$ est $-2$ : $\res{f(0) = -2}$.
+  \item \pts{3} $f(-1) = -1$ ; $f(2) = 0$ ; $f(4) = 2$.
+  \item \pts{2} Un antécédent de $1$ : $-2$ (ou $3$). Un antécédent de $2$ : $4$.
+  \item \pts{2}
+  \begin{enumerate}[label=\alph*.]
+    \item $f(x) = -2$ : $S = \{0\}$.
+    \item $f(x) = -1$ : $S = \{-1~;~1\}$.
+  \end{enumerate}
+  \item \pts{1} $f(x) \geqslant 1$ : $S = [-3~;~-2] \cup [3~;~4]$.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=0.9\linewidth]{courbe_f_B.png}
+\end{minipage}
+
+% =====================================================================
+\newpage
+\sujet{C (rattrapage)}
+
+\exercice{1}{Fonction affine}{4}
+$m(x) = -2x + 7$.
+\begin{enumerate}[label=\alph*)]
+  \item \pts{2} $m(2) = -2 \times 2 + 7 = -4 + 7 = \res{3}$.
+  \item \pts{2} On résout $m(x) = -5$ : $-2x + 7 = -5 \iff -2x = -12 \iff x = \dfrac{-12}{-2} = 6$.
+
+  L'antécédent de $-5$ par $m$ est \res{6}.
+\end{enumerate}
+
+\exercice{2}{Inéquation}{3}
+$4x - 3 < 0 \iff 4x < 3 \iff x < \dfrac{3}{4}$ \quad (on divise par $4 > 0$ : le sens ne change pas).
+
+\pts{3} $S = \res{\left]-\infty~;~\tfrac{3}{4}\right[}$.
+
+\exercice{3}{Appartenance à une courbe}{4}
+\pts{4} $p(-3) = -(-3)^2 + 6 = -9 + 6 = -3$. C'est l'ordonnée de $H$ : le point $H(-3~;~-3)$ \res{\text{appartient}} à $\mathscr{C}_p$.
+
+\exercice{4}{Lecture graphique}{9}
+\begin{minipage}[t]{0.6\linewidth}
+\vspace{0pt}
+\begin{enumerate}
+  \item \pts{1} L'image de $0$ est $-1$ : $\res{f(0) = -1}$.
+  \item \pts{3} $f(-2) = 1$ ; $f(2) = -1$ ; $f(4) = 3$.
+  \item \pts{2} Un antécédent de $1$ : $-2$ (ou $3$). Un antécédent de $3$ : $-3$ (ou $4$).
+  \item \pts{2}
+  \begin{enumerate}[label=\alph*.]
+    \item $f(x) = -2$ : $S = \{1\}$.
+    \item $f(x) = -1$ : $S = \{0~;~2\}$.
+  \end{enumerate}
+  \item \pts{1} $f(x) \geqslant 1$ : $S = [-3~;~-2] \cup [3~;~4]$.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[x=0.72cm, y=0.72cm]
+  \draw[gray!45, very thin, step=1] (-3,-3) grid (4,4);
+  \draw[->, thick] (-3.5,0) -- (4.5,0) node[above left] {$x$};
+  \draw[->, thick] (0,-3.5) -- (0,4.5) node[below right] {$y$};
+  \draw[very thick, color={rgb,255:red,26;green,79;blue,160}] plot[smooth, tension=0.6] coordinates
+    {(-3,3) (-2,1) (-1,0.15) (0,-1) (1,-2) (2,-1) (3,1) (4,3)};
+  \foreach \x in {-3,...,-1,1,2,3,4} \node[below, font=\scriptsize] at (\x,0) {$\x$};
+  \node[below left, font=\scriptsize] at (0,0) {$0$};
+  \foreach \y in {-3,...,-1,1,2,3,4} \node[left, font=\scriptsize] at (0,\y) {$\y$};
+\end{tikzpicture}
+\end{minipage}
+
+\end{document}
