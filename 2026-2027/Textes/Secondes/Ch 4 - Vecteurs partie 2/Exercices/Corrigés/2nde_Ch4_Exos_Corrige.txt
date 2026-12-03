@@ -82,8 +82,6 @@
 { \fill (\x,\y) circle (2.5pt); \node[\pos, outer sep=2pt] at (\x,\y) {$\P$}; }
 \draw[thick, ->, densely dashed] (2,2) -- (5,3);
 \fill (5,3) circle (2.5pt); \node[above right] at (5,3) {$D$};
-\draw[thick, ->, densely dashed] (2,2) -- (5,3);
-\fill (5,3) circle (2.5pt); \node[above right] at (5,3) {$D$};
 \end{tikzpicture}}
 \end{exercice}
 

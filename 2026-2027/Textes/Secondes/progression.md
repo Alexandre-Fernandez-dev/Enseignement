@@ -23,14 +23,14 @@ Dates = lundi de la semaine.
 | Ensembles de nombres | 28/09 → 09/11 | 3 sem. (à cheval sur la Toussaint) |
 | Fonctions : généralités, résolution graphique | 12/11 → 30/11 | 8 séances (sortie le 20/11 ; exercices le 26/11, révisions le 27/11 ; contrôle mixte le lundi 30/11 : automatismes, fin du Ch2, Ch3) |
 | Vecteurs (partie 2) : vecteurs dans un repère | 03/12 → 17/12 | 7 séances (une notion par séance ; somme le lundi 14/12, séance visitée par l'INSPÉ ; produit par un réel le jeudi 17/12) |
-| Fonctions : variations et signes | janvier (à placer) | reporté : le vendredi 18/12 est une séance libre ou de remédiation |
-| Évolutions et tableaux croisés | 04/01 → 15/01 | 2 sem. |
-| Fonctions affines | 18/01 → 05/02 | 3 sem. |
-| Colinéarité | 22/02 → 26/02 | 1 sem. |
-| Probabilités | 01/03 → 19/03 | 3 sem. |
-| Colinéarité et droites du plan | 22/03 → 23/04 | 3 sem. (à cheval sur Pâques) |
-| Statistiques | 26/04 → 14/05 | 2 sem. (+ devoir commun) |
-| Arithmétique | 17/05 → 28/05 | 2 sem. |
+| Fonctions : variations et signes | 04/01 → 08/01 | 1 sem. (reporté après Noël ; le vendredi 18/12 est une séance libre ou de remédiation) |
+| Évolutions et tableaux croisés | 11/01 → 22/01 | 2 sem. |
+| Fonctions affines | 25/01 → 26/02 | 3 sem. (à cheval sur les vacances d'hiver) |
+| Colinéarité | 01/03 → 05/03 | 1 sem. |
+| Probabilités | 08/03 → 26/03 | 3 sem. |
+| Colinéarité et droites du plan | 29/03 → 30/04 | 3 sem. (à cheval sur Pâques) |
+| Statistiques | 10/05 → 21/05 | 2 sem. (après le devoir commun de la semaine du 03/05) |
+| Arithmétique | 24/05 → 04/06 | 2 sem. |
 
 - **Révision du 29/10/2026** : le chapitre « Ensembles de nombres » a pris une semaine de plus. Les chapitres suivants sont décalés jusqu'aux vacances de Noël ; la suite de l'année est inchangée.
 - **Révision du 04/11/2026** : pas de cours le lundi 02/11 (professeur absent). Tout est décalé d'une séance jusqu'à Noël ; « Variations et signes » passe de 6 à 5 séances.
@@ -47,6 +47,7 @@ Dates = lundi de la semaine.
 - **Révision du 01/12/2026 (2), après relecture de la feuille** : le devoir commun a lieu le lundi 14/12 l'après-midi, sur une séance à part. Les cours 5 (somme) et 6 (produit par un réel) sont regroupés le vendredi 11/12, après un formatif raccourci (10 min : lecture, $\overrightarrow{AB}$, distance) ; le lundi 14/12 au matin devient une séance d'exercices avant le devoir commun. Fiche calcul du 14/12 : révisions du devoir commun, à la place de « calculs en repère » (abandonnée). « Variations et signes » : jeudi 17/12 et vendredi 18/12. Reporté sur le Drive (E15, C16, D16, E16, C17, F17).
 - **Révision du 01/12/2026 (3)** : visite INSPÉ le lundi 14/12 (séance du matin). Le vendredi 11/12 est allégé (formatif court et cours 5, somme) ; le cours 6 (produit par un réel) devient la séance visitée : activité, cours, exercices différenciés, bilan (préparation : `Ch 4 - Vecteurs partie 2/2nde_Ch4_Seance6_Preparation_INSPE.md`). L'ex. 14 (synthèse) est donné en révision avec son corrigé, sans correction en classe. Reporté sur le Drive (E16, C17).
 - **Révision du 01/12/2026 (4)** : le Ch4 passe à 7 séances, une notion par séance (milieu et symétrique le 10/12 ; formatif et parallélogramme par les diagonales le 11/12 ; somme le 14/12, séance visitée ; produit par un réel et bilan le 17/12). Le vendredi 18/12 devient une séance libre ou de remédiation ; « Variations et signes » est reporté en janvier, ce qui décale « Évolutions et tableaux croisés » (à placer). Reporté sur le Drive (D16, E16, B17 à E17).
+- **Révision du 02/12/2026 (progression du Drive)** : « Variations et signes » est placé la semaine du 04/01 (1 semaine). Tous les chapitres suivants sont décalés d'une semaine ; la semaine du 31/05, libre jusque-là, absorbe le décalage. Le devoir commun reste la semaine du 03/05 (les statistiques passent après). Reporté sur le Drive (B20 à B41, couleurs).
 - **À prévoir** : revoir comment obtenir l'écriture décimale d'une fraction en posant la division (ex. $\frac{2}{3}=0{,}666\ldots$), en question flash ou mini-séance, le **vendredi 18/12** (séance de remédiation ; reportée le 01/12 du vendredi 04/12, séance trop chargée et sans lien avec les vecteurs). Les élèves ne savent pas le faire sans calculatrice : la question a été retirée de l'évaluation courte du 13/11.
 - **AP (révision du 18/11)** : le groupe 2 passe avant le groupe 3 pour les proportions : G2 le 19/11 et la semaine du 23/11 (fiches `AP/Niveau 2/Proportions 2/`, une par séance), puis G3 la semaine du 30/11.
 - **Devoirs communs** : lundi 14/12/2026 l'après-midi, sur une séance à part (pas de devoir commun le jeudi ni le vendredi ; le cours du lundi a lieu avant), puis semaine du 03/05/2027.

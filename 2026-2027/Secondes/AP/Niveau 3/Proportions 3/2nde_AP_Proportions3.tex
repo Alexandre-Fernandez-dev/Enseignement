@@ -544,30 +544,43 @@ Combien doit-il en recruter~? Et pour atteindre $50\,\%$~?
 Résultats au bac de deux lycées voisins~:
 \begin{center}
 \renewcommand{\arraystretch}{1.4}
-\begin{tabular}{|l|C{2.2cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|}
+\begin{tabular}{|l|C{2.2cm}|C{2.2cm}|}
 	\hline
-	& \multicolumn{2}{c|}{\textbf{Lycée A}} & \multicolumn{2}{c|}{\textbf{Lycée B}} \\ \hline
-	& candidats & reçus & candidats & reçus \\ \hline
-	Voie générale & $100$ & $90$ & $400$ & $340$ \\ \hline
-	Voie technologique & $400$ & $240$ & $100$ & $55$ \\ \hline
+	& \textbf{Lycée A} & \textbf{Lycée B} \\ \hline
+	Candidats & $500$ & $500$ \\ \hline
+	Reçus & $230$ & $370$ \\ \hline
 \end{tabular}
 \end{center}
 \begin{enumerate}[itemsep=4pt, topsep=4pt]
 	\setcounter{enumi}{-1}
 	\item Avant tout calcul~: d'après vous, quel lycée réussit le mieux~? \qquad $\square$ A \quad $\square$ B
-	\item Calculer le taux de réussite global de chaque lycée (reçus sur candidats).
-	\afaire[3.8em]{A~: $\frac{330}{500} = \frac{66}{100} = \res{66\,\%}$ \qquad B~: $\frac{395}{500} = \frac{79}{100} = \res{79\,\%}$}
-	\item Calculer le taux de réussite de chaque lycée dans chaque voie.
-	\afaire[4.6em]{Générale~: A $\frac{90}{100} = 90\,\%$, B $\frac{340}{400} = 85\,\%$. \quad Technologique~: A $\frac{240}{400} = 60\,\%$, B $\frac{55}{100} = 55\,\%$.}
+	\item Calculer le taux de réussite de chaque lycée (reçus sur candidats).
+	\afaire[3.2em]{A~: $\frac{230}{500} = \frac{46}{100} = \res{46\,\%}$ \qquad B~: $\frac{370}{500} = \frac{74}{100} = \res{74\,\%}$}
+\end{enumerate}
+\smallskip
+Le proviseur du lycée A proteste~: « Regardez nos résultats voie par voie~! »
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|C{2.2cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|}
+	\hline
+	& \multicolumn{2}{c|}{\textbf{Lycée A}} & \multicolumn{2}{c|}{\textbf{Lycée B}} \\ \hline
+	& candidats & reçus & candidats & reçus \\ \hline
+	Voie générale & $50$ & $50$ & $450$ & $360$ \\ \hline
+	Voie technologique & $450$ & $180$ & $50$ & $10$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[itemsep=4pt, topsep=4pt, start=2]
+	\item Calculer le taux de réussite de chaque lycée dans chaque voie. Que remarque-t-on~?
+	\afaire[4.2em]{Générale~: A $\frac{50}{50} = 100\,\%$, B $\frac{360}{450} = \frac{4}{5} = 80\,\%$. \quad Technologique~: A $\frac{180}{450} = \frac{2}{5} = 40\,\%$, B $\frac{10}{50} = 20\,\%$. A réussit mieux dans chaque voie, et deux fois mieux en voie technologique.}
 	\item L'affirmation du journal est-elle exacte~? Est-elle honnête~?
-	\afaire[3.4em]{Vraie pour le taux global, mais trompeuse~: A réussit mieux que B dans chaque voie.}
+	\afaire[3.0em]{Vraie pour le taux global, mais trompeuse~: A réussit mieux que B dans chaque voie.}
 	\item Expliquer comment c'est possible. On pourra calculer, dans chaque lycée, la proportion de candidats de la voie technologique.
-	\afaire[6.4em]{Voie technologique~: $\frac{400}{500} = 80\,\%$ des candidats de A, contre $\frac{100}{500} = 20\,\%$ de ceux de B. A a surtout des candidats dans la voie où l'on réussit le moins, ce qui fait baisser son taux global (paradoxe de Simpson).}
+	\afaire[5.2em]{Voie technologique~: $\frac{450}{500} = 90\,\%$ des candidats de A, contre $\frac{50}{500} = 10\,\%$ de ceux de B. A a surtout des candidats dans la voie où l'on réussit le moins, ce qui fait baisser son taux global (paradoxe de Simpson).}
 \end{enumerate}
 \verdict
 \smallskip
 \textbf{Débat.} Un élève de la voie technologique hésite entre les deux lycées. Que lui conseillez-vous~?
-\afaire[4.6em]{Le lycée A~: dans sa voie, $60\,\%$ de réussite contre $55\,\%$. Le taux global ne répond pas à sa question.}
+\afaire[4.0em]{Le lycée A~: dans sa voie, $40\,\%$ de réussite contre $20\,\%$ (deux fois plus). Le taux global ne répond pas à sa question.}
 \end{dossier}
 
 
@@ -586,7 +599,7 @@ Le 26/11, le groupe 2 s'est ennuyé sur la séance 2 du niveau 2 (exercices à t
 	\item \textbf{0-7}~: installation en binômes, lecture de la mission, échauffement chronométré (réponses~: $49$~; $75\,\%$~; $120$~; $72$).
 	\item \textbf{7-22}~: dossiers 1 et 2, dans l'ordre choisi. En passant dans les rangs, cocher « Vérifié » après avoir lu la preuve (et, au dossier 1, le titre exact), pas seulement le verdict~; les binômes n'attendent pas et ne se déplacent pas. Donner les coups de pouce en passant. Les binômes rapides commencent le bonus.
 	\item \textbf{22-28}~: \textbf{mise en commun} des dossiers 1 et 2. Un binôme par dossier présente sa preuve au tableau (2 min chacun), choisi parmi ceux dont le dossier est vérifié, si possible un binôme qui s'est d'abord trompé. Faire formuler le piège, que chacun note dans le cadre « Mise en commun ».
-	\item \textbf{28-42}~: dossier 3 pour tous. Vote à main levée (question 0) avant les calculs, puis second vote après la question 4.
+	\item \textbf{28-42}~: dossier 3 pour tous. Vote à main levée (question 0) sur les totaux seuls~: presque tous votent B, confirmé par la question 1. Le détail par voie (réponse du proviseur) arrive ensuite~: second vote après la question 2, puis questions 3 et 4.
 	\item \textbf{42-52}~: débat, puis conclusion. Pour un élève de la voie technologique, A est meilleur~: le taux global ne répond pas à sa question. Conclure en reprenant les pièges notés à la mise en commun et celui du dossier 3 (comparer des proportions comparables).
 	\item \textbf{52-55}~: marge (rangement, retard éventuel).
 \end{liste}
@@ -596,7 +609,7 @@ Si le temps manque~: raccourcir le débat, jamais la mise en commun~; le bonus d
 \begin{prop}{Coups de pouce (à découper~; les donner en passant dans les rangs)}
 \rub{Dossier 1}Calculer d'abord le nombre de filles.
 \rub{Dossier 2}Compter les garçons de chaque classe, puis le total d'élèves.
-\rub{Dossier 3}Les deux lycées ont $500$ candidats~: sur $500$, il suffit de multiplier par $2$ pour avoir un pourcentage ($\frac{395}{500} = \frac{790}{1000} = 79\,\%$).
+\rub{Dossier 3}Les deux lycées ont $500$ candidats~: sur $500$, il suffit de multiplier par $2$ pour avoir un pourcentage ($\frac{370}{500} = \frac{740}{1000} = 74\,\%$). Simplifier avant de diviser~: $\frac{360}{450} = \frac{36}{45} = \frac{4}{5}$ et $\frac{180}{450} = \frac{18}{45} = \frac{2}{5}$.
 \rub{Bonus}Noter $x$ le nombre de filles recrutées~: il y a alors $10 + x$ filles sur $40 + x$ membres.
 \end{prop}
 \fi
