@@ -10,7 +10,7 @@ Trace de travail (fichier prof). Feuille rédigée le 01/12 : `2nde_Ch4_Exos.tex
 - Une feuille neuve. Les exercices sont **d'après** Sésamath, avec nos propres valeurs : entiers, fractions simples, racines carrées qui tombent juste ou se simplifient. Aucun arrondi.
 - Ordre des exercices = ordre des séances. Chaque énoncé redonne ses données, sans renvoi vers un autre document.
 - Pas de colinéarité (chapitre de février), pas de repère non orthonormé pour les distances, pas de Python.
-- **Séance différenciée du lundi 07/12** (fiche calcul 7, en demi-groupe) : elle traite déjà le calcul de distances et la nature d'un triangle, et elle introduit le milieu. La feuille ne refait donc pas ces exercices avec les mêmes points (elle utilise $A(1;5)$, $B(-1;1)$, $C(3;4)$, le triangle rectangle isocèle et le milieu $M(1;2{,}5)$). La feuille garde seulement :
+- **Séance différenciée du lundi 07/12** (fiche calcul 7, en demi-groupe) : elle traite déjà le calcul de distances et la nature d'un triangle, et elle introduit le milieu. *Révision du 06/12 : elle n'introduit plus le milieu (son ex. 3 est devenu $RIEN$, nature d'un quadrilatère) ; le milieu est découvert au cours 4 avec l'ex. 7 q1, puis travaillé avec l'ex. 7 q2-q4. La feuille n'a pas besoin d'être modifiée.* La feuille ne refait donc pas ces exercices avec les mêmes points (elle utilise $A(1;5)$, $B(-1;1)$, $C(3;4)$, le triangle rectangle isocèle et le milieu $M(1;2{,}5)$). La feuille garde seulement :
   - un entraînement court sur la norme, avec des racines à simplifier ;
   - un exercice de nature de triangle en devoir, sur d'autres points.
 - Contrôle formatif A/B du vendredi 11/12 : lecture graphique, $\overrightarrow{AB}$ par le calcul, distance, milieu. Les ex. 1 à 7 y préparent.

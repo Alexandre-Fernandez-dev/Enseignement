@@ -1,6 +1,6 @@
 # CPC — Séance différenciée (Seconde, vecteurs dans un repère)
 
-Travail de groupe INSPE sur la différenciation pédagogique (cours du 01/12/2026). Séance menée le **lundi 07/12/2026**, en demi-groupe, à la place de la fiche calcul. Elle a lieu juste après le cours 3 (norme, distance, nature d'un triangle).
+Travail de groupe INSPE sur la différenciation pédagogique (cours du 01/12/2026). Séance menée le **lundi 07/12/2026**, en demi-groupe, à la place de la fiche calcul. Elle devait suivre le cours 3 (norme, distance) ; le cours du vendredi 04/12 ayant été annulé (professeur malade), elle suit le cours 2 ($\overrightarrow{AB}$, parallélogramme) et son ex. 1 fait découvrir la distance avec le théorème de Pythagore. L'ex. 3 sur le milieu est remplacé par la nature d'un quadrilatère ($RIEN$, rectangle) : une seule découverte par séance ; le milieu est vu au cours 4, le 11/12. Le formatif passe au 17/12 (révisions du 06/12, voir `Préparation/Fiche_preparation.md`).
 
 ## Contenu du dossier
 

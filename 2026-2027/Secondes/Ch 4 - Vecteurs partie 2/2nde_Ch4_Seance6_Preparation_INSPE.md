@@ -48,12 +48,14 @@ Programme de mathématiques de Seconde générale et technologique en vigueur, p
 | Séance | Date | Objectif |
 |---|---|---|
 | 1 | jeudi 03/12 | Activité « carte au trésor » ; repère ; coordonnées d'un vecteur (lecture, tracé) |
-| 2 | vendredi 04/12 | Coordonnées de $\overrightarrow{AB}$ ; égalité de vecteurs ; quatrième sommet d'un parallélogramme |
-| 3 | lundi 07/12 | Norme et distance. Séance différenciée en demi-groupe le même jour : nature d'un triangle, introduction du milieu |
-| 4 | jeudi 10/12 | Milieu d'un segment ; symétrique (par une égalité de vecteurs) |
-| 5 | vendredi 11/12 | Contrôle formatif court ; parallélogramme par les diagonales (partie « repère » du devoir commun) |
-| 6 | **lundi 14/12 (visite)** | Somme de vecteurs : construire $\vec u + \vec v$, calculer ses coordonnées, relation de Chasles, règle du parallélogramme |
-| 7 | jeudi 17/12 | Produit d'un vecteur par un réel ; bilan du chapitre |
+| 2 | lundi 07/12 | Coordonnées de $\overrightarrow{AB}$ ; égalité de vecteurs ; quatrième sommet d'un parallélogramme. Séance différenciée en demi-groupe le même jour : distance (découverte avec le théorème de Pythagore), nature d'un triangle et d'un quadrilatère |
+| 3 | jeudi 10/12 | Norme et distance ; nature d'un triangle |
+| 4 | vendredi 11/12 | Milieu d'un segment, symétrique (par une égalité de vecteurs), parallélogramme par les diagonales (partie « repère » du devoir commun) |
+| 5 | **lundi 14/12 (visite)** | Somme de vecteurs : construire $\vec u + \vec v$, calculer ses coordonnées, relation de Chasles, règle du parallélogramme |
+| 6 | jeudi 17/12 | Contrôle formatif court ; produit d'un vecteur par un réel |
+| 7 | vendredi 18/12 | Retour sur le formatif, remédiation ; bilan du chapitre |
+
+Le cours du vendredi 04/12 a été annulé (professeur malade) : les séances 2 à 4 ont reculé d'un créneau, et le vendredi 18/12, libre jusque-là, est devenu la séance 7 (révision du 06/12). La séance visitée est donc la séance 5 ; son contenu ne change pas. Le formatif passe du 11/12 au 17/12 : le 11/12, la distance n'aurait été vue que la veille.
 
 ---
 
@@ -102,7 +104,7 @@ Si le temps manque : en phase 4, l'ex. 10 q2 est traité directement au bilan ; 
 - Un calendrier contraint :
   - le contrôle du chapitre précédent a été reporté d'une séance ;
   - le devoir commun tombe le même jour que la séance visitée.
-- La séquence, d'abord prévue en 6 séances, a été étalée sur 7 pour n'aborder qu'une notion par séance ; la séance du 11/12 consolide le milieu et le parallélogramme, qui sont au devoir commun.
+- La séquence, d'abord prévue en 6 séances, a été étalée sur 7 pour n'aborder qu'une notion par séance. Le cours du 04/12 ayant été annulé, la séance différenciée du 07/12 a fait découvrir la distance (une seule découverte), et la séance du 11/12 traite le milieu et le parallélogramme, qui sont au devoir commun ; le 18/12 sert de bilan.
 - Doser une séance d'1 h qui combine questions flash, activité, cours et exercices.
 - Écrire sans ambiguïté les coordonnées d'une expression : on écrit « $\vec u + \vec v$ : $\begin{pmatrix}4\\-1\end{pmatrix}$ » et non $\vec u + \vec v\begin{pmatrix}4\\-1\end{pmatrix}$, où la colonne semble ne porter que sur $\vec v$.
 
@@ -117,7 +119,7 @@ Si le temps manque : en phase 4, l'ex. 10 q2 est traité directement au bilan ; 
 - Exercices gradués : ex. 9 q2-q3 pour tous, ex. 10 ensuite, ex. 11 (Chasles en coordonnées, forces en physique) pour les plus rapides.
 - Coups de pouce oraux, par exemple pour l'ex. 10 : « Calcule d'abord $\vec u + \vec v$, puis écris $\overrightarrow{AM}$ avec les coordonnées de $M$. »
 - Corrigé projeté question par question, pour que chacun avance à son rythme.
-- La séance du 07/12, en demi-groupe, était un plan de travail différencié en trois versions sur les distances et le milieu.
+- La séance du 07/12, en demi-groupe, était un plan de travail différencié en trois versions sur les distances et la nature d'un triangle et d'un quadrilatère.
 
 **Organisation de la formation avec le tuteur** (à compléter)
 - Nombre de visites réalisées par le tuteur dans mes classes :
@@ -127,7 +129,7 @@ Si le temps manque : en phase 4, l'ex. 10 q2 est traité directement au bilan ; 
 
 ## 4. Pour le « Document préparatoire » : « Ce que j'ai prévu comme séance »
 
-- **Titre et problématique** : Vecteurs dans un repère, séance 6, somme de vecteurs. Comment obtenir les coordonnées de $\vec u + \vec v$ sans le construire ?
+- **Titre et problématique** : Vecteurs dans un repère, séance 5, somme de vecteurs. Comment obtenir les coordonnées de $\vec u + \vec v$ sans le construire ?
 - **Objectifs annoncés** : construire $\vec u + \vec v$ ; calculer ses coordonnées et celles de $\vec u - \vec v$ ; trouver un point défini par une somme ; relier à la relation de Chasles et à la règle du parallélogramme.
 - **Activités principales, supports** : construction dans un repère puis conjecture (ex. 9 q1), institutionnalisation (cours), exercices gradués (ex. 9 à 11) avec corrigé projeté, bilan.
 - **Points à observer en priorité** (proposition) :
