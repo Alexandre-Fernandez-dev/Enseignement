@@ -1,6 +1,6 @@
 # Déroulement de la séquence — Première ST2S, Ch. 4 : Généralités sur les suites
 
-Période : du jeudi 19/11 au vendredi 27/11/2026 (7 séances), révisions en début d'heure le vendredi 04/12, contrôle mixte (fonctions affines et suites) le jeudi 10/12. Le tableur et Python (partie 5 du cours) sont reportés au chapitre 7.
+Période : du jeudi 19/11 au vendredi 27/11/2026 (7 séances), révisions prévues le vendredi 04/12 annulées (professeur absent), contrôle mixte maintenu (fonctions affines et suites) le jeudi 10/12. Le tableur et Python (partie 5 du cours) sont reportés au chapitre 7.
 L'activité est coupée en deux (activité 1 : formule explicite ; activité 2 : relation de récurrence), chacune suivie du cours et d'exercices. La séance de synthèse est supprimée : l'exercice 17 est donné en devoir avant le contrôle.
 Emploi du temps : jeudi 1 h, vendredi 2 h. Le mercredi 11/11 férié ne supprime donc aucune séance.
 
@@ -57,9 +57,9 @@ Une séance d'1 h compte environ 10 min de questions flash. En classe, on garde 
 - **Devoir** : exercice 13 seulement (conjecturer le sens de variation), utile pour le contrôle. Les exercices 12 et 14 ne sont pas donnés.
 - Bilan de l'enseignant : beaucoup de difficultés sur la modélisation, et surtout sur le sens de variation par le calcul de $u_{n+1} - u_n$.
 
-### Révisions (vendredi 04/12, début de la 1re heure)
-- Pas de cours le jeudi 03/12.
-- Correction du devoir : exercice 13. Puis début du chapitre 5.
+### Révisions (prévues le vendredi 04/12) — annulées
+- Pas de cours le jeudi 03/12 ; professeur absent le vendredi 04/12.
+- La correction de l'exercice 13 n'a pas été faite en classe avant le contrôle mixte. Elle n'est pas indispensable : seule la question 5.2 du contrôle (lire $w_0$ et $w_3$ sur un nuage de points, conjecturer le sens de variation, environ 1 point) en dépend, et la conjecture sur un tableau ou un graphique a été vue en cours le 27/11. Corrigé à mettre en ligne si besoin. Le chapitre 5 commence le vendredi 11/12.
 
 ### Tableur et Python — reportés au chapitre 7
 - La partie 5 du cours (tableur projeté, seuil, Python) et les exercices 15 à 17 sont reportés au chapitre 7 (suites arithmétiques et géométriques), où la progression prévoit déjà le tableur et Python.
