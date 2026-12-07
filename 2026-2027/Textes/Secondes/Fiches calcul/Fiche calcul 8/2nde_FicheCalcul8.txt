@@ -98,23 +98,6 @@
 \foreach \p/\n/\pos in {{(4,1)}/A/below, {(8,2)}/B/below right, {(5,4)}/C/above left}
 {\fill \p circle (2.5pt); \node[\pos] at \p {$\n$};}}
 
-% Repère de l'exercice A4 : points A, B et vecteur u
-\newcommand{\figAquatre}{
-\draw[gray!45, very thin] (-5,-5) grid (5,5);
-\draw[-{Latex[length=2mm]}] (-5,0) -- (5.4,0);
-\draw[-{Latex[length=2mm]}] (0,-5) -- (0,5.4);
-\foreach \x in {-5,...,5} {\ifnum\x=0\else\ifnum\x=1\else\node[below, font=\scriptsize] at (\x,0) {$\x$};\fi\fi}
-\foreach \y in {-5,...,5} {\ifnum\y=0\else\ifnum\y=1\else\node[left, font=\scriptsize] at (0,\y) {$\y$};\fi\fi}
-\draw[-{Stealth[length=2mm]}, line width=1.1pt] (0,0) -- (1,0);
-\draw[-{Stealth[length=2mm]}, line width=1.1pt] (0,0) -- (0,1);
-\node[anchor=north, inner sep=1pt] at (0.5,-0.08) {\scriptsize $\vec\imath$};
-\node[anchor=east, inner sep=1pt] at (-0.08,0.5) {\scriptsize $\vec\jmath$};
-\node[anchor=north east, inner sep=1pt] at (-0.05,-0.05) {\scriptsize $O$};
-\draw[-{Latex[length=2.5mm]}, very thick] (2,-1) -- (4,-4);
-\node[right] at (3.1,-2.2) {$\vec u$};
-\foreach \p/\n/\pos in {{(-4,1)}/A/above left, {(-1,4)}/B/above}
-{\fill \p circle (2.5pt); \node[\pos] at \p {$\n$};}}
-
 % Repère et courbes de l'exercice C2 : f(x) = x^2 - 2x - 3 et g(x) = x + 1 sur [-2 ; 4]
 \newcommand{\figCdeux}{
 \draw[gray!45, very thin] (-3,-5) grid (5,6);
@@ -144,22 +127,22 @@
 
 {\centering\itshape Réponses dans le cahier, constructions sur la fiche. La correction est projetée au fur et à mesure.\par}
 
-{\renewcommand{\arraystretch}{1.25}\small
+{\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\small
 
 \hline
- & \textbf{Je sais faire} & \textbf{À revoir} & & \textbf{Je sais faire} & \textbf{À revoir} \\ \hline
-A1. Construire une somme de vecteurs & \case & \case & A2. Relation de Chasles & \case & \case \\ \hline
-A3. Parallélogramme et vecteurs & \case & \case & A4. Calculs dans un repère & \case & \case \\ \hline
-B1. Fractions, puissances, racines & \case & \case & B2. Équation, inéquation & \case & \case \\ \hline
-B3. Développer, factoriser & \case & \case & B4. Pythagore avec des racines & \case & \case \\ \hline
-C1. Ensembles, intervalles & \case & \case & C2. Fonctions : lecture graphique & \case & \case \\ \hline
-C3. Fonctions : calcul & \case & \case & C4. Mettre en équation & \case & \case \\ \hline
+ & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} & & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} \\ \hline
+A1. Somme de vecteurs & \case & \case & A2. Relation de Chasles & \case & \case \\ \hline
+A3. Parallélogramme & \case & \case & B1. Fractions, puissances, racines & \case & \case \\ \hline
+B2. Équation, inéquation & \case & \case & B3. Développer, factoriser & \case & \case \\ \hline
+B4. Pythagore avec des racines & \case & \case & C1. Ensembles, intervalles & \case & \case \\ \hline
+C2. Lecture graphique & \case & \case & C3. Fonctions : calcul & \case & \case \\ \hline
+C4. Mettre en équation & \case & \case & & & \\ \hline
 \end{tabularx}}
 
-\titrepartie{Partie A -- Vecteurs {\normalfont\small (environ 20 min)}}
+\titrepartie{Partie A -- Vecteurs {\normalfont\small (environ 15 min)}}
 
 \exo{A1}{Construire des vecteurs}
-\begin{minipage}[t]{0.32\linewidth}
+\begin{minipage}[t]{0.42\linewidth}
 
 Les vecteurs $\vec u$, $\vec v$ et $\vec w$ et les points $A$ et $C$ sont représentés sur le quadrillage ci-contre.
 
@@ -169,10 +152,10 @@ Construire les points $B$ et $D$ tels que~:
 	\item $\overrightarrow{CD} = \vec u - 2\vec w$.
 \end{itemize}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.66\linewidth}
+\begin{minipage}[t]{0.56\linewidth}
 
 \begin{flushright}
-\begin{tikzpicture}[scale=0.68]
+\begin{tikzpicture}[scale=0.58]
 \figAun
 \end{tikzpicture}
 \end{flushright}
@@ -182,7 +165,7 @@ Construire les points $B$ et $D$ tels que~:
 Simplifier au maximum, en justifiant~: \quad $\overrightarrow{AB} - \overrightarrow{CB} + \overrightarrow{DA}$ \quad et \quad $\overrightarrow{MN} + \overrightarrow{PM} - \overrightarrow{PQ}$.
 
 \exo{A3}{Parallélogramme et égalité de vecteurs}
-\begin{minipage}[t]{0.53\linewidth}
+\begin{minipage}[t]{0.6\linewidth}
 
 Les points $A$, $B$ et $C$ sont placés sur le quadrillage ci-contre.
 \begin{enumerate}[topsep=2pt, itemsep=1pt]
@@ -192,33 +175,11 @@ Les points $A$, $B$ et $C$ sont placés sur le quadrillage ci-contre.
 	\item Démontrer que $\overrightarrow{DC} = \overrightarrow{CE}$. Que peut-on en déduire pour le point $C$~?
 \end{enumerate}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.45\linewidth}
+\begin{minipage}[t]{0.38\linewidth}
 
 \begin{flushright}
-\begin{tikzpicture}[scale=0.75]
+\begin{tikzpicture}[scale=0.62]
 \figAtrois
-\end{tikzpicture}
-\end{flushright}
-\end{minipage}
-
-\exo{A4}{Dans un repère}
-\begin{minipage}[t]{0.5\linewidth}
-
-On se place dans le repère orthonormé $(O~;~\vec\imath, \vec\jmath)$ ci-contre.
-\begin{enumerate}[topsep=2pt, itemsep=2pt]
-	\item Lire les coordonnées des points $A$ et $B$.
-	\item Placer le point $C(3~;~2)$.
-	\item Lire les coordonnées du vecteur $\vec u$. Placer le point $F$ tel que $\overrightarrow{AF} = \vec u$, puis donner ses coordonnées.
-	\item Calculer les coordonnées des vecteurs $\overrightarrow{AB}$ et $\overrightarrow{BC}$.
-	\item Calculer les coordonnées du point $D$ tel que $ABCD$ soit un parallélogramme. Placer $D$.
-	\item On considère le point $E(1~;~-2)$. Le quadrilatère $ABCE$ est-il un parallélogramme~? Justifier.
-\end{enumerate}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-
-\begin{flushright}
-\begin{tikzpicture}[scale=0.74]
-\figAquatre
 \end{tikzpicture}
 \end{flushright}
 \end{minipage}
@@ -249,7 +210,7 @@ Calculer et donner le résultat sous la forme la plus simple possible.
 
 	$C = x^2 - 49$  $D = 4x^2 - 20x + 25$
 
-	$E = (3x + 1)(x - 4) + (x + 2)(3x + 1)$  $F = (4x - 1)(2 - x) - (2 - x)(x + 5)$.
+	$E = (4x - 1)(2 - x) - (2 - x)(x + 5)$.
 \end{enumerate}
 
 \exo{B4}{Pythagore avec des racines}
@@ -262,17 +223,15 @@ Calculer et donner le résultat sous la forme la plus simple possible.
 
 \exo{C1}{Ensembles et intervalles}
 \begin{enumerate}[topsep=2pt, itemsep=2pt]
-	\item Donner le plus petit ensemble ($\mathbb{N}$, $\mathbb{Z}$, $\mathbb{D}$, $\mathbb{Q}$ ou $\mathbb{R}$) auquel appartient chaque nombre~:
-
-	\hfill $-3^2$ \hfill $(-3)^2$ \hfill $\dfrac25$ \hfill $\dfrac13$ \hfill $1 - \sqrt2$ \hfill\null
-	\item Compléter avec $\in$ ou $\notin$~: \quad $2 \ldots [2~;~5[$ \qquad $5 \ldots [2~;~5[$ \qquad $\pi \ldots [3~;~3{,}1[$.
+	\item Plus petit ensemble ($\mathbb{N}$, $\mathbb{Z}$, $\mathbb{D}$, $\mathbb{Q}$ ou $\mathbb{R}$) auquel appartient chaque nombre~: \quad $-3^2$ \quad $\dfrac25$ \quad $\dfrac13$ \quad $1 - \sqrt2$.
+	\item Compléter avec $\in$ ou $\notin$~: \quad $5 \ldots [2~;~5[$ \qquad $\pi \ldots [3~;~3{,}1[$.
 	\item Déterminer $I \cap J$ et $I \cup J$ dans chaque cas~:
 
 	a) $I = \,]-3~;~+\infty[$ et $J = \,]-\infty~;~2]$~; \qquad b) $I = [-1~;~4[$ et $J = [4~;~7]$.
 \end{enumerate}
 
 \exo{C2}{Fonctions : lecture graphique}
-\begin{minipage}[t]{0.56\linewidth}
+\begin{minipage}[t]{0.62\linewidth}
 
 Les fonctions $f$ et $g$ sont définies sur $[-2~;~4]$. Leurs courbes $\mathcal{C}_f$ (trait plein) et $\mathcal{C}_g$ (tirets) sont tracées ci-contre. Répondre par lecture graphique.
 \begin{enumerate}[topsep=2pt, itemsep=1pt]
@@ -284,10 +243,10 @@ Les fonctions $f$ et $g$ sont définies sur $[-2~;~4]$. Leurs courbes $\mathcal{
 	\item Résoudre l'inéquation $g(x) > 2$.
 \end{enumerate}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.42\linewidth}
+\begin{minipage}[t]{0.36\linewidth}
 
 \begin{flushright}
-\begin{tikzpicture}[scale=0.62]
+\begin{tikzpicture}[scale=0.5]
 \figCdeux
 \end{tikzpicture}
 \end{flushright}
@@ -303,7 +262,6 @@ Les fonctions $f$ et $g$ sont définies sur $[-2~;~4]$. Leurs courbes $\mathcal{
 \begin{enumerate}[topsep=2pt, itemsep=2pt]
 	\item Programme de calcul~: \emph{choisir un nombre~; ajouter $3$~; multiplier par $-2$~; ajouter $10$.}
 	\begin{enumerate}[label=\alph*), topsep=1pt, itemsep=1pt]
-		\item Quel résultat obtient-on en choisissant $-5$~?
 		\item On choisit un nombre $x$. Exprimer le résultat en fonction de $x$, puis réduire.
 		\item Quel nombre faut-il choisir pour obtenir $0$~?
 	\end{enumerate}

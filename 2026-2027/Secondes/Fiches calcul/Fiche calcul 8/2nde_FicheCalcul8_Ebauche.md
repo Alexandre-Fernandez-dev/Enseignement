@@ -1,6 +1,6 @@
 # Fiche calcul 8 : révisions du devoir commun (AP du jeudi 10/12/2026 après-midi, classe entière) — ébauche
 
-Fichier prof : les choix de la fiche. **La fiche est rédigée** (07/12) : `2nde_FicheCalcul8.tex`, préambule de la fiche calcul 7. `2nde_FicheCalcul8_ELEVE.pdf` : l'énoncé, 3 pages (partie C seule sur la page 3). `2nde_FicheCalcul8.pdf` : l'énoncé, puis le corrigé, une page par exercice (A1 à C4), à projeter. Ce qui suit est l'ébauche ; les écarts avec la fiche rédigée sont notés dans « Rédaction du 07/12 ».
+Fichier prof : les choix de la fiche. **La fiche est rédigée** (07/12) : `2nde_FicheCalcul8.tex`, préambule de la fiche calcul 7. `2nde_FicheCalcul8_ELEVE.pdf` : l'énoncé, un recto verso. `2nde_FicheCalcul8.pdf` : l'énoncé, puis le corrigé, une page par exercice (A1 à A3, B1 à B4, C1 à C4), à projeter. Ce qui suit est l'ébauche ; les écarts avec la fiche rédigée sont notés dans « Rédaction du 07/12 ».
 - Modèle : l'épreuve commune « CC1 » transmise par l'enseignant le 01/12, sur laquelle sera bâti le devoir commun (lundi 14/12 l'après-midi). La parité n'est plus au programme.
 - Toutes les valeurs ci-dessous diffèrent de celles du modèle.
 - **Révision du 07/12 (2)** : la fiche se fait à l'**AP du jeudi 10/12 après-midi, en classe entière** (l'AP de la semaine, prévue pour les volontaires), après le cours 2 du matin ($\overrightarrow{AB}$, parallélogramme). Le vendredi 11/12 redevient un cours du Ch4 (milieu). Les « compléments pour l'AP » plus bas ne servent plus. Le cadre ci-dessous est mis à jour.
@@ -125,6 +125,7 @@ Figure à tracer : $f(x) = x^2 - 2x - 3$ et $g(x) = x + 1$ sur $[-2~;~4]$. Les r
 - A4 : la lecture des coordonnées de $A$ et $B$ (placés sur la figure) et le placement de $C$ deviennent les questions 1 et 2 ; $\overrightarrow{AB}$ et $\overrightarrow{BC}$ sont calculés (question 4).
 - C1 : ajout de $\frac13 \in \mathbb Q$ et de $5 \notin [2~;~5[$. C2 : les ensembles de définition sont donnés dans l'énoncé ($[-2~;~4]$). C3 : ajout du point $B(1~;~-2)$, qui n'est pas sur la courbe de $g$ ($g(1) = -3$). C4 : ajout de « quel nombre choisir pour obtenir 0 ? » ($x = 2$).
 - Partie C gardée au choix (« à décider » de l'ébauche) : ce qui n'est pas fait se termine à la maison pour le lundi 14/12.
+- **Remarques de l'enseignant (07/12), appliquées** : fiche raccourcie à un recto verso (au lieu de 3 pages) ; l'exercice A4 (vecteurs dans un repère) est retiré, car c'est le chapitre en cours, revu en classe ; partie A ramenée à 15 min. B3 : la factorisation $E = (3x + 1)(x - 4) + (x + 2)(3x + 1)$ faisait doublon avec l'autre factorisation par facteur commun : on garde seulement celle avec le signe moins, $E = (4x - 1)(2 - x) - (2 - x)(x + 5)$. C1 : $(-3)^2$ retiré (on garde le piège $-3^2$), et « $2 \ldots [2~;~5[$ » retiré (on garde $5 \notin [2~;~5[$). C4 : la question « résultat pour $-5$ » est retirée (restent l'expression et « quel nombre pour obtenir 0 »).
 
 ## Compléments pour l'AP « révisions du DC » (jeudi 10/12, sur la base du volontariat)
 
