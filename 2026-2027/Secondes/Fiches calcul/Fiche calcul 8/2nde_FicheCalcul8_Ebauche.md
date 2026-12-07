@@ -1,15 +1,14 @@
-# Fiche calcul 8 : révisions du devoir commun (vendredi 11/12/2026, classe entière) — ébauche
+# Fiche calcul 8 : révisions du devoir commun (AP du jeudi 10/12/2026 après-midi, classe entière) — ébauche
 
-Fichier prof, à relire avant de passer au `.tex`.
-- À produire : `2nde_FicheCalcul8.tex` (versions élève et prof avec les réponses). Préambule à copier sur une fiche calcul existante (ex. `Fiche calcul 6`).
+Fichier prof : les choix de la fiche. **La fiche est rédigée** (07/12) : `2nde_FicheCalcul8.tex`, préambule de la fiche calcul 7. `2nde_FicheCalcul8_ELEVE.pdf` : l'énoncé, 3 pages (partie C seule sur la page 3). `2nde_FicheCalcul8.pdf` : l'énoncé, puis le corrigé, une page par exercice (A1 à C4), à projeter. Ce qui suit est l'ébauche ; les écarts avec la fiche rédigée sont notés dans « Rédaction du 07/12 ».
 - Modèle : l'épreuve commune « CC1 » transmise par l'enseignant le 01/12, sur laquelle sera bâti le devoir commun (lundi 14/12 l'après-midi). La parité n'est plus au programme.
 - Toutes les valeurs ci-dessous diffèrent de celles du modèle.
-- La même fiche peut servir à l'AP « révisions du DC (volontaires) » de la semaine du 07/12.
-- **Révision du 07/12** (pas de cours le lundi 07/12) : la séance passe du lundi 14/12 en demi-groupe au **vendredi 11/12 en classe entière** ; le 14/12, le demi-groupe fait la séance différenciée (fiche calcul 7). Au devoir commun, la classe a une version adaptée de l'exercice 7 (vecteurs dans un repère : placer des points, lire un vecteur, $\overrightarrow{AB}$, parallélogramme ; ni milieu ni norme). L'exercice A4 est réécrit dans ce sens. Ne pas reprendre les valeurs de l'exercice adapté.
+- **Révision du 07/12 (2)** : la fiche se fait à l'**AP du jeudi 10/12 après-midi, en classe entière** (l'AP de la semaine, prévue pour les volontaires), après le cours 2 du matin ($\overrightarrow{AB}$, parallélogramme). Le vendredi 11/12 redevient un cours du Ch4 (milieu). Les « compléments pour l'AP » plus bas ne servent plus. Le cadre ci-dessous est mis à jour.
+- Révision du 07/12 (remplacée par la révision (2)) : la séance passe du lundi 14/12 en demi-groupe au **vendredi 11/12 en classe entière** ; le 14/12, le demi-groupe fait la séance différenciée (fiche calcul 7). Au devoir commun, la classe a une version adaptée de l'exercice 7 (vecteurs dans un repère : placer des points, lire un vecteur, $\overrightarrow{AB}$, parallélogramme ; ni milieu ni norme). L'exercice A4 est réécrit dans ce sens. Ne pas reprendre les valeurs de l'exercice adapté.
 
 ## Cadre
 
-- 55 min, en classe entière, le vendredi 11/12, après le cours 2 du jeudi 10/12 ($\overrightarrow{AB}$, parallélogramme). On commence par corriger le devoir (ex. 3 q3 et ex. 4 de la feuille du Ch4, 5 min) ; on finit en annonçant la séance différenciée du lundi (2 min). Reste environ 45 min : alléger la partie C.
+- 55 min, en classe entière, à l'AP du jeudi 10/12 après-midi, après le cours 2 du matin ($\overrightarrow{AB}$, parallélogramme). La correction du devoir (ex. 3 q3 et ex. 4 de la feuille du Ch4) et l'annonce de la séance différenciée du lundi se font au cours du vendredi 11/12 : environ 50 min de travail, après la grille.
 - Organisation proposée :
   1. **Partie A, vecteurs** (environ 20 min, pour tous). Ce sont les notions les plus anciennes du devoir (Ch1, septembre).
   2. **Partie B, calcul** (environ 20 min).
@@ -117,13 +116,21 @@ Figure à tracer : $f(x) = x^2 - 2x - 3$ et $g(x) = x + 1$ sur $[-2~;~4]$. Les r
   - Équation : $x + 3x + (3x + 8) = 50$, soit $7x + 8 = 50$, donc $x = 6$.
   - Prix : 6 €, 18 € et 26 €.
 
-## À décider
+## Rédaction du 07/12 (écarts avec l'ébauche)
 
-- Garder la partie C au choix, ou la donner à la maison et laisser plus de temps à A et B ?
+- Partie B réorganisée en quatre exercices : B1 fractions, puissances, racines (ajout de $\frac{(2^3)^2}{2^4} = 4$) ; B2 équation, inéquation ; B3 développer, factoriser ; B4 Pythagore avec des racines.
+- B2 : l'équation $3x - 7 = 5x + 4$ reprenait celle de l'exercice 2 du devoir commun. Elle est remplacée par $2x - 9 = 6x + 1$, soit $S = \left\{-\frac52\right\}$. Ajout d'une inéquation : $5 - 2x > 3x + 20$, soit $-5x > 15$ (changement de sens), donc $S = ]-\infty~;~-3[$.
+- B4 : $AB = \sqrt{20}$ et $AC = \sqrt5$ reprenaient les valeurs de la fiche calcul 7. Ils sont remplacés par $AB = 3\sqrt2$ et $AC = \sqrt7$, soit $BC^2 = 18 + 7 = 25$ et $BC = 5$. Ajout de la réciproque : $DE = \sqrt8$, $EF = \sqrt{10}$, $DF = \sqrt{18}$ ; $8 + 10 = 18$, donc $DEF$ est rectangle en $E$.
+- A3 : $A(4~;~1)$, $B(8~;~2)$, $C(5~;~4)$ sur le quadrillage, d'où $D(1~;~3)$ et $E(9~;~5)$. La question du milieu reste : la caractérisation « $\overrightarrow{AB} = \overrightarrow{BC}$ si et seulement si $B$ est le milieu de $[AC]$ » est dans le cours du Ch1.
+- A4 : la lecture des coordonnées de $A$ et $B$ (placés sur la figure) et le placement de $C$ deviennent les questions 1 et 2 ; $\overrightarrow{AB}$ et $\overrightarrow{BC}$ sont calculés (question 4).
+- C1 : ajout de $\frac13 \in \mathbb Q$ et de $5 \notin [2~;~5[$. C2 : les ensembles de définition sont donnés dans l'énoncé ($[-2~;~4]$). C3 : ajout du point $B(1~;~-2)$, qui n'est pas sur la courbe de $g$ ($g(1) = -3$). C4 : ajout de « quel nombre choisir pour obtenir 0 ? » ($x = 2$).
+- Partie C gardée au choix (« à décider » de l'ébauche) : ce qui n'est pas fait se termine à la maison pour le lundi 14/12.
 
 ## Compléments pour l'AP « révisions du DC » (jeudi 10/12, sur la base du volontariat)
 
-L'AP a lieu **avant** la fiche calcul 8 (vendredi 11/12 depuis la révision du 07/12). Les volontaires y travaillent donc d'autres exercices, pour ne pas déflorer la fiche du lundi.
+**Non utilisés depuis la révision du 07/12 (2)** : l'AP du jeudi se fait en classe entière avec la fiche calcul 8. Gardés en réserve (élèves rapides, ou révisions du devoir commun de mai).
+
+L'AP avait lieu **avant** la fiche calcul 8 (vendredi 11/12 depuis la révision du 07/12). Les volontaires y travaillent donc d'autres exercices, pour ne pas déflorer la fiche du lundi.
 - Document à produire : `AP/Révisions DC/2nde_AP_RevisionsDC.tex` (nom à confirmer), une feuille recto verso.
 - Organisation : chaque volontaire remplit la même grille « je sais faire / à revoir » (voir plus haut), puis choisit 2 ou 3 rubriques. Chaque rubrique a une série ★ (application directe) et une série ★★ (un peu plus loin).
 - Correction projetée rubrique par rubrique, au fur et à mesure, comme pour la fiche calcul 8.

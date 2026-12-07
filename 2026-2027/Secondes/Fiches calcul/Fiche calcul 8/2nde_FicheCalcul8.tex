@@ -1,0 +1,883 @@
+%LTeX: language=fr-FR
+% Fiche calcul 8 (Seconde) : révisions du devoir commun du lundi 14/12/2026.
+% Séance : AP du jeudi 10/12/2026 après-midi, en classe entière (55 min). Préambule repris de la fiche calcul 7.
+% Version prof : énoncé, puis corrigé (une page par exercice). Version élève (_ELEVE) : énoncé seul.
+% Compilation : compile.sh 2nde_FicheCalcul8.tex (produit les deux versions).
+\documentclass[a4paper,11pt,fleqn]{article}
+
+\usepackage{tasks}
+%%% COULEURS %%%
+\usepackage[table,svgnames]{xcolor}
+\definecolor{nombres}{cmyk}{0,.8,.95,0}
+\definecolor{gestion}{cmyk}{.75,1,.11,.12}
+\definecolor{gestionbis}{cmyk}{.75,1,.11,.12}
+\definecolor{grandeurs}{cmyk}{.02,.44,1,0}
+\definecolor{geo}{cmyk}{.62,.1,0,0}
+\definecolor{algo}{cmyk}{.69,.02,.36,0}
+\definecolor{correction}{cmyk}{.63,.23,.93,.06}
+\arrayrulecolor{couleur_theme} % Couleur des filets des tableaux
+
+\usepackage[most]{tcolorbox} % Supprimé à cause de conflits avec ProfCollege
+% Découpe des cadres d'exercice. Le style est redéfini par la sortie LaTeX
+% juste avant un exercice à garder d'un seul tenant, puis rétabli :
+%   \tcbset{mathaleaexo/.style={unbreakable}}
+% Passer par un style plutôt que par la clé « breakable » directement évite
+% de changer la découpe des autres cadres du document (ProfCollege...).
+\tcbset{mathaleaexo/.style={breakable}}
+\tcbuselibrary{documentation}
+
+%%%%%%%% Modification paramétrage pour footnotes
+% Le paquet semble déjà appelé en amont, curieux qu'il n'y ait pas eu de clash
+% avec l'appel ci-dessous mais seulement quand j'ai essayé de l'inclure avec l'option lualatex
+
+% \usepackage{hyperref}
+% Parametrages
+\hypersetup{
+    colorlinks=true,% On active la couleur pour les liens. Couleur par défaut rouge
+    linkcolor=black,% On définit la couleur pour les liens internes
+    % filecolor=magenta,% On définit la couleur pour les liens vers les fichiers locaux      
+    urlcolor=black,% On définit la couleur pour les liens vers des sites web
+    % pdftitle={Puissance Quatre},% On définit un titre pour le document pdf
+    % pdfpagemode=FullScreen,% On fixe l'affichage par défaut à plein écran
+    }
+% Pour avoir les numérotations arabic y compris dans les environnements tcolorbox
+\renewcommand{\thempfootnote}{\arabic{mpfootnote}}
+%%%%%%%%
+
+\usepackage{multicol} 
+\usepackage{calc}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{tablvar}
+
+\setlength{\parindent}{0mm}
+\renewcommand{\arraystretch}{1.5}
+\renewcommand{\labelenumi}{\textbf{\theenumi{}.}}
+\renewcommand{\labelenumii}{\textbf{\theenumii{}.}}
+\setlength{\fboxsep}{3mm}
+
+\setlength{\headheight}{14.5pt}
+
+\setlength{\premulticols}{0pt}
+
+\newcounter{ExoMA}
+
+\newlength{\parindentMA}%
+\setlength{\parindentMA}{\parindent}
+\addtolength{\parindentMA}{30pt}
+
+\usepackage{simplekv}
+
+\setKVdefault[Theme]{Coopmath,Classiques=false,CANs=false}
+\defKV[Theme]{Classique=\setKV[Theme]{Coopmath=false}\setKV[Theme]{Classiques}}
+\defKV[Theme]{CAN=\setKV[Theme]{Coopmath=false}\setKV[Theme]{CANs}}
+
+\usepackage{fancyhdr}
+\fancyhead[C]{}
+\fancyfoot{}
+
+\def\bla{}
+
+\NewDocumentCommand\Theme{o m m m m}{%
+  \useKVdefault[Theme]%
+  \setKV[Theme]{#1}%
+  \ifboolKV[Theme]{CANs}{%
+    \usepackage[left=1.5cm,right=1.5cm,top=2cm,bottom=2cm]{geometry}%
+    \fancypagestyle{premierePage}{%
+      \fancyhead[C]{\textsc{\ifx\bla#2\bla Course aux nombres\else#2\fi}}%
+      \fancyfoot[R]{\scriptsize Coopmaths.fr -- CC-BY-SA}%
+      \setlength{\headheight}{14.5pt}%
+      \NewDocumentCommand\dureeCan{}{\ifx\bla#4\bla 9 minutes\else #4\fi}
+      \NewDocumentCommand\titreSujetCan{}{\ifx\bla#3\bla\else\textbf{#3}\fi}
+    }%
+    \pagestyle{premierePage}
+    \colorlet{couleur_theme}{black}%
+    \colorlet{couleur_numerotation}{couleur_theme}%
+    \let\EXO\EXOCan\let\endEXO\endEXOCan%
+  }{%
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+    \pagestyle{fancy}
+    \ifboolKV[Theme]{Classiques}{%
+      \usepackage[left=0.65cm,right=0.65cm,top=2cm,bottom=1.5cm]{geometry}
+      \let\EXO\EXOlibre\let\endEXO\endEXOlibre%
+      \colorlet{couleur_theme}{black}%
+      \colorlet{couleur_numerotation}{couleur_theme}%
+      \fancyhead[C]{\bfseries #3}
+      \fancyhead[L]{\bfseries #4}
+      \fancyfoot[R]{#5}
+    }{%
+      \usepackage[left=1.5cm,right=1.5cm,top=4cm,bottom=2cm]{geometry}
+      \theme{#2}{#3}{#4}{#5}%
+      \let\EXO\EXOcoop\let\endEXO\endEXOcoop%
+    }%
+  }%
+}%
+
+\NewDocumentEnvironment{EXOCan}{m m}{%
+}{}
+
+\NewDocumentEnvironment{EXOcoop}{m m}{%
+  \begin{tcolorbox}[%
+    enhanced,
+    mathaleaexo,
+    colback=white,
+    colframe=white,
+    coltitle=black,
+    title=\IfNoValueTF{#1}{}{\textmd{#1}},%
+    overlay unbroken and first={%
+      \IfNoValueTF{#2}{}{%
+        \node[
+        fill=white,
+        anchor=east,
+        xshift=10pt,
+        text=black
+        ]
+        at (frame.north east)
+        {\scriptsize #2};
+      }
+      \node[anchor=west,xshift=-20pt,yshift=-15pt] 
+      at (frame.north west) {\stepcounter{ExoMA}\numb{\arabic{ExoMA}}};
+    }
+  ]
+}{%
+  \end{tcolorbox}
+}
+
+\NewDocumentEnvironment{EXOlibre}{m m}{%
+  \begin{tcolorbox}[%
+    enhanced,
+    mathaleaexo,
+    colback=white,
+    colframe=white,
+    coltitle=black,
+    % Le second argument, s'il n'est pas vide, s'affiche entre parenthèses après le numéro (ex. « corrigé en classe »)
+    title=\stepcounter{ExoMA}\textbf{Exercice \arabic{ExoMA}}\ifblank{#2}{}{ (#2)},%
+  ]
+  \IfNoValueTF{#1}{}{#1\par}%
+}{%
+  \end{tcolorbox}%
+}
+
+
+%%% MISE EN PAGE %%%
+\usepackage{setspace}
+\usepackage{pgf}%
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{babel,arrows, arrows.meta,calc,fit,patterns,plotmarks,shapes.geometric,shapes.misc,shapes.symbols,shapes.arrows,shapes.callouts, shapes.multipart, shapes.gates.logic.US,shapes.gates.logic.IEC, er, automata,backgrounds,chains,topaths,trees,petri,mindmap,matrix, calendar, folding,fadings,through,positioning,scopes,decorations.fractals,decorations.shapes,decorations.text,decorations.pathmorphing,decorations.pathreplacing,decorations.footprints,decorations.markings,shadows}
+
+\newcommand\numb[1]{ % Dessin autour du numéro d'exercice
+  \begin{tikzpicture}[overlay,scale=.8]%,yshift=-.3cm
+    \draw[fill=couleur_numerotation,couleur_numerotation](-.4,-0.1)rectangle($(-0.4,.8)+(2em,0)$);
+    \draw (-.4,.8) node[white,anchor=north west,inner sep=0.5pt]{\bfseries EX}; 
+    \draw[line width=.05cm,couleur_numerotation,fill=white] (0,0)--(.5,.5)--(1,0)--(.5,-.5)--cycle;
+    \draw (0.5,0) node[anchor=center,couleur_numerotation]{\large\bfseries#1};
+  \end{tikzpicture}
+}
+
+% echelle pour le dé
+\def\globalscale {0.04}
+% abscisse initiale pour les chevrons
+\def\xini {3}
+
+\newcommand\theme[4]{%
+  \fancyhead[C]{%
+    % Tracé du dé
+    \begin{tikzpicture}[y=0.80pt, x=0.80pt, yscale=-\globalscale, xscale=\globalscale,remember picture, overlay,transform canvas={xshift=-0.5\linewidth,yshift=2.7cm},fill=couleur_theme]%,xshift=17cm,yshift=9.5cm
+      %%%% Arc supérieur gauche%%%%
+      \path[fill](523,1424)..controls(474,1413)and(404,1372)..(362,1333)..controls(322,1295)and(313,1272)..(331,1254)..controls(348,1236)and(369,1245)..(410,1283)..controls(458,1328)and(517,1356)..(575,1362)..controls(635,1368)and(646,1375)..(643,1404)..controls(641,1428)and(641,1428)..(596,1430)..controls(571,1431)and(538,1428)..(523,1424)--cycle;
+      %%%% Dé face supérieur%%%%
+      \path[fill](512,1272)..controls(490,1260)and(195,878)..(195,861)..controls(195,854)and(198,846)..(202,843)..controls(210,838)and(677,772)..(707,772)..controls(720,772)and(737,781)..(753,796)..controls(792,833)and(1057,1179)..(1057,1193)..controls(1057,1200)and(1053,1209)..(1048,1212)..controls(1038,1220)and(590,1283)..(551,1282)..controls(539,1282)and(521,1278)..(512,1272)--cycle;
+      %%%% Dé faces gauche et droite%%%%
+      \path[fill](1061,1167)..controls(1050,1158)and(978,1068)..(900,967)..controls(792,829)and(756,777)..(753,756)--(748,729)--(724,745)..controls(704,759)and(660,767)..(456,794)..controls(322,813)and(207,825)..(200,822)..controls(193,820)and(187,812)..(187,804)..controls(188,797)and(229,688)..(279,563)..controls(349,390)and(376,331)..(391,320)..controls(406,309)and(462,299)..(649,273)..controls(780,254)and(897,240)..(907,241)..controls(918,243)and(927,249)..(928,256)..controls(930,264)and(912,315)..(889,372)..controls(866,429)and(848,476)..(849,477)..controls(851,479)and(872,432)..(897,373)..controls(936,276)and(942,266)..(960,266)..controls(975,266)and(999,292)..(1089,408)..controls(1281,654)and(1290,666)..(1290,691)..controls(1290,720)and(1104,1175)..(1090,1180)..controls(1085,1182)and (1071,1176)..(1061,1167)--cycle;
+      %%%% Arc inférieur bas%%%%
+      \path[fill](1329,861)..controls(1316,848)and(1317,844)..(1339,788)..controls(1364,726)and(1367,654)..(1347,591)..controls(1330,539)and(1338,522)..(1375,526)..controls(1395,528)and(1400,533)..(1412,566)..controls(1432,624)and(1426,760)..(1401,821)..controls(1386,861)and(1380,866)..(1361,868)..controls(1348,870)and(1334,866)..(1329,861)--cycle;
+      %%%% Arc inférieur gauche%%%%
+      \path[fill](196,373)..controls(181,358)and(186,335)..(213,294)..controls(252,237)and(304,190)..(363,161)..controls(435,124)and(472,127)..(472,170)..controls(472,183)and(462,192)..(414,213)..controls(350,243)and(303,283)..(264,343)..controls(239,383)and(216,393)..(196,373)--cycle;
+    \end{tikzpicture}
+    \begin{tikzpicture}[line cap=round,line join=round,remember picture, overlay, shift={(current page.north west)},yshift=-8.5cm]
+      \fill[fill=couleur_theme] (0,5) rectangle (21,6);
+      \fill[fill=couleur_theme] (\xini,6)--(\xini+1.5,6)--(\xini+2.5,7)--(\xini+1.5,8)--(\xini,8)--(\xini+1,7)-- cycle;
+      \fill[fill=couleur_theme] (\xini+2,6)--(\xini+2.5,6)--(\xini+3.5,7)--(\xini+2.5,8)--(\xini+2,8)--(\xini+3,7)-- cycle;  
+      \fill[fill=couleur_theme] (\xini+3,6)--(\xini+3.5,6)--(\xini+4.5,7)--(\xini+3.5,8)--(\xini+3,8)--(\xini+4,7)-- cycle;   
+      \node[color=white] at (10.5,5.5) {\LARGE \bfseries{ \MakeUppercase{#4}}};
+    \end{tikzpicture}
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=north east,inner sep=0pt] at ($(current page.north east)+(0,-.8cm)$) {};
+      \node[anchor=west, fill=white, inner sep = 0pt] at ($(current page.north west)+(0.2,-2.3cm)$) {\footnotesize \bfseries{MathALÉA}};
+    \end{tikzpicture}
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=north east,inner sep=0pt] at ($(current page.north east)+(0,-.8cm)$) {};
+      \node[anchor=east, fill=white] at ($(current page.north east)+(-2,-1.5cm)$) {\Huge \textcolor{couleur_theme}{\bfseries{\#}} \bfseries{#2} \textcolor{couleur_theme}{\bfseries \MakeUppercase{#3}}};
+    \end{tikzpicture}
+  }%
+  \fancyfoot[R]{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=south east] at ($(current page.south east)+(-2,0.25cm)$) {\scriptsize {\bfseries \href{https://coopmaths.fr/}{Coopmaths.fr} -- \href{http://creativecommons.fr/licences/}{CC-BY-SA}}};
+    \end{tikzpicture}
+    \begin{tikzpicture}[line cap=round,line join=round,remember picture, overlay,xscale=0.5,yscale=0.5, shift={(current page.south west)},xshift=35.7cm,yshift=-6cm]
+      \fill[fill=couleur_theme] (\xini,6)--(\xini+1.5,6)--(\xini+2.5,7)--(\xini+1.5,8)--(\xini,8)--(\xini+1,7)-- cycle;
+      \fill[fill=couleur_theme] (\xini+2,6)--(\xini+2.5,6)--(\xini+3.5,7)--(\xini+2.5,8)--(\xini+2,8)--(\xini+3,7)-- cycle;  
+      \fill[fill=couleur_theme] (\xini+3,6)--(\xini+3.5,6)--(\xini+4.5,7)--(\xini+3.5,8)--(\xini+3,8)--(\xini+4,7)-- cycle;  
+    \end{tikzpicture}
+  }
+  \fancyfoot[C]{}
+  \colorlet{couleur_theme}{#1}
+  \colorlet{couleur_numerotation}{couleur_theme}
+  \def\iconeobjectif{icone-objectif-#1}
+  \def\urliconeomethode{icone-methode-#1}
+}%
+
+\newcommand*\tikzfootMA{%
+  \ifboolKV[Theme]{CANs}{
+    \begin{tikzpicture}[remember picture,overlay,shift=(current page.north west)]
+      \begin{scope}[x=\textwidth-\oddsidemargin,y=\textheight+5pt]
+        \draw[correction,line width=4pt,dashed,dash pattern= on 10pt off 10pt,shift={(-\oddsidemargin,\topmargin)}] (0,0) rectangle (1,-1);
+      \end{scope}
+    \end{tikzpicture} 
+  }{%
+  \ifboolKV[Theme]{Classiques}{%
+  \begin{tikzpicture}[remember picture,overlay,shift=(current page.south west)]
+    \begin{scope}[x={(current page.south east)},y={(current page.north west)}]
+      \draw[correction,line width=4pt,dashed,dash pattern= on 10pt off 10pt] ($(0,0)+(5mm,1cm)$) rectangle ($(1,1)+(-5mm,-1.75cm)$);
+    \end{scope}
+  \end{tikzpicture} 
+  }{%
+  \begin{tikzpicture}[remember picture,overlay,shift=(current page.south west)]
+    \begin{scope}[x={(current page.south east)},y={(current page.north west)}]
+      \draw[correction,line width=4pt,dashed,dash pattern= on 10pt off 10pt] ($(0,0)+(5mm,1.5cm)$) rectangle ($(1,1)+(-5mm,-3.75cm)$);
+    \end{scope}
+  \end{tikzpicture} 
+  }%
+  }
+}
+
+\newenvironment{Correction}{%
+  \setcounter{ExoMA}{0}%
+  \cfoot{\tikzfootMA}
+}{}%
+
+\newcommand\version[1]{
+  \fancyhead[R]{
+    \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,inner sep=0pt] at ($(current page.north east)+(-.5,-.5cm)$) {\large \textcolor{couleur_theme}{\bfseries V#1}};
+    \end{tikzpicture}
+  }
+}
+
+\usepackage[french]{babel}
+\usepackage{icomma}
+% loadPackagesFromContent
+
+\newcounter{customfootnote}
+\newcounter{tempreset}%
+\newcounter{temp}
+
+\makeatletter
+\newcommand{\anote}[1]{%
+  \refstepcounter{customfootnote}%
+  \textsuperscript{\thecustomfootnote}%
+  \expandafter\gdef\csname custom@footnote@\thecustomfootnote\endcsname{#1}%
+}
+
+\newcommand{\printcustomnotes}{%
+  \par\noindent\rule{\linewidth}{0.4pt}\par
+  \setcounter{temp}{1}%
+  \whileboolexpr{
+    test {\ifcsdef{custom@footnote@\thetemp}}
+  }{%
+    \noindent\textsuperscript{\thetemp}~\csname custom@footnote@\thetemp\endcsname\par
+    \stepcounter{temp}%
+  }%
+}
+
+\newcommand{\resetcustomnotes}{%
+  \setcounter{customfootnote}{0}%
+  \setcounter{tempreset}{1}%
+  \whileboolexpr{
+    test {\ifcsdef{custom@footnote@\thetempreset}}
+  }{%
+    \global\expandafter\let\csname custom@footnote@\thetempreset\endcsname\@undefined
+    \stepcounter{tempreset}%
+  }%
+}
+\makeatother
+\usepackage[gen]{eurosym}
+\usepackage{cancel}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary {decorations.pathreplacing}
+\newcommand{\e}{\mathrm{e}}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{etoolbox}
+\newbool{dys}
+\setbool{dys}{false}
+% ===== POLICES =====
+% Le choix est le même en police standard et en police adaptée aux dys ;
+% seuls la taille et l'interligne changent entre les deux.
+\newcommand{\choiceFonts}[1]{
+\ifstrequal{#1}{helvet}{%
+  % Helvetica (police standard historique des fiches)
+  \usepackage[scaled=1]{helvet}
+}{}
+\ifstrequal{#1}{Fira}{%
+  % Fira Sans + Fira Math
+  % Description : Fira Sans est une police moderne, et Fira Math est une version mathématique compatible qui maintient le style sans-serif.
+  % Utilisation : Fonctionne bien avec XeLaTeX et LuaLaTeX.
+  \usepackage{fontspec}
+  \setmainfont{Fira Sans}
+  \setsansfont{Fira Sans}
+  \usepackage{unicode-math}
+  \setmathfont{Fira Math}
+}{}
+\ifstrequal{#1}{lmodern}{%
+  % Latin Modern Sans
+  % Description : Une version sans-serif de la célèbre police Latin Modern, qui est compatible avec mathastext.
+  % Utilisation : Fonctionne avec pdfLaTeX, XeLaTeX et LuaLaTeX.
+  \usepackage{lmodern}
+  \renewcommand{\familydefault}{\sfdefault}
+  \usepackage{mathastext}
+}{}
+\ifstrequal{#1}{tgheros}{%
+  % TeX Gyre Heros + mathastext
+  % Description : TeX Gyre Heros est une alternative à Helvetica, et le package mathastext permet d'utiliser la même police pour les mathématiques.
+  % Utilisation : Fonctionne avec pdfLaTeX, XeLaTeX, ou LuaLaTeX.
+  \usepackage{tgheros}
+  \renewcommand{\familydefault}{\sfdefault}
+  \usepackage{mathastext}
+}{}
+}
+\ifbool{dys}{
+% POLICE DYS
+\choiceFonts{Fira}
+
+%\usepackage{unicode-math}
+%\usepackage{fontspec}
+%\setmainfont{TeX Gyre Schola}
+%\setsansfont{TeX Gyre Schola}
+%\setmathfont{TeX Gyre Schola Math}
+%\setmainfont{OpenDyslexic}[Scale=1.0]
+%\setsansfont{OpenDyslexic}[Scale=1.0]
+%\setmathfont{OpenDyslexic}[Scale=1.0,range=up/{Latin,latin,num}]
+\usepackage[fontsize=14]{scrextend}
+\usepackage{setspace}
+\setstretch{1.7}
+% Une valeur d'environ 1.2 à 1.7 est souvent recommandée. Cela permet d'augmenter l'espace entre les lignes tout en offrant un léger espacement entre les mots.
+\setlength{\spaceskip}{1.2em}
+% Une valeur d'environ 1.2em à 1.5em est couramment conseillée. Cela crée un espace plus ample entre les mots, ce qui peut aider à réduire la fatigue visuelle et à améliorer la fluidité de la lecture.
+}{
+% POLICE STANDARD
+%%% EE (24/04/2026) : Cette modif ci-dessous est nécessaire pour accepter ’ comme apostrophe.
+% \usepackage[T1]{fontenc}     % Réservé à pdfLaTeX, à remplacer par fontspec en LuaLaTeX
+\choiceFonts{helvet}
+\usepackage[fontsize=12]{scrextend}
+}
+
+
+% Résultat final mis en valeur dans la correction
+% Impression en noir et blanc : résultat en gras, surligné en gris
+\colorlet{surlignage}{gray!25}
+\newcommand{\res}[1]{{\setlength{\fboxsep}{1.2pt}\colorbox{surlignage}{$\boldsymbol{#1}$}}}
+% Même mise en valeur pour une phrase (peut aller à la ligne) ; sans maths à l'intérieur (soul)
+\usepackage{soul}
+\sethlcolor{surlignage}
+\newcommand{\rest}[1]{{\bfseries\hl{#1}}}
+
+
+% Encadré de propriété
+\newtcolorbox{prop}[1]{enhanced, colback=gray!7, colframe=gray!7, colbacktitle=gray!7, coltitle=black, boxrule=0pt, arc=0pt, borderline west={2.5pt}{0pt}{black!60}, title={#1}, fonttitle=\bfseries\large, titlerule=0pt, toptitle=4pt, bottomtitle=0pt, lefttitle=10pt, left=10pt, right=8pt, top=3pt, bottom=5pt, before skip=6pt plus 12pt, after skip=3pt plus 6pt}
+% Rubrique dans un encadré : Définition, Propriété, Méthode, Exemples, Démonstration
+\newcommand{\rub}[1]{\par\vspace{0.25em}\noindent{\color{couleur_theme}\bfseries #1~:}\enspace}
+% Exemple ou démonstration à faire en classe : espace blanc en version élève, solution en version prof
+% Le cadre en tirets est dessiné sur le bord de l'espace réservé : il ne change pas la mise en page.
+\newlength{\afairew}
+\newlength{\afaireh}
+\newcommand{\afaire}[2][2.4em]{\par\noindent\setlength{\afairew}{\linewidth}\setlength{\afaireh}{\ht\strutbox}%
+\begin{tikzpicture}[baseline={(0,-\afaireh)}]
+	\path[use as bounding box] (0,0) rectangle (\afairew,-#1-\afaireh);
+	\draw[gray!70, line width=0.5pt, dash pattern=on 3pt off 2pt] (0.25pt,-2.5pt) rectangle (\afairew-0.25pt,-#1-\afaireh+0.25pt);
+	\node[anchor=north west, inner sep=3pt, text width=\afairew-6pt, align=left] at (0,-2.5pt) {\ifdefined\ELEVE\else\color{blue!70!black}#2\fi};
+\end{tikzpicture}\par}
+
+\usepackage{lastpage}
+\settasks{before-skip=3pt plus 3pt, after-skip=2pt}
+% Liste à puces dans les encadrés
+\newenvironment{liste}{\begin{itemize}[label=\textbullet, itemsep=1pt, topsep=1pt, leftmargin=1.6em]}{\end{itemize}}
+% Un exercice du corrigé : pas de cadre, un trait gras à gauche (comme les encadrés Rappels et coups de pouce)
+\newtcolorbox{corr}{enhanced, before upper=\raggedright, colback=white, colframe=white, boxrule=0pt, arc=0pt, borderline west={2.5pt}{0pt}{black!60}, left=10pt, right=0pt, top=2pt, bottom=2pt, before skip=6pt, after skip=6pt}
+
+% Titre d'une partie de la fiche (groupe d'exercices)
+\newcommand{\titrepartie}[1]{\par\vspace{6pt}{\large\bfseries #1\par}\vspace{2pt}}
+% Titre d'un exercice : repère (A1, B2…) et intitulé
+\newcommand{\exo}[2]{\par\smallskip\noindent{\bfseries #1.\enspace #2}\par\nopagebreak\smallskip}
+% Coordonnées d'un vecteur en colonne
+\newcommand{\col}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+% Page du corrigé (version prof) : une page par exercice, pour projeter sans dévoiler la suite
+\newcommand{\pagecorrige}[1]{\clearpage{\centering\Large\bfseries Corrigé -- #1\par}\vspace{8pt}}
+% Case à cocher de la grille
+\newcommand{\case}{$\square$}
+
+% Quadrillage de l'exercice A1 : vecteurs u, v, w et points A, C
+\newcommand{\figAun}{%
+	\draw[gray!45, very thin] (0,0) grid (17,8);
+	\draw[-{Latex[length=2mm]}, thick] (0,5) -- (4,7) node[midway, above left=-1pt] {$\vec u$};
+	\draw[-{Latex[length=2mm]}, thick] (5,7) -- (7,4) node[midway, right] {$\vec v$};
+	\draw[-{Latex[length=2mm]}, thick] (9,5) -- (8,7) node[midway, right=2pt] {$\vec w$};
+	\fill (1,3) circle (2.5pt) node[below left] {$A$};
+	\fill (10,3) circle (2.5pt) node[below left] {$C$};}
+% Quadrillage de l'exercice A3 : points A, B, C
+\newcommand{\figAtrois}{%
+	\draw[gray!45, very thin] (0,0) grid (10,6);
+	\foreach \p/\n/\pos in {{(4,1)}/A/below, {(8,2)}/B/below right, {(5,4)}/C/above left}
+		{\fill \p circle (2.5pt); \node[\pos] at \p {$\n$};}}
+% Repère de l'exercice A4 : points A, B et vecteur u
+\newcommand{\figAquatre}{%
+	\draw[gray!45, very thin] (-5,-5) grid (5,5);
+	\draw[-{Latex[length=2mm]}] (-5,0) -- (5.4,0);
+	\draw[-{Latex[length=2mm]}] (0,-5) -- (0,5.4);
+	\foreach \x in {-5,...,5} {\ifnum\x=0\else\ifnum\x=1\else\node[below, font=\scriptsize] at (\x,0) {$\x$};\fi\fi}
+	\foreach \y in {-5,...,5} {\ifnum\y=0\else\ifnum\y=1\else\node[left, font=\scriptsize] at (0,\y) {$\y$};\fi\fi}
+	\draw[-{Stealth[length=2mm]}, line width=1.1pt] (0,0) -- (1,0);
+	\draw[-{Stealth[length=2mm]}, line width=1.1pt] (0,0) -- (0,1);
+	\node[anchor=north, inner sep=1pt] at (0.5,-0.08) {\scriptsize $\vec\imath$};
+	\node[anchor=east, inner sep=1pt] at (-0.08,0.5) {\scriptsize $\vec\jmath$};
+	\node[anchor=north east, inner sep=1pt] at (-0.05,-0.05) {\scriptsize $O$};
+	\draw[-{Latex[length=2.5mm]}, very thick] (2,-1) -- (4,-4);
+	\node[right] at (3.1,-2.2) {$\vec u$};
+	\foreach \p/\n/\pos in {{(-4,1)}/A/above left, {(-1,4)}/B/above}
+		{\fill \p circle (2.5pt); \node[\pos] at \p {$\n$};}}
+% Repère et courbes de l'exercice C2 : f(x) = x^2 - 2x - 3 et g(x) = x + 1 sur [-2 ; 4]
+\newcommand{\figCdeux}{%
+	\draw[gray!45, very thin] (-3,-5) grid (5,6);
+	\draw[-{Latex[length=2mm]}] (-3,0) -- (5.4,0);
+	\draw[-{Latex[length=2mm]}] (0,-5) -- (0,6.4);
+	\foreach \x in {-2,...,4} \node[below, font=\scriptsize] at (\x,-5) {$\x$};
+	\foreach \y in {-4,...,5} \node[left, font=\scriptsize] at (-3,\y) {$\y$};
+	\node[below left, font=\scriptsize, inner sep=1pt] at (0,0) {$O$};
+	\draw[very thick, domain=-2:4, samples=60] plot (\x, {\x*\x - 2*\x - 3});
+	\draw[very thick, dashed] (-2,-1) -- (4,5);
+	\node[above left, inner sep=1pt] at (-2,5) {$\mathcal{C}_f$};
+	\node[above right, inner sep=1pt] at (4,5) {$\mathcal{C}_g$};}
+
+\Theme[Classique]{nombres}{}{}{}
+\geometry{left=1.2cm, right=1.2cm, top=2cm, bottom=2cm, headsep=0.3cm, footskip=0.8cm}
+\begin{document}
+\raggedbottom
+\pagestyle{fancy}
+\setlength{\headwidth}{\textwidth}
+\fancyhf{}
+\fancyhead[L]{\textbf{Fiche calcul 8}}
+\fancyhead[C]{Révisions du devoir commun}
+\fancyhead[R]{Seconde}
+\fancyfoot[L]{A. Fernandez}
+\fancyfoot[R]{\thepage\ / \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+{\centering\Large\bfseries Fiche calcul 8 -- Révisions du devoir commun\par}
+\vspace{3pt}
+{\centering\itshape Réponses dans le cahier, constructions sur la fiche. La correction est projetée au fur et à mesure.\par}
+\vspace{6pt}
+
+\noindent\textbf{Avant de commencer (2 min).} Pour chaque ligne, coche « je sais faire » ou « à revoir ». Fais les parties A et B, puis, dans la partie C, commence par ce que tu as coché « à revoir ».
+
+\smallskip
+{\renewcommand{\arraystretch}{1.25}\small
+\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|>{\raggedright\arraybackslash}X|c|c|}
+\hline
+ & \textbf{Je sais faire} & \textbf{À revoir} & & \textbf{Je sais faire} & \textbf{À revoir} \\ \hline
+A1. Construire une somme de vecteurs & \case & \case & A2. Relation de Chasles & \case & \case \\ \hline
+A3. Parallélogramme et vecteurs & \case & \case & A4. Calculs dans un repère & \case & \case \\ \hline
+B1. Fractions, puissances, racines & \case & \case & B2. Équation, inéquation & \case & \case \\ \hline
+B3. Développer, factoriser & \case & \case & B4. Pythagore avec des racines & \case & \case \\ \hline
+C1. Ensembles, intervalles & \case & \case & C2. Fonctions : lecture graphique & \case & \case \\ \hline
+C3. Fonctions : calcul & \case & \case & C4. Mettre en équation & \case & \case \\ \hline
+\end{tabularx}}
+
+% =====================================================================
+\titrepartie{Partie A -- Vecteurs {\normalfont\small (environ 20 min)}}
+
+\exo{A1}{Construire des vecteurs}
+\begin{minipage}[t]{0.32\linewidth}
+\vspace{0pt}
+Les vecteurs $\vec u$, $\vec v$ et $\vec w$ et les points $A$ et $C$ sont représentés sur le quadrillage ci-contre.
+
+\smallskip
+Construire les points $B$ et $D$ tels que~:
+\begin{itemize}[topsep=2pt, itemsep=2pt, leftmargin=1.2em]
+	\item $\overrightarrow{AB} = \vec u + \vec v$~;
+	\item $\overrightarrow{CD} = \vec u - 2\vec w$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.66\linewidth}
+\vspace{0pt}
+\begin{flushright}
+\begin{tikzpicture}[scale=0.68]
+	\figAun
+\end{tikzpicture}
+\end{flushright}
+\end{minipage}
+
+\exo{A2}{Relation de Chasles}
+Simplifier au maximum, en justifiant~: \quad $\overrightarrow{AB} - \overrightarrow{CB} + \overrightarrow{DA}$ \quad et \quad $\overrightarrow{MN} + \overrightarrow{PM} - \overrightarrow{PQ}$.
+
+\exo{A3}{Parallélogramme et égalité de vecteurs}
+\begin{minipage}[t]{0.53\linewidth}
+\vspace{0pt}
+Les points $A$, $B$ et $C$ sont placés sur le quadrillage ci-contre.
+\begin{enumerate}[topsep=2pt, itemsep=1pt]
+	\item Placer le point $D$ tel que $ABCD$ soit un parallélogramme.
+	\item Placer le point $E$ tel que $\overrightarrow{AB} = \overrightarrow{CE}$.
+	\item Quelle est la nature du quadrilatère $ABEC$~? Justifier.
+	\item Démontrer que $\overrightarrow{DC} = \overrightarrow{CE}$. Que peut-on en déduire pour le point $C$~?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}
+\vspace{0pt}
+\begin{flushright}
+\begin{tikzpicture}[scale=0.75]
+	\figAtrois
+\end{tikzpicture}
+\end{flushright}
+\end{minipage}
+
+\exo{A4}{Dans un repère}
+\begin{minipage}[t]{0.5\linewidth}
+\vspace{0pt}
+On se place dans le repère orthonormé $(O~;~\vec\imath, \vec\jmath)$ ci-contre.
+\begin{enumerate}[topsep=2pt, itemsep=2pt]
+	\item Lire les coordonnées des points $A$ et $B$.
+	\item Placer le point $C(3~;~2)$.
+	\item Lire les coordonnées du vecteur $\vec u$. Placer le point $F$ tel que $\overrightarrow{AF} = \vec u$, puis donner ses coordonnées.
+	\item Calculer les coordonnées des vecteurs $\overrightarrow{AB}$ et $\overrightarrow{BC}$.
+	\item Calculer les coordonnées du point $D$ tel que $ABCD$ soit un parallélogramme. Placer $D$.
+	\item On considère le point $E(1~;~-2)$. Le quadrilatère $ABCE$ est-il un parallélogramme~? Justifier.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\vspace{0pt}
+\begin{flushright}
+\begin{tikzpicture}[scale=0.74]
+	\figAquatre
+\end{tikzpicture}
+\end{flushright}
+\end{minipage}
+
+% =====================================================================
+\titrepartie{Partie B -- Calcul {\normalfont\small (environ 20 min)}}
+
+\exo{B1}{Fractions, puissances, racines}
+Calculer et donner le résultat sous la forme la plus simple possible.
+\begin{tasks}[label=\alph*), label-width=1.4em](3)
+	\task $\dfrac56 - \dfrac34$
+	\task $\dfrac34 \times \left(\dfrac23 + \dfrac12\right)$
+	\task $3^5 \times 3^{-3}$
+	\task $\dfrac{(2^3)^2}{2^4}$
+	\task $\sqrt{50}$
+	\task $2\sqrt{12} + \sqrt{75}$
+\end{tasks}
+
+\exo{B2}{Équation, inéquation}
+\begin{enumerate}[topsep=2pt, itemsep=2pt]
+	\item Résoudre dans $\mathbb{R}$ l'équation $2x - 9 = 6x + 1$.
+	\item Résoudre dans $\mathbb{R}$ l'inéquation $5 - 2x > 3x + 20$. Donner l'ensemble des solutions sous la forme d'un intervalle.
+\end{enumerate}
+
+\exo{B3}{Développer, factoriser}
+\begin{enumerate}[topsep=2pt, itemsep=2pt]
+	\item Développer et réduire~: \quad $A = (3x - 2)(1 - 4x) - 2x(x - 5)$ \qquad $B = (5x - 3)^2$.
+	\item Factoriser~:
+
+	$C = x^2 - 49$ \hspace{4em} $D = 4x^2 - 20x + 25$
+
+	$E = (3x + 1)(x - 4) + (x + 2)(3x + 1)$ \hspace{4em} $F = (4x - 1)(2 - x) - (2 - x)(x + 5)$.
+\end{enumerate}
+
+\exo{B4}{Pythagore avec des racines}
+\begin{enumerate}[topsep=2pt, itemsep=2pt]
+	\item Le triangle $ABC$ est rectangle en $A$, avec $AB = 3\sqrt2$ et $AC = \sqrt7$. Calculer $BC$.
+	\item Le triangle $DEF$ est tel que $DE = \sqrt8$, $EF = \sqrt{10}$ et $DF = \sqrt{18}$. Est-il rectangle~? Justifier.
+\end{enumerate}
+
+% =====================================================================
+\clearpage
+\titrepartie{Partie C -- Au choix {\normalfont\small (commence par ce que tu as coché « à revoir »)}}
+
+\exo{C1}{Ensembles et intervalles}
+\begin{enumerate}[topsep=2pt, itemsep=2pt]
+	\item Donner le plus petit ensemble ($\mathbb{N}$, $\mathbb{Z}$, $\mathbb{D}$, $\mathbb{Q}$ ou $\mathbb{R}$) auquel appartient chaque nombre~:
+
+	\hfill $-3^2$ \hfill $(-3)^2$ \hfill $\dfrac25$ \hfill $\dfrac13$ \hfill $1 - \sqrt2$ \hfill\null
+	\item Compléter avec $\in$ ou $\notin$~: \quad $2 \ldots [2~;~5[$ \qquad $5 \ldots [2~;~5[$ \qquad $\pi \ldots [3~;~3{,}1[$.
+	\item Déterminer $I \cap J$ et $I \cup J$ dans chaque cas~:
+
+	a) $I = \,]-3~;~+\infty[$ et $J = \,]-\infty~;~2]$~; \qquad b) $I = [-1~;~4[$ et $J = [4~;~7]$.
+\end{enumerate}
+
+\exo{C2}{Fonctions : lecture graphique}
+\begin{minipage}[t]{0.56\linewidth}
+\vspace{0pt}
+Les fonctions $f$ et $g$ sont définies sur $[-2~;~4]$. Leurs courbes $\mathcal{C}_f$ (trait plein) et $\mathcal{C}_g$ (tirets) sont tracées ci-contre. Répondre par lecture graphique.
+\begin{enumerate}[topsep=2pt, itemsep=1pt]
+	\item Donner l'image de $3$ par $f$.
+	\item Donner les antécédents de $0$ par $f$.
+	\item Résoudre l'équation $f(x) = 5$.
+	\item Résoudre l'équation $f(x) = g(x)$.
+	\item Résoudre l'inéquation $f(x) \leqslant g(x)$.
+	\item Résoudre l'inéquation $g(x) > 2$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}
+\begin{flushright}
+\begin{tikzpicture}[scale=0.62]
+	\figCdeux
+\end{tikzpicture}
+\end{flushright}
+\end{minipage}
+
+\exo{C3}{Fonctions : calcul}
+\begin{enumerate}[topsep=2pt, itemsep=2pt]
+	\item On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = 3x - 5$. Calculer $f(-2)$, puis déterminer l'antécédent de $4$ par $f$.
+	\item On considère la fonction $g$ définie sur $\mathbb{R}$ par $g(x) = x^2 - 4$. Les points $A(-3~;~5)$ et $B(1~;~-2)$ appartiennent-ils à la courbe de $g$~? Justifier.
+\end{enumerate}
+
+\exo{C4}{Mettre en équation}
+\begin{enumerate}[topsep=2pt, itemsep=2pt]
+	\item Programme de calcul~: \emph{choisir un nombre~; ajouter $3$~; multiplier par $-2$~; ajouter $10$.}
+	\begin{enumerate}[label=\alph*), topsep=1pt, itemsep=1pt]
+		\item Quel résultat obtient-on en choisissant $-5$~?
+		\item On choisit un nombre $x$. Exprimer le résultat en fonction de $x$, puis réduire.
+		\item Quel nombre faut-il choisir pour obtenir $0$~?
+	\end{enumerate}
+	\item Un cahier, une trousse et un sac coûtent $50$~€ en tout. La trousse coûte trois fois le prix du cahier, et le sac coûte $8$~€ de plus que la trousse. Quel est le prix de chaque article~?
+\end{enumerate}
+
+% =====================================================================
+% Corrigé : version prof seulement, une page par exercice
+\ifdefined\ELEVE\else
+
+\pagecorrige{A1. Construire des vecteurs}
+On met les flèches bout à bout. Pour $-2\vec w$~: même direction que $\vec w$, sens contraire, longueur double.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+	\figAun
+	\begin{scope}[blue!70!black]
+		\draw[-{Latex[length=2mm]}, dashed] (1,3) -- (5,5);
+		\draw[-{Latex[length=2mm]}, dashed] (5,5) -- (7,2);
+		\draw[-{Latex[length=2.5mm]}, very thick] (1,3) -- (7,2);
+		\fill (7,2) circle (2.5pt) node[below right] {$B$};
+		\draw[-{Latex[length=2mm]}, dashed] (10,3) -- (14,5);
+		\draw[-{Latex[length=2mm]}, dashed] (14,5) -- (16,1);
+		\draw[-{Latex[length=2.5mm]}, very thick] (10,3) -- (16,1);
+		\fill (16,1) circle (2.5pt) node[below right] {$D$};
+		\node[above] at (15.3,3.2) {$-2\vec w$};
+	\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{corr}
+$\overrightarrow{AB} = \vec u + \vec v$~: \res{6} carreaux vers la droite et \res{1} vers le bas.
+
+$\overrightarrow{CD} = \vec u - 2\vec w$~: \res{6} carreaux vers la droite et \res{2} vers le bas.
+\end{corr}
+
+\pagecorrige{A2. Relation de Chasles}
+\begin{corr}
+On remplace $-\overrightarrow{CB}$ par $\overrightarrow{BC}$, puis on range les vecteurs pour les mettre bout à bout~:
+\[\overrightarrow{AB} - \overrightarrow{CB} + \overrightarrow{DA} = \overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{DA} = \overrightarrow{AC} + \overrightarrow{DA} = \overrightarrow{DA} + \overrightarrow{AC} = \res{\overrightarrow{DC}}\]
+De même, $-\overrightarrow{PQ} = \overrightarrow{QP}$~:
+\[\overrightarrow{MN} + \overrightarrow{PM} - \overrightarrow{PQ} = \overrightarrow{PM} + \overrightarrow{MN} + \overrightarrow{QP} = \overrightarrow{PN} + \overrightarrow{QP} = \overrightarrow{QP} + \overrightarrow{PN} = \res{\overrightarrow{QN}}\]
+À chaque étape, on cite la relation de Chasles.
+\end{corr}
+
+\pagecorrige{A3. Parallélogramme et égalité de vecteurs}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+	\figAtrois
+	\begin{scope}[blue!70!black]
+		\draw[thick] (4,1) -- (8,2) -- (5,4) -- (1,3) -- cycle;
+		\draw[dashed] (8,2) -- (9,5) -- (5,4);
+		\fill (1,3) circle (2.5pt) node[left] {$D$};
+		\fill (9,5) circle (2.5pt) node[above right] {$E$};
+	\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{corr}
+\begin{enumerate}[topsep=0pt, itemsep=3pt]
+	\item $ABCD$ est un parallélogramme si $\overrightarrow{AB} = \overrightarrow{DC}$~: on part de $C$ et on fait le déplacement de $B$ vers $A$ (4 carreaux vers la gauche, 1 vers le bas).
+	\item On part de $C$ et on fait le déplacement de $A$ vers $B$ (4 carreaux vers la droite, 1 vers le haut).
+	\item $\overrightarrow{AB} = \overrightarrow{CE}$, donc \rest{$ABEC$ est un parallélogramme} (attention à l'ordre des sommets~: $A$, $B$, $E$, $C$).
+	\item $ABCD$ est un parallélogramme, donc $\overrightarrow{DC} = \overrightarrow{AB}$. Or $\overrightarrow{AB} = \overrightarrow{CE}$. Donc $\overrightarrow{DC} = \overrightarrow{CE}$~: \rest{$C$ est le milieu de $[DE]$}.
+\end{enumerate}
+\end{corr}
+
+\pagecorrige{A4. Dans un repère}
+\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}
+\begin{corr}
+\begin{enumerate}[topsep=0pt, itemsep=4pt, leftmargin=1.4em]
+	\item $A(-4~;~1)$ et $B(-1~;~4)$.
+	\item Voir la figure.
+	\item $\vec u\col{2}{-3}$. On part de $A$~: $2$ vers la droite, $3$ vers le bas, donc \res{F(-2~;~-2)}.
+	\item $\overrightarrow{AB}\col{-1 - (-4)}{4 - 1}$, soit \res{\overrightarrow{AB}\col{3}{3}}~;
+
+	$\overrightarrow{BC}\col{3 - (-1)}{2 - 4}$, soit \res{\overrightarrow{BC}\col{4}{-2}}.
+	\item $ABCD$ est un parallélogramme si $\overrightarrow{AB} = \overrightarrow{DC}$.
+
+	$\overrightarrow{DC}\col{3 - x_D}{2 - y_D}$~: $3 - x_D = 3$ et $2 - y_D = 3$, donc \res{D(0~;~-1)}.
+	\item $\overrightarrow{EC}\col{3 - 1}{2 - (-2)}$, soit $\overrightarrow{EC}\col{2}{4}$. Or $\overrightarrow{AB}\col{3}{3}$~: $\overrightarrow{AB} \neq \overrightarrow{EC}$, donc \rest{$ABCE$ n'est pas un parallélogramme}.
+\end{enumerate}
+\end{corr}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\linewidth}
+\vspace{0pt}
+\begin{flushright}
+\begin{tikzpicture}[scale=0.72]
+	\figAquatre
+	\begin{scope}[blue!70!black]
+		\draw[thick] (-4,1) -- (-1,4) -- (3,2) -- (0,-1) -- cycle;
+		\draw[dashed] (3,2) -- (1,-2) -- (-4,1);
+		\draw[-{Latex[length=2mm]}, thick] (-4,1) -- (-2,-2);
+		\foreach \p/\n/\pos in {{(3,2)}/C/right, {(0,-1)}/D/below right, {(1,-2)}/E/below right, {(-2,-2)}/F/below left}
+			{\fill \p circle (2.5pt); \node[\pos] at \p {$\n$};}
+	\end{scope}
+\end{tikzpicture}
+\end{flushright}
+\end{minipage}
+
+\pagecorrige{B1. Fractions, puissances, racines}
+\begin{corr}
+\begin{enumerate}[label=\alph*), topsep=0pt, itemsep=6pt]
+	\item $\dfrac56 - \dfrac34 = \dfrac{10}{12} - \dfrac{9}{12} = \res{\dfrac{1}{12}}$
+	\item $\dfrac34 \times \left(\dfrac46 + \dfrac36\right) = \dfrac34 \times \dfrac76 = \dfrac{21}{24} = \res{\dfrac78}$ \quad (on simplifie par $3$)
+	\item $3^5 \times 3^{-3} = 3^{5 + (-3)} = 3^2 = \res{9}$
+	\item $\dfrac{(2^3)^2}{2^4} = \dfrac{2^6}{2^4} = 2^{6 - 4} = 2^2 = \res{4}$
+	\item $\sqrt{50} = \sqrt{25 \times 2} = \sqrt{25} \times \sqrt2 = \res{5\sqrt2}$
+	\item $2\sqrt{12} + \sqrt{75} = 2\sqrt{4 \times 3} + \sqrt{25 \times 3} = 2 \times 2\sqrt3 + 5\sqrt3 = 4\sqrt3 + 5\sqrt3 = \res{9\sqrt3}$
+\end{enumerate}
+\end{corr}
+
+\pagecorrige{B2. Équation, inéquation}
+\begin{corr}
+\begin{enumerate}[topsep=0pt, itemsep=6pt]
+	\item On a~:
+	\begin{align*}
+		2x - 9 = 6x + 1 &\iff 2x - 6x = 1 + 9 \\
+		&\iff -4x = 10 \\
+		&\iff x = \frac{10}{-4} = -\frac52
+	\end{align*}
+	L'ensemble des solutions est \res{S = \left\{-\dfrac52\right\}}.
+	\item On a~:
+	\begin{align*}
+		5 - 2x > 3x + 20 &\iff -2x - 3x > 20 - 5 \\
+		&\iff -5x > 15 \\
+		&\iff x < \frac{15}{-5} \\
+		&\iff x < -3
+	\end{align*}
+	On divise par $-5$, qui est négatif~: on change le sens de l'inégalité. L'ensemble des solutions est \res{S = \,]-\infty~;~-3[}.
+\end{enumerate}
+\end{corr}
+
+\pagecorrige{B3. Développer, factoriser}
+\begin{corr}
+\begin{enumerate}[topsep=0pt, itemsep=6pt]
+	\item Double distributivité, puis identité remarquable $(a - b)^2 = a^2 - 2ab + b^2$~:
+	\begin{align*}
+		A &= 3x - 12x^2 - 2 + 8x - 2x^2 + 10x = \res{-14x^2 + 21x - 2} \\
+		B &= (5x)^2 - 2 \times 5x \times 3 + 3^2 = \res{25x^2 - 30x + 9}
+	\end{align*}
+	\item Factorisations~:
+	\begin{itemize}[topsep=2pt, itemsep=4pt]
+		\item $C = x^2 - 7^2 = \res{(x - 7)(x + 7)}$ \quad ($a^2 - b^2 = (a - b)(a + b)$)~;
+		\item $D = (2x)^2 - 2 \times 2x \times 5 + 5^2 = \res{(2x - 5)^2}$~;
+		\item facteur commun $(3x + 1)$~: $E = (3x + 1)\big[(x - 4) + (x + 2)\big] = \res{(3x + 1)(2x - 2)}$ \quad (on peut aller jusqu'à $2(3x + 1)(x - 1)$)~;
+		\item facteur commun $(2 - x)$~: $F = (2 - x)\big[(4x - 1) - (x + 5)\big] = (2 - x)(4x - 1 - x - 5) = \res{(2 - x)(3x - 6)}$.
+
+		Le piège~: après le signe moins, on change les signes de toute la parenthèse $(x + 5)$.
+	\end{itemize}
+\end{enumerate}
+\end{corr}
+
+\pagecorrige{B4. Pythagore avec des racines}
+\begin{corr}
+\begin{enumerate}[topsep=0pt, itemsep=6pt]
+	\item Le triangle $ABC$ est rectangle en $A$. D'après le théorème de Pythagore~:
+	\[BC^2 = AB^2 + AC^2 = \big(3\sqrt2\big)^2 + \big(\sqrt7\big)^2 = 9 \times 2 + 7 = 25,\]
+	donc \res{BC = 5}.
+	\item Le plus grand côté est $[DF]$. On compare~: $DF^2 = 18$ et $DE^2 + EF^2 = 8 + 10 = 18$.
+
+	On a $DF^2 = DE^2 + EF^2$~: d'après la réciproque du théorème de Pythagore, \rest{$DEF$ est rectangle en $E$}.
+\end{enumerate}
+\end{corr}
+
+\pagecorrige{C1. Ensembles et intervalles}
+\begin{corr}
+\begin{enumerate}[topsep=0pt, itemsep=6pt]
+	\item $-3^2 = -9 \in \mathbb{Z}$ (le carré ne porte que sur $3$)~; \quad $(-3)^2 = 9 \in \mathbb{N}$~; \quad $\dfrac25 = 0{,}4 \in \mathbb{D}$~; \quad $\dfrac13 \in \mathbb{Q}$ (pas décimal)~; \quad $1 - \sqrt2 \in \mathbb{R}$.
+	\item $2 \in [2~;~5[$ (crochet fermé)~; \quad $5 \notin [2~;~5[$ (crochet ouvert)~; \quad $\pi \notin [3~;~3{,}1[$ car $\pi \approx 3{,}14 > 3{,}1$.
+	\item a) $I \cap J = \res{]-3~;~2]}$ et $I \cup J = \res{\mathbb{R}}$. \qquad b) $I \cap J = \res{\emptyset}$ (car $4 \notin I$) et $I \cup J = \res{[-1~;~7]}$.
+
+	Tracer les deux intervalles sur une même droite graduée aide beaucoup.
+\end{enumerate}
+\end{corr}
+
+\pagecorrige{C2. Fonctions : lecture graphique}
+\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}
+\begin{corr}
+\begin{enumerate}[topsep=0pt, itemsep=5pt, leftmargin=1.4em]
+	\item Le point de $\mathcal{C}_f$ d'abscisse $3$ a pour ordonnée $0$~: \res{f(3) = 0}.
+	\item Les points de $\mathcal{C}_f$ d'ordonnée $0$ ont pour abscisses \res{-1} et \res{3}.
+	\item On trace la droite d'équation $y = 5$~: \res{S = \{-2~;~4\}}.
+	\item Abscisses des points d'intersection de $\mathcal{C}_f$ et $\mathcal{C}_g$~: \res{S = \{-1~;~4\}}.
+	\item $\mathcal{C}_f$ est en dessous de $\mathcal{C}_g$ (ou la coupe)~: \res{S = [-1~;~4]}.
+	\item Points de $\mathcal{C}_g$ strictement au-dessus de la droite $y = 2$~: \res{S = \,]1~;~4]}.
+\end{enumerate}
+\end{corr}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}
+\begin{flushright}
+\begin{tikzpicture}[scale=0.6]
+	\figCdeux
+	\begin{scope}[blue!70!black]
+		\draw[thin] (-2,5) -- (4,5);
+		\node[above, font=\scriptsize] at (1.5,5) {$y = 5$};
+		\draw[thin, dotted] (-3,2) -- (5,2);
+		\foreach \p in {(-2,5), (4,5), (-1,0), (3,0)} \fill \p circle (2.5pt);
+	\end{scope}
+\end{tikzpicture}
+\end{flushright}
+\end{minipage}
+
+\pagecorrige{C3. Fonctions : calcul}
+\begin{corr}
+\begin{enumerate}[topsep=0pt, itemsep=6pt]
+	\item $f(-2) = 3 \times (-2) - 5 = -6 - 5 = \res{-11}$.
+
+	$f(x) = 4 \iff 3x - 5 = 4 \iff 3x = 9 \iff x = 3$~: l'antécédent de $4$ est \res{3}.
+	\item $g(-3) = (-3)^2 - 4 = 9 - 4 = 5$~: \rest{$A$ appartient à la courbe de $g$}.
+
+	$g(1) = 1^2 - 4 = -3$ et $-3 \neq -2$~: \rest{$B$ n'appartient pas à la courbe de $g$}.
+\end{enumerate}
+\end{corr}
+
+\pagecorrige{C4. Mettre en équation}
+\begin{corr}
+\begin{enumerate}[topsep=0pt, itemsep=6pt]
+	\item
+	\begin{enumerate}[label=\alph*), topsep=2pt, itemsep=4pt]
+		\item $-5 + 3 = -2$, puis $-2 \times (-2) = 4$, puis $4 + 10 = \res{14}$.
+		\item Le résultat est $-2(x + 3) + 10 = -2x - 6 + 10 = \res{-2x + 4}$.
+		\item $-2x + 4 = 0 \iff -2x = -4 \iff x = 2$~: il faut choisir \res{2}.
+	\end{enumerate}
+	\item On note $x$ le prix du cahier, en euros. La trousse coûte $3x$ et le sac $3x + 8$.
+	\[x + 3x + (3x + 8) = 50 \iff 7x + 8 = 50 \iff 7x = 42 \iff x = 6\]
+	Le cahier coûte \res{6}~€, la trousse \res{18}~€ et le sac \res{26}~€ (vérification~: $6 + 18 + 26 = 50$).
+\end{enumerate}
+\end{corr}
+
+\fi
+\end{document}

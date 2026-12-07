@@ -10,7 +10,7 @@ Le « Document préparatoire à la visite de formation » est à envoyer 3 jours
 **Titre de la séquence** : Vecteurs dans un repère (vecteurs, partie 2)
 **Domaine** : géométrie
 **Niveau** : Seconde générale et technologique
-**Nombre de séances** : 7 séances d'1 h en classe entière, plus une séance de révisions du devoir commun (vendredi 11/12) et une séance différenciée en demi-groupe (lundi 14/12)
+**Nombre de séances** : 7 séances d'1 h en classe entière, plus une heure d'AP en classe entière pour réviser le devoir commun (jeudi 10/12) et une séance différenciée en demi-groupe (lundi 14/12)
 
 **Place de la séquence dans les programmes**
 Programme de mathématiques de Seconde générale et technologique en vigueur, partie « Géométrie », « Vecteurs et problèmes de géométrie ». La colinéarité (déterminant, alignement, parallélisme) est traitée au chapitre « Colinéarité », en février.
@@ -48,22 +48,21 @@ Programme de mathématiques de Seconde générale et technologique en vigueur, p
 | Séance | Date | Objectif |
 |---|---|---|
 | 1 | jeudi 03/12 | Activité « carte au trésor » ; repère ; coordonnées d'un vecteur (lecture, tracé) |
-| 2 | jeudi 10/12 | Coordonnées de $\overrightarrow{AB}$ ; égalité de vecteurs ; quatrième sommet d'un parallélogramme |
-| — | vendredi 11/12 | Révisions du devoir commun (vecteurs du chapitre 1, coordonnées et parallélogramme, calcul) |
-| 3 | **lundi 14/12 (visite)** | Somme de vecteurs : construire $\vec u + \vec v$, calculer ses coordonnées, relation de Chasles, règle du parallélogramme. Juste après, en demi-groupe : séance différenciée (distance découverte avec le théorème de Pythagore, nature d'un triangle et d'un quadrilatère) ; devoir commun l'après-midi |
-| 4 | jeudi 17/12 | Norme et distance ; nature d'un triangle |
-| 5 | vendredi 18/12 | Milieu d'un segment, symétrique (par une égalité de vecteurs), parallélogramme par les diagonales |
-| 6 | lundi 04/01 | Contrôle formatif court ; produit d'un vecteur par un réel |
-| 7 | jeudi 07/01 | Retour sur le formatif, remédiation ; bilan du chapitre |
+| 2 | jeudi 10/12 | Coordonnées de $\overrightarrow{AB}$ ; égalité de vecteurs ; quatrième sommet d'un parallélogramme. L'après-midi, AP en classe entière : révisions du devoir commun |
+| 3 | vendredi 11/12 | Milieu d'un segment, symétrique (par une égalité de vecteurs), parallélogramme par les diagonales |
+| 4 | **lundi 14/12 (visite)** | Somme de vecteurs : construire $\vec u + \vec v$, calculer ses coordonnées, relation de Chasles, règle du parallélogramme. Juste après, en demi-groupe : séance différenciée (distance découverte avec le théorème de Pythagore, nature d'un triangle et d'un quadrilatère) ; devoir commun l'après-midi |
+| 5 | jeudi 17/12 | Norme et distance ; nature d'un triangle |
+| 6 | vendredi 18/12 | Produit d'un vecteur par un réel |
+| 7 | lundi 04/01 | Contrôle formatif court ; bilan du chapitre (retour sur le formatif le 07/01) |
 
-Deux cours ont été annulés : le vendredi 04/12 (professeur malade) et le lundi 07/12 (professeur absent). La séance visitée, sur la somme, devient la séance 3 (révision du 07/12) : elle n'utilise que les coordonnées d'un vecteur et de $\overrightarrow{AB}$ (séances 1 et 2), ni la distance ni le milieu ; son contenu ne change pas. La distance et le milieu passent après, les 17 et 18/12, et le chapitre se termine en janvier. Au devoir commun, la classe a une version adaptée de l'exercice sur les vecteurs dans un repère, sans milieu ni norme (proposition de l'équipe).
+Deux cours ont été annulés : le vendredi 04/12 (professeur malade) et le lundi 07/12 (professeur absent). La séance visitée, sur la somme, devient la séance 4 (révisions du 07/12) : elle n'utilise que les coordonnées d'un vecteur et de $\overrightarrow{AB}$ (séances 1 et 2), pas la distance ; son contenu ne change pas. L'heure d'AP du jeudi 10/12 se fait en classe entière pour réviser le devoir commun, ce qui libère le vendredi 11/12 pour le milieu. La distance passe après la somme (17/12), et le chapitre se termine à la rentrée de janvier. Au devoir commun, la classe a une version adaptée de l'exercice sur les vecteurs dans un repère, sans milieu ni norme (proposition de l'équipe).
 
 ---
 
 ## 2. La séance visitée
 
 **Titre de la séquence** : Vecteurs dans un repère
-**Séance n°** 3 — **Date** : 14/12/2026 — **Durée** : 55 min — **Effectif** : à compléter
+**Séance n°** 4 — **Date** : 14/12/2026 — **Durée** : 55 min — **Effectif** : à compléter
 
 **Problématique** : comment obtenir les coordonnées de $\vec u + \vec v$ sans le construire ?
 
@@ -107,7 +106,7 @@ Si le temps manque : en phase 4, l'ex. 10 q2 est traité directement au bilan ; 
 - Un calendrier contraint :
   - le contrôle du chapitre précédent a été reporté d'une séance ;
   - le devoir commun tombe le même jour que la séance visitée.
-- La séquence, d'abord prévue en 6 séances, a été étalée sur 7 pour n'aborder qu'une notion par séance. Deux cours ont ensuite été annulés (04/12 et 07/12) : la somme passe avant la distance et le milieu, qu'elle n'utilise pas, et le chapitre se termine en janvier. La séance différenciée, reportée au 14/12, fait découvrir la distance avant le cours. Pour le devoir commun, l'équipe a proposé à la classe une version adaptée de l'exercice sur les vecteurs dans un repère (sans milieu ni norme).
+- La séquence, d'abord prévue en 6 séances, a été étalée sur 7 pour n'aborder qu'une notion par séance. Deux cours ont ensuite été annulés (04/12 et 07/12) : la somme passe avant la distance, qu'elle n'utilise pas ; une heure d'AP en classe entière sert à réviser le devoir commun, et le chapitre se termine à la rentrée de janvier. La séance différenciée, reportée au 14/12, fait découvrir la distance avant le cours. Pour le devoir commun, l'équipe a proposé à la classe une version adaptée de l'exercice sur les vecteurs dans un repère (sans milieu ni norme).
 - Doser une séance d'1 h qui combine questions flash, activité, cours et exercices.
 - Écrire sans ambiguïté les coordonnées d'une expression : on écrit « $\vec u + \vec v$ : $\begin{pmatrix}4\\-1\end{pmatrix}$ » et non $\vec u + \vec v\begin{pmatrix}4\\-1\end{pmatrix}$, où la colonne semble ne porter que sur $\vec v$.
 
@@ -132,7 +131,7 @@ Si le temps manque : en phase 4, l'ex. 10 q2 est traité directement au bilan ; 
 
 ## 4. Pour le « Document préparatoire » : « Ce que j'ai prévu comme séance »
 
-- **Titre et problématique** : Vecteurs dans un repère, séance 3, somme de vecteurs. Comment obtenir les coordonnées de $\vec u + \vec v$ sans le construire ?
+- **Titre et problématique** : Vecteurs dans un repère, séance 4, somme de vecteurs. Comment obtenir les coordonnées de $\vec u + \vec v$ sans le construire ?
 - **Objectifs annoncés** : construire $\vec u + \vec v$ ; calculer ses coordonnées et celles de $\vec u - \vec v$ ; trouver un point défini par une somme ; relier à la relation de Chasles et à la règle du parallélogramme.
 - **Activités principales, supports** : construction dans un repère puis conjecture (ex. 9 q1), institutionnalisation (cours), exercices gradués (ex. 9 à 11) avec corrigé projeté, bilan.
 - **Points à observer en priorité** (proposition) :

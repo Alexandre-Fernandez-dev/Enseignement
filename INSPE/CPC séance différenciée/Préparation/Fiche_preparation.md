@@ -2,13 +2,13 @@
 
 ## Contexte et problématique
 
-Une séance de 55 min en demi-groupe, le lundi 14 décembre 2026, en Seconde générale, dans le chapitre « Vecteurs dans un repère ». Elle suit le cours 2 du jeudi 10 décembre, en classe entière (coordonnées de AB, égalité de vecteurs, parallélogramme), et précède le cours 3 (norme, distance, jeudi 17 décembre) et le cours 4 (milieu d'un segment, vendredi 18 décembre). Elle a lieu le matin, juste après le cours en classe entière sur la somme de vecteurs (séance visitée par l'INSPÉ), et avant le devoir commun de l'après-midi.
+Une séance de 55 min en demi-groupe, le lundi 14 décembre 2026, en Seconde générale, dans le chapitre « Vecteurs dans un repère ». Elle suit le cours 2 du jeudi 10 décembre, en classe entière (coordonnées de AB, égalité de vecteurs, parallélogramme), puis le cours 4 du vendredi 11 décembre (milieu d'un segment), et précède le cours 3 (norme, distance, jeudi 17 décembre). Elle a lieu le matin, juste après le cours en classe entière sur la somme de vecteurs (séance visitée par l'INSPÉ), et avant le devoir commun de l'après-midi.
 
 Modification du 6 décembre : le cours du vendredi 4 décembre a été annulé (professeur malade), et le cours 3 sur la distance n'a donc pas eu lieu avant la séance. L'ex. 1 ne l'applique plus : il la fait découvrir avec le théorème de Pythagore, à partir des coordonnées d'un vecteur (cours 2 du matin). La formule est validée à sa correction ; l'ex. 2 n'a pas changé.
 
 Deuxième modification du 6 décembre : la séance ne fait plus découvrir le milieu. Deux découvertes dans la même heure (distance et milieu), reprises à deux cours différents (jeudi et vendredi), c'était trop pour une classe hétérogène. Le milieu est découvert et fixé au cours 4, le 11 décembre. L'ex. 3 devient la nature d'un quadrilatère (RIEN, un rectangle), l'ancien bonus : il réutilise le cours du matin (parallélogramme par une égalité de vecteurs) et la distance. Le formatif passe du 11 au 17 décembre.
 
-Modification du 7 décembre : le professeur était absent le matin du lundi 7 décembre : ni le cours 2 ni la séance, qui le suit en demi-groupe, n'ont eu lieu. La séance est reportée au lundi 14 décembre, sans changement de contenu. Le cours 2 a lieu le jeudi 10 décembre ; les cours 3 (distance) et 4 (milieu) passent aux 17 et 18 décembre, le formatif au lundi 4 janvier.
+Modification du 7 décembre : le professeur était absent le matin du lundi 7 décembre : ni le cours 2 ni la séance, qui le suit en demi-groupe, n'ont eu lieu. La séance est reportée au lundi 14 décembre, sans changement de contenu. Le cours 2 a lieu le jeudi 10 décembre ; le cours 4 (milieu) a lieu le vendredi 11 décembre, le cours 3 (distance) le jeudi 17 décembre, le formatif le lundi 4 janvier.
 
 Le dispositif est un plan de travail court, en différenciation simultanée. Il tient compte du retour du formateur sur les chemins de réussite :
 
