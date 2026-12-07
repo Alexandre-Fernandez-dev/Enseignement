@@ -1,0 +1,98 @@
+%LTeX: language=fr-FR
+% Devoir commun de Seconde (lundi 14/12/2026) : exercice 2, calcul littéral.
+% Proposition d'A. Fernandez pour l'équipe : énoncé, puis correction et barème, dans la forme du devoir commun d'il y a deux ans.
+% Fichier autonome (sans la chaîne def.tex), pour pouvoir être envoyé et compilé tel quel : xelatex ou pdflatex.
+\documentclass[11pt]{article}
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\setlist[enumerate,1]{label=\arabic*., itemsep=6pt}
+\setlist[enumerate,2]{label=(\alph*), itemsep=3pt, topsep=3pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bareme}[1]{\par\smallskip{\color{black!70}\itshape #1}\par}
+
+\begin{document}
+
+\textbf{\large Exercice 2} \hfill \textbf{(7 points)}
+
+\medskip
+Les questions suivantes sont indépendantes les unes des autres.
+
+\begin{enumerate}
+  \item Résoudre dans $\R$ l'équation $3x - 7 = 5x + 4$. Détailler la résolution et donner l'ensemble des solutions.
+  \item Résoudre dans $\R$ l'inéquation $2 - 3x \leqslant x + 10$. Détailler la résolution et donner l'ensemble des solutions sous la forme d'un intervalle.
+  \item Développer et réduire l'expression $A = (2x - 3)(x + 4) - 3(x^2 - 1)$. Détailler les calculs.
+  \item Développer et réduire l'expression $B = (3x - 4)^2$. Détailler les calculs.
+  \item Factoriser au maximum l'expression $C = 6x^2 - 9x$.
+  \item Factoriser l'expression $D = (x + 3)(2x - 1) - (x - 5)(x + 3)$. Détailler le raisonnement.
+  \item Factoriser l'expression $E = 4x^2 + 12x + 9$. On pourra donner directement le résultat.
+\end{enumerate}
+
+\bigskip
+\textbf{Correction :}
+
+\begin{enumerate}
+  \item On a :
+  \begin{align*}
+    3x - 7 = 5x + 4 &\iff 3x - 5x = 4 + 7 \\
+    &\iff -2x = 11 \\
+    &\iff x = -\frac{11}{2}
+  \end{align*}
+  Donc l'ensemble des solutions de cette équation est $S = \left\{-\dfrac{11}{2}\right\}$.
+  \bareme{1 point.}
+
+  \item On a :
+  \begin{align*}
+    2 - 3x \leqslant x + 10 &\iff -3x - x \leqslant 10 - 2 \\
+    &\iff -4x \leqslant 8 \\
+    &\iff x \geqslant \frac{8}{-4} \\
+    &\iff x \geqslant -2
+  \end{align*}
+  On divise par $-4$, qui est négatif : on change le sens de l'inégalité.
+
+  Donc l'ensemble des solutions de cette inéquation est $S = [-2\,;\,+\infty[$.
+  \bareme{1 point.}
+
+  \item On utilise la double distributivité :
+  \begin{align*}
+    A = (2x - 3)(x + 4) - 3(x^2 - 1) &= 2x^2 + 8x - 3x - 12 - 3x^2 + 3 \\
+    &= -x^2 + 5x - 9
+  \end{align*}
+  \bareme{1 point.}
+
+  \item On utilise la deuxième identité remarquable :
+  \begin{align*}
+    B = (3x - 4)^2 &= (3x)^2 - 2 \times 3x \times 4 + 4^2 \\
+    &= 9x^2 - 24x + 16
+  \end{align*}
+  \bareme{1 point.}
+
+  \item Le facteur commun est $3x$ :
+  \[ C = 6x^2 - 9x = 3x \times 2x - 3x \times 3 = 3x(2x - 3) \]
+  \bareme{1 point.}
+
+  \item Le facteur commun est $(x + 3)$, placé en premier dans un produit et en second dans l'autre :
+  \begin{align*}
+    D = (x + 3)(2x - 1) - (x - 5)(x + 3) &= (x + 3)\big[(2x - 1) - (x - 5)\big] \\
+    &= (x + 3)(2x - 1 - x + 5) \\
+    &= (x + 3)(x + 4)
+  \end{align*}
+  \bareme{1 point.}
+
+  \item On utilise la première identité remarquable :
+  \begin{align*}
+    E = 4x^2 + 12x + 9 &= (2x)^2 + 2 \times 2x \times 3 + 3^2 \\
+    &= (2x + 3)^2
+  \end{align*}
+  \bareme{1 point.}
+
+\end{enumerate}
+
+\end{document}

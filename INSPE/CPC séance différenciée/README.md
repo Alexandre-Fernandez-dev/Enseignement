@@ -11,7 +11,7 @@ Travail de groupe INSPE sur la différenciation pédagogique (cours du 01/12/202
 | `Cours INSPE 01-12/` | Résumé et notes du cours, document Éduscol *La différenciation pédagogique* (2016), diaporama « plan de travail ». |
 | `Sésamath/` | Transcription des exercices utiles du manuel Sésamath 2nde (ch. 6). Les captures du manuel (`captures/`) restent en local : elles ne sont pas versionnées. |
 
-## Ce qu'il faut imprimer
+## Ce qu'il faut imprimer (le vendredi 11/12)
 
 - La fiche élève, une par élève.
 - Pour la table d'appui : la page des coups de pouce, à découper en bandes, et les trois pages de corrigé, en 2 ou 3 exemplaires.
