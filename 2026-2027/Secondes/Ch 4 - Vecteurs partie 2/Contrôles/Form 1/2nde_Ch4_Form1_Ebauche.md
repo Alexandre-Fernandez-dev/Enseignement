@@ -1,4 +1,4 @@
-# Ch4 : contrôle formatif court (jeudi 17/12/2026) — ébauche
+# Ch4 : contrôle formatif court (lundi 04/01/2027) — ébauche
 
 Fichier prof, à relire avant de passer au `.tex`.
 - À produire : `2nde_Ch4_Form1_SujetA.tex`, `2nde_Ch4_Form1_SujetB.tex` et `2nde_Ch4_Form1_Corrige.tex`, plus un `def.tex` dans ce dossier (`\def \Document {Formatif 1}`).
@@ -6,14 +6,15 @@ Fichier prof, à relire avant de passer au `.tex`.
 
 ## Cadre
 
-- Durée : **12 à 15 min** (10 min sans l'exercice 3), en début de séance (jeudi 17/12), à la place des questions flash, avant l'activité sur le produit par un réel.
+- Durée : **12 à 15 min** (10 min sans l'exercice 3), en début de séance (lundi 04/01, rentrée des vacances de Noël), à la place des questions flash, avant l'activité sur le produit par un réel.
 - Révision du 06/12 : décalé du vendredi 11/12 au jeudi 17/12. Le cours du 04/12 a été annulé : le 11/12, la distance n'aurait été vue que la veille (cours 3 le jeudi 10/12), et le cours 4 (milieu), qui part de zéro, avait besoin de ces 10 min. Le milieu, vu le 11/12, peut maintenant être évalué : exercice 3 proposé ci-dessous (on peut le retirer).
+- Révision du 07/12 (pas de cours le lundi 07/12) : décalé au lundi 04/01. La distance est vue le jeudi 17/12, le milieu le vendredi 18/12 ; les ex. 8 et 14 (corrigés donnés) servent de révision pendant les vacances. Contenu inchangé ; l'exercice 3 (milieu) est à garder : le formatif a lieu après le cours 4.
 - Ce qui est évalué :
   - lecture graphique des coordonnées d'un vecteur ;
   - coordonnées de $\overrightarrow{AB}$ par le calcul ;
   - une distance avec une racine à simplifier ;
   - les coordonnées d'un milieu (exercice 3, proposé).
-- Notions vues du 03/12 au 14/12 : cours 1 à 5, ex. 1 à 11 de la feuille, séance différenciée. La somme (cours 5, 14/12) n'est pas évaluée.
+- Notions vues du 03/12 au 18/12 : cours 1 à 5, ex. 1 à 11 de la feuille, séance différenciée du 14/12. La somme (cours 5, 14/12) n'est pas évaluée.
 - Sujets A et B : même structure, même difficulté, valeurs différentes. Une demi-page chacun, avec un petit repère quadrillé.
 - Barème sur 5. Pas de calculatrice (ne pas l'écrire).
 
@@ -66,5 +67,5 @@ Repère : quadrillage de $-5$ à $5$ en abscisse et de $-5$ à $5$ en ordonnée,
 
 ## Correction (décision du 01/12)
 
-- **Ramassé et noté.** À corriger le jeudi 17/12 au soir ; copies rendues le vendredi 18/12 (séance de bilan et remédiation, avant les vacances). Décision du 06/12 : avant, rendu le 14/12 au matin, avant le devoir commun.
-- Correction rapide en classe, le 18/12, à partir des erreurs relevées : c'est la première partie de la séance de remédiation.
+- **Ramassé et noté.** À corriger le lundi 04/01 au soir ; copies rendues le jeudi 07/01 (séance de bilan et remédiation). Révision du 07/12 : avant, corrigé le 17/12 et rendu le 18/12.
+- Correction rapide en classe, le 07/01, à partir des erreurs relevées : c'est la première partie de la séance de remédiation.

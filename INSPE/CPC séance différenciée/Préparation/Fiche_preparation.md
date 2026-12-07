@@ -2,11 +2,13 @@
 
 ## Contexte et problématique
 
-Une séance de 55 min en demi-groupe, le lundi 7 décembre 2026, en Seconde générale, dans le chapitre « Vecteurs dans un repère ». Elle suit le cours 2 du matin, en classe entière (coordonnées de AB, égalité de vecteurs, parallélogramme), et précède le cours 3 (norme, distance, jeudi 10 décembre) et le cours 4 (milieu d'un segment, vendredi 11 décembre).
+Une séance de 55 min en demi-groupe, le lundi 14 décembre 2026, en Seconde générale, dans le chapitre « Vecteurs dans un repère ». Elle suit le cours 2 du jeudi 10 décembre, en classe entière (coordonnées de AB, égalité de vecteurs, parallélogramme), et précède le cours 3 (norme, distance, jeudi 17 décembre) et le cours 4 (milieu d'un segment, vendredi 18 décembre). Elle a lieu le matin, juste après le cours en classe entière sur la somme de vecteurs (séance visitée par l'INSPÉ), et avant le devoir commun de l'après-midi.
 
 Modification du 6 décembre : le cours du vendredi 4 décembre a été annulé (professeur malade), et le cours 3 sur la distance n'a donc pas eu lieu avant la séance. L'ex. 1 ne l'applique plus : il la fait découvrir avec le théorème de Pythagore, à partir des coordonnées d'un vecteur (cours 2 du matin). La formule est validée à sa correction ; l'ex. 2 n'a pas changé.
 
 Deuxième modification du 6 décembre : la séance ne fait plus découvrir le milieu. Deux découvertes dans la même heure (distance et milieu), reprises à deux cours différents (jeudi et vendredi), c'était trop pour une classe hétérogène. Le milieu est découvert et fixé au cours 4, le 11 décembre. L'ex. 3 devient la nature d'un quadrilatère (RIEN, un rectangle), l'ancien bonus : il réutilise le cours du matin (parallélogramme par une égalité de vecteurs) et la distance. Le formatif passe du 11 au 17 décembre.
+
+Modification du 7 décembre : le professeur était absent le matin du lundi 7 décembre : ni le cours 2 ni la séance, qui le suit en demi-groupe, n'ont eu lieu. La séance est reportée au lundi 14 décembre, sans changement de contenu. Le cours 2 a lieu le jeudi 10 décembre ; les cours 3 (distance) et 4 (milieu) passent aux 17 et 18 décembre, le formatif au lundi 4 janvier.
 
 Le dispositif est un plan de travail court, en différenciation simultanée. Il tient compte du retour du formateur sur les chemins de réussite :
 
@@ -21,7 +23,7 @@ Problématique proposée : laisser l'élève choisir sa version d'un même exerc
 | Prérequis | Où il a été vu |
 |---|---|
 | Repère orthonormé, coordonnées d'un point | Collège, cours 1 (3 décembre) |
-| Coordonnées de AB, égalité de vecteurs, parallélogramme | Cours 2 (7 décembre, le matin ; prévu le 4, annulé) |
+| Coordonnées de AB, égalité de vecteurs, parallélogramme | Cours 2 (jeudi 10 décembre ; prévu le 4 puis le 7, annulés) |
 | Théorème de Pythagore et sa réciproque, triangle isocèle | Collège |
 | Simplifier une racine (√20 = 2√5), racine d'un quotient (√(25/4) = 5/2) | Fiche calcul 6 (23 et 30 novembre) |
 | Calcul avec relatifs, fractions et racines | Collège, questions flash |
@@ -32,7 +34,7 @@ Les élèves n'ont jamais de calculatrice : tous les calculs se font à la main.
 
 Trois objectifs, les mêmes pour tous les élèves quelle que soit la version choisie :
 
-1. Découvrir, avec le théorème de Pythagore, comment calculer une distance dans un repère orthonormé à partir des coordonnées de deux points, puis utiliser cette formule. Elle est reprise au cours 3 (10 décembre).
+1. Découvrir, avec le théorème de Pythagore, comment calculer une distance dans un repère orthonormé à partir des coordonnées de deux points, puis utiliser cette formule. Elle est reprise au cours 3 (17 décembre).
 2. Déterminer la nature d'un triangle (isocèle, rectangle) à partir des longueurs, avec la réciproque du théorème de Pythagore.
 3. Déterminer la nature d'un quadrilatère : montrer que c'est un parallélogramme par une égalité de vecteurs, puis un rectangle avec les longueurs et la réciproque du théorème de Pythagore. La méthode est fixée en fin de séance (« À retenir »).
 
@@ -40,12 +42,12 @@ Le défi (reconnaître un carré dans un repère) prolonge l'objectif 3 pour les
 
 ## Dispositif et déroulé
 
-La séance dure 55 min, dont 3 d'installation et 3 de marge ; le dispositif est annoncé à la fin du cours du matin ; les élèves travaillent seuls ou à deux, sur une fiche de deux pages, avec une table d'appui.
+La séance dure 55 min, dont 3 d'installation et 3 de marge ; le dispositif est annoncé à la fin de la séance du vendredi 11 décembre ; les élèves travaillent seuls ou à deux, sur une fiche de deux pages, avec une table d'appui.
 
 | Temps | Phase | Les élèves | Le professeur |
 |---|---|---|---|
 | 0-3 min | Installation | S'installent ; ceux qui sont prêts commencent l'ex. 1 | Les fiches sont posées sur les tables avant l'entrée des élèves |
-| 3-5 min | Rappel des consignes | Retrouvent le dispositif, annoncé à la fin du cours du matin | Rappelle les versions, le droit de changer, la table d'appui |
+| 3-5 min | Rappel des consignes | Retrouvent le dispositif, annoncé le vendredi | Rappelle les versions, le droit de changer, la table d'appui |
 | 5-15 min | Ex. 1, commun | Placent les points et H(3 ; 1), lisent BH = 4 et HC = 3, les comparent aux coordonnées de BC, calculent BC puis AC avec le théorème de Pythagore, complètent la formule de la distance, concluent avec AB donné : triangle rectangle en A | Circule et repère les difficultés : l'ex. 1 sert de diagnostic |
 | 15-21 min | Correction de l'ex. 1 | Corrigent et valident la formule de la distance | Projette la page de corrigé et l'annote ; fixe la formule, qui sert à l'ex. 2 ; conseille la version A à ceux qui ont eu du mal |
 | 21-36 min | Ex. 2 au choix (A, B ou C) | Choisissent leur version, peuvent en changer, se corrigent avec la table d'appui | Circule, fait expliquer les raisonnements, réoriente ; annonce la fin à 33 min |
@@ -74,14 +76,14 @@ Les leviers mobilisés, avec le vocabulaire du cours :
 
 ## Corrections et évaluation
 
-On corrige en classe les deux exercices dont la correction est la même pour tous, et l'évaluation finale est le formatif du jeudi 17 décembre.
+On corrige en classe les deux exercices dont la correction est la même pour tous, et l'évaluation finale est le formatif du lundi 4 janvier.
 
 - **Ex. 1, au tableau** : il est commun à tous.
 - **Ex. 3, au tableau** : il est commun à tous ; RIEN est un rectangle. La correction mène à l'encadré « À retenir ».
 - **Ex. 2, avec la table d'appui** : chaque version a ses propres points, donc chaque élève se corrige avec le corrigé rédigé, une page par exercice, imprimé en 2 ou 3 exemplaires.
 - **Défi** : corrigé sur la table, sans mise en commun.
 
-L'évaluation finale commune est le contrôle formatif A/B du jeudi 17 décembre (12 à 15 min, en début de séance), qui porte sur la lecture de coordonnées, les coordonnées de AB, la distance et le milieu ; il est rendu le 18 décembre, avec une remédiation. Entre-temps, le devoir commun du 14 décembre porte aussi sur ces notions. Pendant la séance, le professeur observe ; la bandelette de sortie « Mon parcours » garde la trace des choix de chaque élève.
+L'évaluation finale commune est le contrôle formatif A/B du lundi 4 janvier (12 à 15 min, en début de séance), qui porte sur la lecture de coordonnées, les coordonnées de AB, la distance et le milieu ; il est rendu le 7 janvier, avec une remédiation. Le devoir commun de l'après-midi, adapté pour la classe, ne porte ni sur la distance ni sur le milieu : il ne mesure pas les effets de la séance. Pendant la séance, le professeur observe ; la bandelette de sortie « Mon parcours » garde la trace des choix de chaque élève.
 
 ## Rôle du professeur
 
@@ -100,7 +102,7 @@ Pour répondre à la problématique, on croise trois sources : ce que les élèv
 
 - **Bandelette de sortie « Mon parcours »**, distribuée et ramassée en fin de séance : version choisie à l'ex. 2, changement de version (oui ou non), ex. 3 fini ou non, défi tenté ou non, coups de pouce utilisés, et « J'ai réussi seul(e) » sur quatre niveaux, pour approcher le sentiment d'efficacité.
 - **Notes d'observation** du professeur : qui a changé de version, qui est resté bloqué, l'usage de la table d'appui.
-- **Résultats au formatif du 17 décembre**, comparés selon la version choisie.
+- **Résultats au formatif du 4 janvier**, comparés selon la version choisie.
 
 Questions pour l'analyse : les élèves choisissent-ils une version adaptée à leur réussite à l'ex. 1 ? Changent-ils de version quand elle ne convient pas ? Les élèves de la version A réussissent-ils le formatif aussi bien que les autres ?
 
@@ -110,4 +112,6 @@ Points de vigilance :
 - une seule copie par corrigé créerait une file d'attente : en imprimer 2 ou 3, découper les coups de pouce en bandes ;
 - le temps est serré : « À retenir » passe avant la fin de la correction de l'ex. 3 ;
 - la version C de l'ex. 2 utilise la racine d'un quotient, vue à la fiche calcul 6 ; le coup de pouce 5 la rappelle ;
-- les élèves n'ont pas de compas : en apporter un (vérifier une longueur sur la figure).
+- les élèves n'ont pas de compas : en apporter un (vérifier une longueur sur la figure) ;
+- la séance a lieu le jour du devoir commun : les élèves peuvent être fatigués ou préoccupés, garder le rythme court prévu ;
+- le formatif a lieu trois semaines après la séance, vacances comprises, et après les cours 3 et 4 : les écarts entre versions y seront atténués, à garder en tête dans l'analyse.

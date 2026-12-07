@@ -10,7 +10,7 @@ L'onglet `Feuil1` sert aussi de **cahier de textes** : colonnes Lundi / Jeudi / 
 
 Organisation hebdomadaire :
 - 3 h en classe entière (cours) ;
-- 1 h de **fiche calcul**, en demi-groupe ;
+- 1 h de **fiche calcul**, en demi-groupe (le lundi matin, après le cours en classe entière) ;
 - 1 h d'**AP**, en groupes de niveau (3 groupes constitués après le test AP de rentrée, effectifs variables).
 
 Dates = lundi de la semaine.
@@ -22,9 +22,9 @@ Dates = lundi de la semaine.
 | Vecteurs (partie 1) | 31/08 → 25/09 | 4 sem. |
 | Ensembles de nombres | 28/09 → 09/11 | 3 sem. (à cheval sur la Toussaint) |
 | Fonctions : généralités, résolution graphique | 12/11 → 30/11 | 8 séances (sortie le 20/11 ; exercices le 26/11, révisions le 27/11 ; contrôle mixte le lundi 30/11 : automatismes, fin du Ch2, Ch3) |
-| Vecteurs (partie 2) : vecteurs dans un repère | 03/12 → 18/12 | 7 séances (pas de cours le 04/12 ; somme le lundi 14/12, séance visitée par l'INSPÉ ; produit par un réel le jeudi 17/12 ; bilan le vendredi 18/12) |
-| Fonctions : variations et signes | 04/01 → 08/01 | 1 sem. (reporté après Noël) |
-| Évolutions et tableaux croisés | 11/01 → 22/01 | 2 sem. |
+| Vecteurs (partie 2) : vecteurs dans un repère | 03/12 → 07/01 | 7 séances, plus les révisions du devoir commun le vendredi 11/12 (pas de cours le 04/12 ni le 07/12 ; somme le lundi 14/12, séance visitée par l'INSPÉ ; distance et milieu les 17 et 18/12 ; formatif et produit par un réel le lundi 04/01 ; bilan le jeudi 07/01) |
+| Fonctions : variations et signes | 07/01 → 11/01 | 3 séances (reporté après Noël ; commence le 07/01 après le bilan du Ch4) |
+| Évolutions et tableaux croisés | 14/01 → 25/01 | 2 sem. (décalé de 2 séances le 07/12 ; les chapitres suivants aussi : dates ci-dessous à recaler) |
 | Fonctions affines | 25/01 → 26/02 | 3 sem. (à cheval sur les vacances d'hiver) |
 | Colinéarité | 01/03 → 05/03 | 1 sem. |
 | Probabilités | 08/03 → 26/03 | 3 sem. |
@@ -49,13 +49,20 @@ Dates = lundi de la semaine.
 - **Révision du 01/12/2026 (4)** : le Ch4 passe à 7 séances, une notion par séance (milieu et symétrique le 10/12 ; formatif et parallélogramme par les diagonales le 11/12 ; somme le 14/12, séance visitée ; produit par un réel et bilan le 17/12). Le vendredi 18/12 devient une séance libre ou de remédiation ; « Variations et signes » est reporté en janvier, ce qui décale « Évolutions et tableaux croisés » (à placer). Reporté sur le Drive (D16, E16, B17 à E17).
 - **Révision du 02/12/2026 (progression du Drive)** : « Variations et signes » est placé la semaine du 04/01 (1 semaine). Tous les chapitres suivants sont décalés d'une semaine ; la semaine du 31/05, libre jusque-là, absorbe le décalage. Le devoir commun reste la semaine du 03/05 (les statistiques passent après). Reporté sur le Drive (B20 à B41, couleurs).
 - **Révision du 06/12/2026** : pas de cours le vendredi 04/12 (professeur malade). Les séances du Ch4 reculent d'un créneau jusqu'au 11/12 : lundi 07/12, $\overrightarrow{AB}$ et parallélogramme ; jeudi 10/12, distance ; vendredi 11/12, milieu, symétrique, diagonales (ex. 8 en devoir). La séance différenciée du 07/12 (fiche calcul 7) fait découvrir la distance avec le théorème de Pythagore, avant le cours ; le milieu en est retiré (une seule découverte par séance), son ex. 3 devient $RIEN$ (parallélogramme, rectangle). Le formatif court passe du 11/12 au jeudi 17/12 (rendu le 18/12). Le vendredi 18/12, libre jusque-là, devient la dernière séance du chapitre (bilan, ex. 8, division posée). Inchangés : somme le 14/12 (visite INSPÉ) et devoir commun, produit par un réel le 17/12. Reporté sur le Drive le 06/12 (E15, C16, D16, E16, F16, B17, D17, E17, F17, écrits par le compte de service à la demande de l'enseignant) ; la D15 du Drive, séance du 03/12, a été recopiée dans le dépôt.
-- **À prévoir** : revoir comment obtenir l'écriture décimale d'une fraction en posant la division (ex. $\frac{2}{3}=0{,}666\ldots$), en question flash ou mini-séance, le **vendredi 18/12** (séance de remédiation ; reportée le 01/12 du vendredi 04/12, séance trop chargée et sans lien avec les vecteurs). Les élèves ne savent pas le faire sans calculatrice : la question a été retirée de l'évaluation courte du 13/11.
+- **Révision du 07/12/2026** : pas de cours le lundi 07/12 (professeur absent le matin, où ont lieu le cours en classe entière puis les séances en demi-groupe) : la séance différenciée (fiche calcul 7) est reportée. Le Ch4 déborde sur janvier :
+  - jeudi 10/12 : $\overrightarrow{AB}$, égalité de vecteurs, parallélogramme ;
+  - vendredi 11/12 : révisions du devoir commun en classe entière (fiche calcul 8, avancée du 14/12) ;
+  - lundi 14/12 : somme (visite INSPÉ, inchangée ; ex. 11 q2 a sans la norme), puis séance différenciée en demi-groupe (fiche calcul 7, inchangée) ; devoir commun l'après-midi, où la classe a une version adaptée de l'exercice 7, proposée par l'équipe (placer des points, lire un vecteur, $\overrightarrow{AB}$, parallélogramme ; ni milieu ni norme) ;
+  - jeudi 17/12 : distance ; vendredi 18/12 : milieu, symétrique, diagonales, division posée ;
+  - lundi 04/01 : formatif et produit par un réel ; jeudi 07/01 : retour sur le formatif, bilan, puis début de « Variations et signes ».
+  Les chapitres suivants reculent de 2 séances. Où les rattraper reste **à décider** : la semaine du 31/05 a déjà absorbé le décalage du 02/12. Reporté sur le Drive le 07/12 (C16 à F16, B17 à F17, B20 à E20, B21, écrits par le compte de service à la demande de l'enseignant).
+- **À prévoir** : revoir comment obtenir l'écriture décimale d'une fraction en posant la division (ex. $\frac{2}{3}=0{,}666\ldots$), en question flash ou mini-séance, le **vendredi 18/12** (en début de séance « milieu » depuis la révision du 07/12 ; d'abord prévue en séance de remédiation ; reportée le 01/12 du vendredi 04/12, séance trop chargée et sans lien avec les vecteurs). Les élèves ne savent pas le faire sans calculatrice : la question a été retirée de l'évaluation courte du 13/11.
 - **AP (révision du 18/11)** : le groupe 2 passe avant le groupe 3 pour les proportions : G2 le 19/11 et la semaine du 23/11 (fiches `AP/Niveau 2/Proportions 2/`, une par séance), puis G3 la semaine du 30/11.
-- **Devoirs communs** : lundi 14/12/2026 l'après-midi, sur une séance à part (pas de devoir commun le jeudi ni le vendredi ; le cours du lundi a lieu avant), puis semaine du 03/05/2027.
+- **Devoirs communs** : lundi 14/12/2026 l'après-midi, sur une séance à part (pas de devoir commun le jeudi ni le vendredi ; le cours du lundi a lieu avant ; exercice 7 adapté pour la classe, voir la révision du 07/12), puis semaine du 03/05/2027.
 - **Vacances** : Toussaint 19/10 → 30/10, Noël 21/12 → 01/01, hiver 08/02 → 19/02, Pâques 05/04 → 16/04.
 - **Fin des cours** : semaine du 07/06/2027.
 
-## Séances jusqu'aux vacances de Noël
+## Séances jusqu'à la semaine du 04/01
 
 Détail dans les fichiers `2nde_ChN_Sequence.md` de chaque chapitre et dans `progression.xlsx`.
 
@@ -67,8 +74,9 @@ Détail dans les fichiers `2nde_ChN_Sequence.md` de chaque chapitre et dans `pro
 | 16/11 (fait) | Ch3 : exercices 1 à 3, appartenance d'un point | Ch3 : résolution graphique $f(x)=k$, $f(x)<k$ | Pas de cours (sortie) |
 | 23/11 (fait) | Ch3 : correction des ex. 5 et 6, $f(x)=g(x)$ (ex. 7 en devoir) | Ch3 : correction de l'ex. 7, ex. 8, ex. 10 commencé | Ch3 : fin de l'ex. 10, révisions |
 | 30/11 (fait) | Contrôle mixte (automatismes, Ch2, Ch3) | Ch4 : activité, coordonnées | Pas de cours (professeur malade) |
-| 07/12 | Ch4 : $\overrightarrow{AB}$, parallélogramme (+ séance différenciée en demi-groupe : découverte de la distance) | Ch4 : distance | Ch4 : milieu, symétrique, diagonales |
-| 14/12 | Ch4 : somme (visite INSPÉ) ; devoir commun l'après-midi | Ch4 : formatif court, produit par un réel | Ch4 : rendu du formatif, remédiation, bilan, ex. 8, division posée |
+| 07/12 | Pas de cours (professeur absent le matin) | Ch4 : $\overrightarrow{AB}$, parallélogramme | Révisions du devoir commun (classe entière) |
+| 14/12 | Ch4 : somme (visite INSPÉ) (+ séance différenciée en demi-groupe : découverte de la distance) ; devoir commun l'après-midi (exercice 7 adapté) | Ch4 : distance | Ch4 : milieu, symétrique, diagonales ; division posée |
+| 04/01 | Ch4 : formatif court, produit par un réel | Ch4 : rendu du formatif, remédiation, bilan ; début de « Variations et signes » | Variations et signes |
 
 ## Fiches calcul (demi-groupe) et AP, semaine par semaine
 
@@ -88,8 +96,8 @@ Le développement et la factorisation avec les identités remarquables ont déj�
 | 16/11 | Modélisation : fiche calcul 5, ex. 3 à 5 | G2 : proportions niv. 2, séance 1 |
 | 23/11 | Racines carrées : fiche calcul 6, séance 1 (définition, produit, simplifier, réduire ; fait, devoir : ex. 3 c, ex. 4 B et C) | G2 : proportions niv. 2, séance 2 |
 | 30/11 | Racines carrées : fiche calcul 6, séance 2 (quotient, racine d'une somme) | G3 : proportions niv. 3, fiche refaite le 01/12 en enquête (deux affirmations à vérifier en binôme, mise en commun vers 20 min, paradoxe des deux lycées, débat, bonus), après l'ennui du G2 sur la séance 2 du niveau 2 |
-| 07/12 | Séance différenciée (plan de travail) : distance (découverte avec le théorème de Pythagore, avant le cours 3), nature d'un triangle, puis d'un quadrilatère ($RIEN$ rectangle) | Révisions du DC (volontaires, jeudi 10/12) : exercices ★/★★ par rubrique, différents de la fiche calcul 8 (ébauche dans `Fiches calcul/Fiche calcul 8/`) |
-| 14/12 | Révisions du devoir commun (vecteurs du Ch1, calcul) | G1 : proportions niv. 1 |
+| 07/12 | Pas de séance (professeur absent le matin) ; séance différenciée reportée au 14/12 | Révisions du DC (volontaires, jeudi 10/12) : exercices ★/★★ par rubrique, différents de la fiche calcul 8 (ébauche dans `Fiches calcul/Fiche calcul 8/`) |
+| 14/12 | Séance différenciée (plan de travail, fiche calcul 7) : distance (découverte avec le théorème de Pythagore, avant le cours 3), nature d'un triangle, puis d'un quadrilatère ($RIEN$ rectangle). Les révisions du devoir commun passent au vendredi 11/12, en classe entière | G1 : proportions niv. 1 |
 | 04/01 | Fonction carrée, équations $x^2=a$ | G1 : proportions niv. 1 |
 | 11/01 | Fonction carrée, équations $x^2=a$ | *(ski)* |
 | 18/01 | Fonction carrée, équations $x^2=a$ | G2 : calculs en géométrie |

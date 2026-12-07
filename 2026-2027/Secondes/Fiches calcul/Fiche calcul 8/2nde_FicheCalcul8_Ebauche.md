@@ -1,22 +1,23 @@
-# Fiche calcul 8 : révisions du devoir commun (lundi 14/12/2026, demi-groupe) — ébauche
+# Fiche calcul 8 : révisions du devoir commun (vendredi 11/12/2026, classe entière) — ébauche
 
 Fichier prof, à relire avant de passer au `.tex`.
 - À produire : `2nde_FicheCalcul8.tex` (versions élève et prof avec les réponses). Préambule à copier sur une fiche calcul existante (ex. `Fiche calcul 6`).
 - Modèle : l'épreuve commune « CC1 » transmise par l'enseignant le 01/12, sur laquelle sera bâti le devoir commun (lundi 14/12 l'après-midi). La parité n'est plus au programme.
 - Toutes les valeurs ci-dessous diffèrent de celles du modèle.
 - La même fiche peut servir à l'AP « révisions du DC (volontaires) » de la semaine du 07/12.
+- **Révision du 07/12** (pas de cours le lundi 07/12) : la séance passe du lundi 14/12 en demi-groupe au **vendredi 11/12 en classe entière** ; le 14/12, le demi-groupe fait la séance différenciée (fiche calcul 7). Au devoir commun, la classe a une version adaptée de l'exercice 7 (vecteurs dans un repère : placer des points, lire un vecteur, $\overrightarrow{AB}$, parallélogramme ; ni milieu ni norme). L'exercice A4 est réécrit dans ce sens. Ne pas reprendre les valeurs de l'exercice adapté.
 
 ## Cadre
 
-- 55 min, en demi-groupe, le matin du devoir commun. Le cours du lundi en classe entière (Ch4, somme de vecteurs, séance visitée par l'INSPÉ) a lieu avant.
+- 55 min, en classe entière, le vendredi 11/12, après le cours 2 du jeudi 10/12 ($\overrightarrow{AB}$, parallélogramme). On commence par corriger le devoir (ex. 3 q3 et ex. 4 de la feuille du Ch4, 5 min) ; on finit en annonçant la séance différenciée du lundi (2 min). Reste environ 45 min : alléger la partie C.
 - Organisation proposée :
   1. **Partie A, vecteurs** (environ 20 min, pour tous). Ce sont les notions les plus anciennes du devoir (Ch1, septembre).
   2. **Partie B, calcul** (environ 20 min).
   3. **Partie C, au choix** selon la grille d'autoévaluation (15 min) : fonctions, ensembles et intervalles, problème.
 - **Correction projetée au fur et à mesure** (décision du 01/12) : la version prof est projetée exercice par exercice, dès que la plupart l'ont fini. Elle doit donc avoir une page (ou un bloc) par exercice, pour ne pas dévoiler la suite. Pour la partie C, au choix, projeter la rubrique demandée.
 - En tête de fiche, une **grille « je sais faire / à revoir »** reprend les capacités du devoir. Chaque élève la remplit en 2 min et choisit sa partie C.
-  - Capacités : fractions ; puissances ; racines $a\sqrt b$ ; développer ; identités remarquables ; factoriser ; équation ; ensembles de nombres ; intervalles ; lecture graphique ; image et antécédent par le calcul ; mettre un problème en équation ; Pythagore ; construire une somme de vecteurs ; relation de Chasles ; parallélogramme et vecteurs ; coordonnées et milieu dans un repère.
-- Ce qui n'est pas fait en classe se termine à la maison si besoin. Le devoir a lieu l'après-midi même : la fiche sert surtout de check-list.
+  - Capacités : fractions ; puissances ; racines $a\sqrt b$ ; développer ; identités remarquables ; factoriser ; équation ; ensembles de nombres ; intervalles ; lecture graphique ; image et antécédent par le calcul ; mettre un problème en équation ; Pythagore ; construire une somme de vecteurs ; relation de Chasles ; parallélogramme et vecteurs ; coordonnées dans un repère (point, vecteur, $\overrightarrow{AB}$, parallélogramme).
+- Ce qui n'est pas fait en classe se termine à la maison, pendant le week-end avant le devoir commun du lundi après-midi. La fiche sert aussi de check-list.
 
 ## Partie A — Vecteurs
 
@@ -49,18 +50,19 @@ Réponses :
 - $ABEC$ est un parallélogramme car $\overrightarrow{AB} = \overrightarrow{CE}$ ;
 - $ABCD$ est un parallélogramme, donc $\overrightarrow{AB} = \overrightarrow{DC}$ ; donc $\overrightarrow{DC} = \overrightarrow{CE}$, et $C$ est le milieu de $[DE]$.
 
-**A4. Dans un repère** (ex. 9 du modèle)
-$A(-3~;~2)$, $B(1~;~4)$, $C(3~;~0)$, $D(-1~;~-2)$, à placer dans un repère fourni.
-1. Lire les coordonnées de $\overrightarrow{AB}$.
-2. Calculer celles de $\overrightarrow{BC}$.
-3. Calculer les coordonnées des milieux $K$ de $[AC]$ et $L$ de $[BD]$.
-4. En déduire la nature de $ABCD$.
-5. (Pour aller plus loin) Calculer $AB$ et $BC$, puis préciser la nature de $ABCD$.
+**A4. Dans un repère** (au niveau de l'exercice 7 adapté ; révision du 07/12 : ni milieu ni distance)
+Un repère fourni, avec un vecteur $\vec u$ tracé (2 carreaux à droite, 3 vers le bas).
+1. Placer $A(-4~;~1)$, $B(-1~;~4)$ et $C(3~;~2)$.
+2. Lire les coordonnées de $\vec u$. Placer le point $F$ tel que $\overrightarrow{AF} = \vec u$ et donner ses coordonnées.
+3. Lire les coordonnées de $\overrightarrow{AB}$, puis calculer celles de $\overrightarrow{BC}$.
+4. Calculer les coordonnées du point $D$ tel que $ABCD$ soit un parallélogramme.
+5. On considère $E(1~;~-2)$. Le quadrilatère $ABCE$ est-il un parallélogramme~? Justifier.
 
 Réponses :
-- $\overrightarrow{AB}(4~;~2)$, $\overrightarrow{BC}(2~;~-4)$ ;
-- $K(0~;~1) = L$, donc $ABCD$ est un parallélogramme ;
-- $AB = BC = \sqrt{20} = 2\sqrt5$, donc c'est un losange. Avec $AC^2 = 40 = AB^2 + BC^2$, l'angle en $B$ est droit : $ABCD$ est un carré.
+- $\vec u(2~;~-3)$, $F(-2~;~-2)$ ;
+- $\overrightarrow{AB}(3~;~3)$, $\overrightarrow{BC}(4~;~-2)$ ;
+- $\overrightarrow{AB} = \overrightarrow{DC}$ donne $3 - x_D = 3$ et $2 - y_D = 3$ : $D(0~;~-1)$ ;
+- $\overrightarrow{EC}(2~;~4) \neq \overrightarrow{AB}$ : $ABCE$ n'est pas un parallélogramme.
 
 ## Partie B — Calcul
 
@@ -121,7 +123,7 @@ Figure à tracer : $f(x) = x^2 - 2x - 3$ et $g(x) = x + 1$ sur $[-2~;~4]$. Les r
 
 ## Compléments pour l'AP « révisions du DC » (jeudi 10/12, sur la base du volontariat)
 
-L'AP a lieu **avant** la fiche calcul 8 (lundi 14/12). Les volontaires y travaillent donc d'autres exercices, pour ne pas déflorer la fiche du lundi.
+L'AP a lieu **avant** la fiche calcul 8 (vendredi 11/12 depuis la révision du 07/12). Les volontaires y travaillent donc d'autres exercices, pour ne pas déflorer la fiche du lundi.
 - Document à produire : `AP/Révisions DC/2nde_AP_RevisionsDC.tex` (nom à confirmer), une feuille recto verso.
 - Organisation : chaque volontaire remplit la même grille « je sais faire / à revoir » (voir plus haut), puis choisit 2 ou 3 rubriques. Chaque rubrique a une série ★ (application directe) et une série ★★ (un peu plus loin).
 - Correction projetée rubrique par rubrique, au fur et à mesure, comme pour la fiche calcul 8.
@@ -135,10 +137,11 @@ L'AP a lieu **avant** la fiche calcul 8 (lundi 14/12). Les volontaires y travail
   - Réponse : $\overrightarrow{AB} = \overrightarrow{DC}$, donc $\overrightarrow{BE} = \overrightarrow{DC}$, donc $DCEB$ est un parallélogramme.
 
 **Vecteurs dans un repère (Ch4)**
-- ★ $A(-2~;~1)$, $B(4~;~3)$, $C(2~;~-3)$ : coordonnées de $\overrightarrow{AB}$ et du milieu de $[AC]$.
-  - Réponses : $\overrightarrow{AB}(6~;~2)$, milieu $(0~;~-1)$.
-- ★★ Mêmes points : calculer $AB$, $BC$ et $AC$, puis donner la nature de $ABC$. Trouver $D$ tel que $ABCD$ soit un parallélogramme, puis préciser sa nature.
-  - Réponses : $AB = BC = \sqrt{40} = 2\sqrt{10}$, $AC = \sqrt{32} = 4\sqrt2$, donc $ABC$ est isocèle en $B$ ; $D(-4~;~-5)$ ; $ABCD$ est un losange.
+- ★ $A(-2~;~1)$, $B(4~;~3)$, $C(2~;~-3)$ : coordonnées de $\overrightarrow{AB}$ et de $\overrightarrow{BC}$.
+  - Réponses : $\overrightarrow{AB}(6~;~2)$, $\overrightarrow{BC}(-2~;~-6)$.
+- ★★ Mêmes points : trouver $D$ tel que $ABCD$ soit un parallélogramme.
+  - Réponse : $\overrightarrow{AB} = \overrightarrow{DC}$ donne $D(-4~;~-5)$.
+- Révision du 07/12 : ni milieu ni distance (pas encore vus, et absents de l'exercice 7 adapté).
 
 **Fractions et puissances**
 - ★ $\frac{7}{10} - \frac25 \times \frac34 = \frac25$ (priorité de la multiplication) ; $2^{-3} \times 2^7 = 16$ ; $\frac{5^3}{5^5} = \frac{1}{25}$.

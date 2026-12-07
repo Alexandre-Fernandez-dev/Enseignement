@@ -429,6 +429,8 @@
 \tcbset{troisversions/.style={raster columns=3, raster equal height, raster column skip=2mm, raster before skip=4pt, raster after skip=0pt}}
 % Questions dans une colonne étroite
 \newenvironment{qvrs}{\begin{enumerate}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]}{\end{enumerate}}
+% Trou à compléter dans une formule : pointillés (élève) ou réponse en bleu (prof)
+\newcommand{\trou}[1]{\ifdefined\ELEVE\,\ldots\ldots\ldots\,\else{\color{blue!70!black}#1}\fi}
 % Numéros des coups de pouce utiles (fiches de la table d'appui), en fin d'exercice ou de version
 \newcommand{\cdp}[1]{\par\smallskip{\small\itshape\color{black!65}Coups de pouce~: #1}\par}
 
@@ -442,66 +444,76 @@
 \setlength{\headwidth}{\textwidth}
 \fancyhf{}
 \fancyhead[L]{\textbf{Fiche calcul 7}}
-\fancyhead[C]{Distances et milieu dans un repère}
+\fancyhead[C]{Distances dans un repère}
 \fancyhead[R]{Seconde}
 \fancyfoot[L]{A. Fernandez}
 \fancyfoot[R]{\thepage\ / \pageref*{LastPage}}
 \renewcommand{\headrulewidth}{0.4pt}
 
-{\centering\Large\bfseries Fiche calcul 7 -- Distances, nature d'un triangle et milieu\par}
+{\centering\Large\bfseries Fiche calcul 7 -- Distances, triangles et quadrilatères\par}
 \vspace{3pt}
 {\centering\itshape Sur la table du professeur~: coups de pouce (numéros sous chaque exercice), corrigés, compas.\par}
 \vspace{4pt plus 6pt}
 
 \tcbset{mathaleaexo/.style={unbreakable, top=1pt, bottom=0pt, before skip=6pt plus 12pt, after skip=1pt plus 6pt}}
 
-\titrepartie{Partie 1 -- Calcul de distances et nature d'un triangle}
+\titrepartie{Partie 1 -- Distance entre deux points et nature d'un triangle}
 \begin{prop}{Rappels}
-Le plan est muni d'un repère orthonormé.
+\rub{Coordonnées de $\overrightarrow{AB}$}$x_B - x_A$ et $y_B - y_A$ (arrivée moins départ).
 
-\rub{Distance}$AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$, la norme du vecteur $\overrightarrow{AB}$.
+\rub{Pythagore et réciproque}$ABC$ est rectangle en $A$ si et seulement si $BC^2 = AB^2 + AC^2$.
 
-\rub{Triangle isocèle}Un triangle qui a deux côtés de même longueur est isocèle.
-
-\rub{Triangle rectangle}Si, dans un triangle $ABC$, $BC^2 = AB^2 + AC^2$, alors le triangle est rectangle en $A$ (réciproque du théorème de Pythagore).
+\rub{Triangle isocèle}triangle qui a deux côtés de même longueur.
 \end{prop}
 
-\begin{EXO}{}{environ 6 min, corrigé en classe}
-% Repère vide à droite, remonté au niveau du titre (version prof : triangle et angle droit en bleu)
-\begin{minipage}[t]{0.56\linewidth}
+% Révision du 06/12 (cours du vendredi 04/12 annulé) : le cours 3 (distance) n'est pas encore fait.
+% L'exercice 1 fait découvrir la distance par le théorème de Pythagore, à partir des coordonnées de BC (cours 2, le matin).
+\begin{EXO}{}{environ 10 min, corrigé en classe}
+% Repère vide à droite, remonté au niveau du titre (version prof : triangles et angles droits en bleu)
+\begin{minipage}[t]{0.65\linewidth}
 \vspace{0pt}
 Dans un repère orthonormé, on considère les points $A(1~;~5)$, $B(-1~;~1)$ et $C(3~;~4)$.
-\begin{enumerate}[itemsep=2pt]
-	\item Calculer les longueurs $AC$ et $BC$.
-	\item On donne $AB = \sqrt{20}$. Que peut-on dire du triangle $ABC$~? Justifier.
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+	\item Placer $A$, $B$, $C$ et $H(3~;~1)$ dans le repère ci-contre. Tracer le triangle $BHC$, rectangle en $H$, et lire les longueurs $BH$ et $HC$.
+	\item Calculer les coordonnées du vecteur $\overrightarrow{BC}$. Que remarque-t-on~?
+	\item En déduire la longueur $BC$ à l'aide du théorème de Pythagore.
 \end{enumerate}
-
-\smallskip
-Tu peux placer les points dans le repère ci-contre pour vérifier graphiquement tes résultats.
-\cdp{1, 2, 4}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.42\linewidth}
+\begin{minipage}[t]{0.33\linewidth}
 \vspace{-1.9em}
 \begin{flushright}
-\begin{tikzpicture}[scale=0.75]
+\begin{tikzpicture}[scale=0.62]
 	\draw[gray!40, very thin] (-2,-1) grid (4,6);
 	\draw[->, thick] (-2,0) -- (4.4,0);
 	\draw[->, thick] (0,-1) -- (0,6.4);
 	\foreach \x in {-1,1,2,3} \node[below, font=\small] at (\x,0) {$\x$};
 	\foreach \y in {1,2,3,4,5} \node[left, font=\small] at (0,\y) {$\y$};
-	\node[below left, font=\small] at (0,0) {$0$};
+	% pas de « 0 » à l'origine : à cette échelle, il toucherait le « -1 »
 	\ifdefined\ELEVE\else
 	\begin{scope}[blue!70!black]
 		\draw[thick] (1,5) -- (-1,1) -- (3,4) -- cycle;
 		\draw (0.843,4.687) -- (1.157,4.530) -- (1.313,4.843);
-		\foreach \p/\n/\pos in {{(1,5)}/A/above, {(-1,1)}/B/left, {(3,4)}/C/right}
+		% triangle BHC rectangle en H : côtés de l'angle droit 4 et 3
+		\draw[dashed] (-1,1) -- (3,1) -- (3,4);
+		\draw (2.7,1) -- (2.7,1.3) -- (3,1.3);
+		\node[below, font=\small] at (1,1) {$4$};
+		\node[right, font=\small] at (3,2.5) {$3$};
+		\foreach \p/\n/\pos in {{(1,5)}/A/above, {(-1,1)}/B/left, {(3,4)}/C/right, {(3,1)}/H/below right}
 			{\fill \p circle (2pt); \node[\pos] at \p {$\n$};}
 	\end{scope}
 	\fi
 \end{tikzpicture}
 \end{flushright}
 \end{minipage}
+% Questions 4 à 6 sur toute la largeur, sous la figure
+\begin{enumerate}[start=4, itemsep=1pt, topsep=1pt]
+	\item Calculer de la même façon la longueur $AC$, à partir des coordonnées de $\overrightarrow{AC}$.
+	\item Compléter, pour deux points $P$ et $Q$~: \enspace $PQ = \sqrt{\big(\trou{x_Q - x_P}\big)^2 + \big(\trou{y_Q - y_P}\big)^2}$.
+	\item On donne $AB = \sqrt{20}$. Quelle est la nature du triangle $ABC$~? Justifier.
+\end{enumerate}
+\cdp{2, 3, 4}
 \end{EXO}
+
 
 \begin{EXO}{}{environ 15 min}
 \textbf{Choisis ta version.} Les trois versions A, B et C ont le même objectif. Si l'exercice 1 t'a posé des difficultés, commence par la version A. Tu peux changer de version en cours de route.
@@ -512,9 +524,9 @@ Le plan est muni d'un repère orthonormé. Quelle est la nature du triangle $ABC
 \begin{vrs}[title={Version A {\normalfont\small -- guidée, entiers}}]{A}
 Points $A(1~;~1)$, $B(5~;~3)$ et $C(3~;~7)$.
 \begin{qvrs}
-	\item Calculer les longueurs $AB$, $AC$ et $BC$.
-	\item Le triangle $ABC$ a-t-il deux côtés de même longueur~? Lesquels~?
-	\item Quel est le plus grand côté~? Comparer son carré à la somme des carrés des deux autres côtés.
+	\item Calculer $AB$, $AC$ et $BC$.
+	\item Deux côtés ont-ils la même longueur~? Lesquels~?
+	\item Comparer le carré du plus grand côté à la somme des carrés des deux autres.
 	\item En déduire la nature du triangle $ABC$.
 \end{qvrs}
 \cdp{1, 3, 4}
@@ -538,91 +550,67 @@ Répondre à la question en justifiant.
 \end{EXO}
 
 \newpage
-\titrepartie{Partie 2 -- Distance et milieu}
-\begin{EXO}{}{environ 10 min, corrigé en classe}
-% Figure en haut à droite, remontée au niveau du titre « Exercice 3 »
-\begin{minipage}[t]{0.56\linewidth}
-\vspace{0pt}
-Dans un repère orthonormé, on considère à nouveau les points $A(1~;~5)$, $B(-1~;~1)$ et $C(3~;~4)$.
+% Révision du 06/12 (bis) : l'exercice sur le milieu est retiré. Deux découvertes (distance et milieu) dans la même séance,
+% institutionnalisées à deux cours différents, c'était trop : le milieu est découvert et fixé au cours 4 (vendredi 11/12).
+% L'ancien bonus RIEN devient l'exercice 3, commun et corrigé en classe : il réutilise le cours 2 du matin (parallélogramme)
+% et la distance de l'exercice 1. BANE reste le défi des plus rapides.
+\titrepartie{Partie 2 -- Nature d'un quadrilatère}
+\begin{prop}{Rappels}
+\rub{Parallélogramme}si $\overrightarrow{AB} = \overrightarrow{DC}$, alors $ABCD$ est un parallélogramme.
 
-\smallskip
-On cherche les coordonnées du milieu $M$ du segment $[BC]$.
+\rub{Rectangle}un parallélogramme qui a un angle droit est un rectangle.
 
-\smallskip
-\textbf{Choisis ta version}, comme dans l'exercice 2.
-
-\begin{prop}{Rappel}
-La moyenne de deux nombres $a$ et $b$ est $\dfrac{a + b}{2}$.
-
-\smallskip
-Notes $12$ et $15$~: $\dfrac{12 + 15}{2} = \dfrac{27}{2} = 13{,}5$.
-
-\smallskip
-Nombres $-4$ et $2$~: $\dfrac{-4 + 2}{2} = \dfrac{-2}{2} = -1$.
+\rub{Carré}un rectangle qui a deux côtés consécutifs de même longueur est un carré.
 \end{prop}
+
+\begin{EXO}{}{environ 10 min, corrigé en classe}
+% Repère à droite, remonté au niveau du titre (version prof : quadrilatère et angle droit en bleu)
+\begin{minipage}[t]{0.58\linewidth}
+\vspace{0pt}
+Dans un repère orthonormé, on considère les points $R(1~;~-1)$, $I(-2~;~0)$, $E(0~;~6)$ et $N(3~;~5)$.
+\begin{enumerate}[itemsep=3pt]
+	\item Calculer les coordonnées des vecteurs $\overrightarrow{RI}$ et $\overrightarrow{NE}$. Que peut-on en déduire pour le quadrilatère $RIEN$~?
+	\item Calculer les longueurs $RI$, $IE$ et $RE$.
+	\item Le triangle $RIE$ est-il rectangle~? Justifier.
+	\item En déduire la nature du quadrilatère $RIEN$.
+\end{enumerate}
+
+\smallskip
+Tu peux placer les points dans le repère ci-contre pour vérifier graphiquement tes résultats.
+\cdp{1, 2, 4, 6}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.42\linewidth}
+\begin{minipage}[t]{0.38\linewidth}
 \vspace{-1.9em}
 \begin{flushright}
-\begin{tikzpicture}[scale=0.8]
-	\draw[gray!40, very thin] (-2,-1) grid (4,6);
-	\draw[->, thick] (-2,0) -- (4.4,0);
-	\draw[->, thick] (0,-1) -- (0,6.4);
-	\foreach \x in {-1,1,2,3} \node[below, font=\small] at (\x,0) {$\x$};
-	\foreach \y in {1,2,3,4,5} \node[left, font=\small] at (0,\y) {$\y$};
-	\node[below left, font=\small] at (0,0) {$0$};
-	\draw[thick] (1,5) -- (-1,1) -- (3,4) -- cycle;
-	\foreach \p/\n/\pos in {{(1,5)}/A/above, {(-1,1)}/B/left, {(3,4)}/C/right}
-		{\fill \p circle (2.2pt); \node[\pos] at \p {$\n$};}
+\begin{tikzpicture}[scale=0.72]
+	\draw[gray!40, very thin] (-3,-2) grid (4,7);
+	\draw[->, thick] (-3,0) -- (4.4,0);
+	\draw[->, thick] (0,-2) -- (0,7.4);
+	\foreach \x in {-2,-1,1,2,3} \node[below, font=\small] at (\x,0) {$\x$};
+	\foreach \y in {-1,1,2,3,4,5,6} \node[left, font=\small] at (0,\y) {$\y$};
+	\ifdefined\ELEVE\else
+	\begin{scope}[blue!70!black]
+		\draw[thick] (1,-1) -- (-2,0) -- (0,6) -- (3,5) -- cycle;
+		% angle droit en I
+		\draw (-1.668,-0.111) -- (-1.557,0.221) -- (-1.889,0.332);
+		\foreach \p/\n/\pos in {{(1,-1)}/R/below right, {(-2,0)}/I/left, {(0,6)}/E/above, {(3,5)}/N/right}
+			{\fill \p circle (2pt); \node[\pos] at \p {$\n$};}
+	\end{scope}
+	\fi
 \end{tikzpicture}
 \end{flushright}
 \end{minipage}
-\begin{tcbraster}[troisversions, raster before skip=5pt]
-\begin{vrs}[title={Version A {\normalfont\small -- $M$ est donné}}]{A}
-On donne le point $M(1~;~2{,}5)$.
-\begin{qvrs}
-	\item Calculer les coordonnées de $\overrightarrow{BM}$ et de $\overrightarrow{MC}$. En déduire que $M$ est le milieu de $[BC]$.
-	\item Calculer la moyenne des abscisses de $B$ et de $C$, puis la moyenne de leurs ordonnées. Que remarque-t-on~?
-\end{qvrs}
-\cdp{7}
-\end{vrs}
-\begin{vrs}[title={Version B {\normalfont\small -- avec la figure}}]{B}
-\begin{qvrs}
-	\item Placer le milieu $M$ de $[BC]$ sur la figure et lire ses coordonnées.
-	\item Vérifier par le calcul que $M$ est bien le milieu de $[BC]$ (comparer $\overrightarrow{BM}$ et $\overrightarrow{MC}$).
-	\item Comment obtenir les coordonnées de $M$ à partir de celles de $B$ et de $C$~?
-\end{qvrs}
-\cdp{7}
-\end{vrs}
-\begin{vrs}[title={Version C {\normalfont\small -- par le calcul}}]{C}
-Trouver par un calcul, sans lire la figure, les coordonnées de $M$. Justifier, à l'aide de vecteurs, que c'est bien le milieu de $[BC]$, puis calculer $BM$.
-
-\smallskip
-\textbf{Pour aller plus loin.} Calculer $MA$. Que remarque-t-on~? Pourquoi~?
-\cdp{1, 5, 7}
-\end{vrs}
-\end{tcbraster}
 \end{EXO}
 
 \begin{prop}{À retenir}
-\rub{Milieu}Le milieu $M$ d'un segment $[AB]$ a pour coordonnées~:
-\afaire[2.3em]{$M\left(\dfrac{x_A + x_B}{2}~;~\dfrac{y_A + y_B}{2}\right)$~: ce sont les moyennes des coordonnées de $A$ et de $B$.}
+\rub{Rectangle dans un repère}Pour montrer qu'un quadrilatère $ABCD$ est un rectangle~:
+\afaire[3.4em]{on montre que c'est un parallélogramme ($\overrightarrow{AB} = \overrightarrow{DC}$), puis qu'il a un angle droit~: on calcule les longueurs des côtés du triangle $ABC$ et on utilise la réciproque du théorème de Pythagore.}
 \end{prop}
 
-\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=2mm, raster before skip=8pt, raster after skip=0pt, raster force size=false]
-\begin{partie}[add to width=4.5cm]{Exercice 4 -- Bonus, si tu as fini}{A}
-Dans un repère orthonormé, on considère les points $R(1~;~-1)$, $I(-2~;~0)$, $E(0~;~6)$ et $N(3~;~5)$.
-\begin{qvrs}
-	\item Montrer que $\overrightarrow{RI} = \overrightarrow{NE}$. Que peut-on en déduire pour le quadrilatère $RIEN$~?
-	\item Calculer $RI$, $IE$ et $RE$.
-	\item Quelle est la nature du quadrilatère $RIEN$~? Justifier.
-\end{qvrs}
-\end{partie}
-\begin{partie}[add to width=-4.5cm]{Défi}{C}
-Même question, dans un repère orthonormé, pour le quadrilatère $BANE$, avec $B(-1~;~6)$, $A(4~;~4)$, $N(2~;~-1)$ et $E(-3~;~1)$.
-\end{partie}
-\end{tcbraster}
+\begin{partie}[before skip=8pt]{Défi, si tu as fini}{C}
+Même question pour le quadrilatère $BANE$, dans un repère orthonormé, avec $B(-1~;~6)$, $A(4~;~4)$, $N(2~;~-1)$ et $E(-3~;~1)$~: quelle est sa nature~? Justifier.
 \cdp{1, 2, 4, 6}
+\end{partie}
 
 
 
@@ -637,7 +625,7 @@ Exemple avec $P(2~;~-1)$ et $Q(-1~;~3)$~:
 \begin{liste}
 	\item coordonnées de $\overrightarrow{PQ}$~: $x_Q - x_P = -1 - 2 = -3$ et $y_Q - y_P = 3 - (-1) = 4$~;
 	\item on élève au carré~: $(-3)^2 = 9$ et $4^2 = 16$ (un carré est toujours positif)~;
-	\item on additionne puis on prend la racine~: $PQ = \sqrt{9 + 16} = \sqrt{25} = 5$.
+	\item on additionne puis on prend la racine~: $PQ = \sqrt{9 + 16} = \sqrt{25} = 5$ (théorème de Pythagore dans un triangle rectangle dont les côtés de l'angle droit mesurent $3$ et $4$).
 \end{liste}
 \end{prop}
 \vfill
@@ -661,10 +649,9 @@ On compare les trois longueurs. Pour comparer, on peut aussi comparer les carré
 \end{liste}
 \end{prop}
 \vfill
-\begin{prop}{Coup de pouce 5 : calculer avec des fractions ou des décimaux}
+\begin{prop}{Coup de pouce 5 : calculer avec des fractions}
 \begin{liste}
 	\item $\left(\dfrac32\right)^2 = \dfrac94$ \quad ; \quad $-\dfrac32 - \dfrac12 = -\dfrac42 = -2$ \quad ; \quad $4 = \dfrac{16}{4}$, donc $\dfrac94 + 4 = \dfrac{25}{4}$ \quad ; \quad $\sqrt{\dfrac{25}{4}} = \dfrac{\sqrt{25}}{\sqrt{4}} = \dfrac52$.
-	\item $1{,}5^2 = 1{,}5 \times 1{,}5 = 2{,}25$ \quad ; \quad $2{,}5^2 = 6{,}25$, donc $\sqrt{6{,}25} = 2{,}5$.
 \end{liste}
 \end{prop}
 \vfill
@@ -675,12 +662,7 @@ On compare les trois longueurs. Pour comparer, on peut aussi comparer les carré
 	\item Un rectangle qui a deux côtés consécutifs de même longueur est un carré.
 \end{liste}
 \end{prop}
-\vfill
-\begin{prop}{Coup de pouce 7 : montrer qu'un point est le milieu d'un segment}
-Si $\overrightarrow{BM} = \overrightarrow{MC}$, aller de $B$ à $M$ est le même déplacement qu'aller de $M$ à $C$~: $M$ est le milieu de $[BC]$. On compare donc les coordonnées des deux vecteurs.
 
-Attention~: $BM = MC$ ne suffit pas (tous les points de la médiatrice de $[BC]$ vérifient cette égalité).
-\end{prop}
 
 \clearpage
 \fancyhead[C]{Mon parcours (bandelettes à découper)}
@@ -689,7 +671,7 @@ Attention~: $BM = MC$ ne suffit pas (tous les points de la médiatrice de $[BC]$
 \textbf{Mon parcours} -- Fiche calcul 7 \hfill Nom et prénom~: \makebox[8cm]{\dotfill}
 
 \smallskip
-Entoure~: \quad exercice 2~: A \enspace B \enspace C \qquad exercice 3~: A \enspace B \enspace C \qquad j'ai changé de version~: oui \enspace non
+Entoure~: \quad ex. 2~: A \enspace B \enspace C \qquad changé de version~: oui \enspace non \qquad ex. 3~: fini \enspace pas fini \qquad défi~: oui \enspace non
 
 \smallskip
 Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)~: \enspace pas du tout \enspace un peu \enspace presque tout \enspace tout
@@ -699,7 +681,7 @@ Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)
 \textbf{Mon parcours} -- Fiche calcul 7 \hfill Nom et prénom~: \makebox[8cm]{\dotfill}
 
 \smallskip
-Entoure~: \quad exercice 2~: A \enspace B \enspace C \qquad exercice 3~: A \enspace B \enspace C \qquad j'ai changé de version~: oui \enspace non
+Entoure~: \quad ex. 2~: A \enspace B \enspace C \qquad changé de version~: oui \enspace non \qquad ex. 3~: fini \enspace pas fini \qquad défi~: oui \enspace non
 
 \smallskip
 Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)~: \enspace pas du tout \enspace un peu \enspace presque tout \enspace tout
@@ -709,7 +691,7 @@ Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)
 \textbf{Mon parcours} -- Fiche calcul 7 \hfill Nom et prénom~: \makebox[8cm]{\dotfill}
 
 \smallskip
-Entoure~: \quad exercice 2~: A \enspace B \enspace C \qquad exercice 3~: A \enspace B \enspace C \qquad j'ai changé de version~: oui \enspace non
+Entoure~: \quad ex. 2~: A \enspace B \enspace C \qquad changé de version~: oui \enspace non \qquad ex. 3~: fini \enspace pas fini \qquad défi~: oui \enspace non
 
 \smallskip
 Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)~: \enspace pas du tout \enspace un peu \enspace presque tout \enspace tout
@@ -719,7 +701,7 @@ Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)
 \textbf{Mon parcours} -- Fiche calcul 7 \hfill Nom et prénom~: \makebox[8cm]{\dotfill}
 
 \smallskip
-Entoure~: \quad exercice 2~: A \enspace B \enspace C \qquad exercice 3~: A \enspace B \enspace C \qquad j'ai changé de version~: oui \enspace non
+Entoure~: \quad ex. 2~: A \enspace B \enspace C \qquad changé de version~: oui \enspace non \qquad ex. 3~: fini \enspace pas fini \qquad défi~: oui \enspace non
 
 \smallskip
 Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)~: \enspace pas du tout \enspace un peu \enspace presque tout \enspace tout
@@ -729,7 +711,7 @@ Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)
 \textbf{Mon parcours} -- Fiche calcul 7 \hfill Nom et prénom~: \makebox[8cm]{\dotfill}
 
 \smallskip
-Entoure~: \quad exercice 2~: A \enspace B \enspace C \qquad exercice 3~: A \enspace B \enspace C \qquad j'ai changé de version~: oui \enspace non
+Entoure~: \quad ex. 2~: A \enspace B \enspace C \qquad changé de version~: oui \enspace non \qquad ex. 3~: fini \enspace pas fini \qquad défi~: oui \enspace non
 
 \smallskip
 Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)~: \enspace pas du tout \enspace un peu \enspace presque tout \enspace tout
@@ -739,7 +721,7 @@ Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)
 \textbf{Mon parcours} -- Fiche calcul 7 \hfill Nom et prénom~: \makebox[8cm]{\dotfill}
 
 \smallskip
-Entoure~: \quad exercice 2~: A \enspace B \enspace C \qquad exercice 3~: A \enspace B \enspace C \qquad j'ai changé de version~: oui \enspace non
+Entoure~: \quad ex. 2~: A \enspace B \enspace C \qquad changé de version~: oui \enspace non \qquad ex. 3~: fini \enspace pas fini \qquad défi~: oui \enspace non
 
 \smallskip
 Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)~: \enspace pas du tout \enspace un peu \enspace presque tout \enspace tout
@@ -749,7 +731,7 @@ Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)
 \textbf{Mon parcours} -- Fiche calcul 7 \hfill Nom et prénom~: \makebox[8cm]{\dotfill}
 
 \smallskip
-Entoure~: \quad exercice 2~: A \enspace B \enspace C \qquad exercice 3~: A \enspace B \enspace C \qquad j'ai changé de version~: oui \enspace non
+Entoure~: \quad ex. 2~: A \enspace B \enspace C \qquad changé de version~: oui \enspace non \qquad ex. 3~: fini \enspace pas fini \qquad défi~: oui \enspace non
 
 \smallskip
 Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)~: \enspace pas du tout \enspace un peu \enspace presque tout \enspace tout
@@ -759,7 +741,7 @@ Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)
 \textbf{Mon parcours} -- Fiche calcul 7 \hfill Nom et prénom~: \makebox[8cm]{\dotfill}
 
 \smallskip
-Entoure~: \quad exercice 2~: A \enspace B \enspace C \qquad exercice 3~: A \enspace B \enspace C \qquad j'ai changé de version~: oui \enspace non
+Entoure~: \quad ex. 2~: A \enspace B \enspace C \qquad changé de version~: oui \enspace non \qquad ex. 3~: fini \enspace pas fini \qquad défi~: oui \enspace non
 
 \smallskip
 Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)~: \enspace pas du tout \enspace un peu \enspace presque tout \enspace tout
@@ -769,7 +751,7 @@ Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)
 \textbf{Mon parcours} -- Fiche calcul 7 \hfill Nom et prénom~: \makebox[8cm]{\dotfill}
 
 \smallskip
-Entoure~: \quad exercice 2~: A \enspace B \enspace C \qquad exercice 3~: A \enspace B \enspace C \qquad j'ai changé de version~: oui \enspace non
+Entoure~: \quad ex. 2~: A \enspace B \enspace C \qquad changé de version~: oui \enspace non \qquad ex. 3~: fini \enspace pas fini \qquad défi~: oui \enspace non
 
 \smallskip
 Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)~: \enspace pas du tout \enspace un peu \enspace presque tout \enspace tout
@@ -779,7 +761,7 @@ Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)
 \textbf{Mon parcours} -- Fiche calcul 7 \hfill Nom et prénom~: \makebox[8cm]{\dotfill}
 
 \smallskip
-Entoure~: \quad exercice 2~: A \enspace B \enspace C \qquad exercice 3~: A \enspace B \enspace C \qquad j'ai changé de version~: oui \enspace non
+Entoure~: \quad ex. 2~: A \enspace B \enspace C \qquad changé de version~: oui \enspace non \qquad ex. 3~: fini \enspace pas fini \qquad défi~: oui \enspace non
 
 \smallskip
 Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)~: \enspace pas du tout \enspace un peu \enspace presque tout \enspace tout
@@ -797,13 +779,48 @@ Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)
 {\centering\Large\bfseries Correction de l'exercice 1\par}
 \vspace{4pt}
 \begin{corr}
-\setlength{\parskip}{7pt}\setlist[enumerate]{itemsep=10pt, topsep=4pt}
+\setlength{\parskip}{5pt}\setlist[enumerate]{itemsep=7pt, topsep=4pt}
+% Figure à droite des questions 1 à 3
+\begin{minipage}[t]{0.5\linewidth}
+\vspace{0pt}
 \begin{enumerate}
-	\item On calcule les coordonnées de chaque vecteur, puis sa norme.
+	\item Voir la figure ci-contre. Le point $H$ a l'abscisse de $C$ et l'ordonnée de $B$.
+	\item $\overrightarrow{BC}\begin{pmatrix}3 - (-1)\\4 - 1\end{pmatrix}$, soit $\overrightarrow{BC}\begin{pmatrix}4\\3\end{pmatrix}$.
 
-	$\overrightarrow{AC}\begin{pmatrix}3 - 1\\4 - 5\end{pmatrix}$, soit $\overrightarrow{AC}\begin{pmatrix}2\\-1\end{pmatrix}$, donc $AC = \sqrt{2^2 + (-1)^2} = \sqrt{4 + 1} = \res{\sqrt5}$.
+	Sur la figure, $BH = 4$ et $HC = 3$~: \res{\text{ce sont les coordonnées de } \overrightarrow{BC}}.
+	\item Le triangle $BHC$ est rectangle en $H$. D'après le théorème de Pythagore~:
 
-	$\overrightarrow{BC}\begin{pmatrix}3 - (-1)\\4 - 1\end{pmatrix}$, soit $\overrightarrow{BC}\begin{pmatrix}4\\3\end{pmatrix}$, donc $BC = \sqrt{4^2 + 3^2} = \sqrt{16 + 9} = \sqrt{25} = \res{5}$.
+	$BC^2 = BH^2 + HC^2 = 4^2 + 3^2 = 16 + 9 = 25$, donc $BC = \sqrt{25} = \res{5}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}
+\begin{flushright}
+\begin{tikzpicture}[scale=0.85]
+	\grillerepere
+	\triangleABC
+	% angle droit en A
+	\draw (0.843,4.687) -- (1.157,4.530) -- (1.313,4.843);
+	% triangle BHC rectangle en H
+	\draw[dashed] (-1,1) -- (3,1) -- (3,4);
+	\draw (2.7,1) -- (2.7,1.3) -- (3,1.3);
+	\fill (3,1) circle (2.2pt); \node[below right] at (3,1) {$H$};
+	\node[below, font=\small] at (1,1) {$4$};
+	\node[right, font=\small] at (3,2.5) {$3$};
+	% longueurs
+	\node[left, font=\small, fill=white, inner sep=1pt] at (-0.75,3.4) {$2\sqrt5$};
+	\node[above right, font=\small, fill=white, inner sep=1pt] at (2,4.5) {$\sqrt5$};
+	\node[above left, font=\small, fill=white, inner sep=1pt] at (1.2,2.5) {$5$};
+\end{tikzpicture}
+\end{flushright}
+\end{minipage}
+\begin{enumerate}[start=4]
+	\item $\overrightarrow{AC}\begin{pmatrix}3 - 1\\4 - 5\end{pmatrix}$, soit $\overrightarrow{AC}\begin{pmatrix}2\\-1\end{pmatrix}$. Le triangle rectangle a des côtés de l'angle droit de longueurs $2$ et $1$~; on peut aussi élever directement les coordonnées au carré, car $(-1)^2 = 1^2$~:
+
+	$AC^2 = 2^2 + (-1)^2 = 4 + 1 = 5$, donc $AC = \res{\sqrt5}$.
+	\item On élève au carré les coordonnées de $\overrightarrow{PQ}$, on les additionne, puis on prend la racine~:
+	\[ PQ = \sqrt{\left(\res{x_Q - x_P}\right)^2 + \left(\res{y_Q - y_P}\right)^2}. \]
+	Un carré est toujours positif~: le signe des coordonnées ne compte plus. Au cours suivant, on appellera cette longueur la norme du vecteur $\overrightarrow{PQ}$. La formule n'est valable que dans un repère orthonormé.
 	\item $AB = \sqrt{20}$ est donné (on peut le simplifier~: $\sqrt{20} = \sqrt{4 \times 5} = 2\sqrt5$). Les trois longueurs sont différentes~: le triangle $ABC$ n'est pas isocèle.
 
 	Le plus grand côté est $[BC]$. D'une part, $BC^2 = 5^2 = 25$. D'autre part, $AB^2 + AC^2 = \left(\sqrt{20}\right)^2 + \left(\sqrt5\right)^2 = 20 + 5 = 25$.
@@ -811,20 +828,6 @@ Coups de pouce utilisés~: \makebox[2.5cm]{\dotfill} \hfill J'ai réussi seul(e)
 	Donc $BC^2 = AB^2 + AC^2$. D'après la réciproque du théorème de Pythagore, \res{ABC \text{ est rectangle en } A}.
 \end{enumerate}
 \end{corr}
-
-\vspace{8mm}
-\begin{center}
-\begin{tikzpicture}[scale=1.05]
-	\grillerepere
-	\triangleABC
-	% angle droit en A
-	\draw (0.843,4.687) -- (1.157,4.530) -- (1.313,4.843);
-	% longueurs
-	\node[left, font=\small, fill=white, inner sep=1pt] at (-0.75,3.4) {$2\sqrt5$};
-	\node[above right, font=\small, fill=white, inner sep=1pt] at (2,4.5) {$\sqrt5$};
-	\node[below right, font=\small, fill=white, inner sep=1pt] at (1.2,2.2) {$5$};
-\end{tikzpicture}
-\end{center}
 \vfill
 \clearpage
 {\centering\Large\bfseries Correction de l'exercice 2\par}
@@ -874,82 +877,11 @@ Donc \res{ABC \text{ est rectangle isocèle en } B}.
 
 \vfill
 \clearpage
-{\centering\Large\bfseries Correction de l'exercice 3\par}
-\vspace{4pt}
-\begin{corr}
-\setlength{\parskip}{3pt}\setlist[enumerate]{itemsep=5pt, topsep=4pt}
-\begin{vrs}[before skip=10pt, after skip=10pt]{A}
-\begin{enumerate}
-	\item $\overrightarrow{BM}\begin{pmatrix}1 - (-1)\\2{,}5 - 1\end{pmatrix}$, soit $\overrightarrow{BM}\begin{pmatrix}2\\1{,}5\end{pmatrix}$. \quad $\overrightarrow{MC}\begin{pmatrix}3 - 1\\4 - 2{,}5\end{pmatrix}$, soit $\overrightarrow{MC}\begin{pmatrix}2\\1{,}5\end{pmatrix}$.
-
-	$\overrightarrow{BM} = \overrightarrow{MC}$~: aller de $B$ à $M$ est le même déplacement qu'aller de $M$ à $C$. Donc \res{M \text{ est le milieu de } [BC]}.
-
-	\item Moyenne des abscisses~: $\dfrac{-1 + 3}{2} = \dfrac22 = 1$. Moyenne des ordonnées~: $\dfrac{1 + 4}{2} = \dfrac52 = 2{,}5$.
-
-	On retrouve les coordonnées de $M$~: \rest{les coordonnées du milieu sont les moyennes} des coordonnées de $B$ et de $C$.
-\end{enumerate}
-\end{vrs}
-\begin{vrs}[before skip=10pt, after skip=10pt]{B}
-\begin{enumerate}
-	\item On lit sur la figure \res{M(1~;~2{,}5)}.
-	\item $\overrightarrow{BM}\begin{pmatrix}2\\1{,}5\end{pmatrix}$ et $\overrightarrow{MC}\begin{pmatrix}2\\1{,}5\end{pmatrix}$~: $\overrightarrow{BM} = \overrightarrow{MC}$, donc $M$ est bien le milieu de $[BC]$.
-
-	\item $\dfrac{-1 + 3}{2} = 1$ et $\dfrac{1 + 4}{2} = 2{,}5$~: \rest{on fait la moyenne des abscisses et celle des ordonnées} de $B$ et de $C$.
-\end{enumerate}
-\end{vrs}
-\begin{vrs}[before skip=10pt, after skip=10pt]{C}
-On fait la moyenne des coordonnées de $B$ et de $C$~: $\dfrac{-1 + 3}{2} = 1$ et $\dfrac{1 + 4}{2} = 2{,}5$, donc \res{M(1~;~2{,}5)}.
-
-Justification~: $\overrightarrow{BM}\begin{pmatrix}2\\1{,}5\end{pmatrix}$ et $\overrightarrow{MC}\begin{pmatrix}2\\1{,}5\end{pmatrix}$, donc $\overrightarrow{BM} = \overrightarrow{MC}$~: $M$ est le milieu de $[BC]$. Puis $BM = \sqrt{2^2 + 1{,}5^2} = \sqrt{6{,}25} = 2{,}5$.
-
-\textbf{Pour aller plus loin.} $\overrightarrow{MA}\begin{pmatrix}1 - 1\\5 - 2{,}5\end{pmatrix}$, soit $\overrightarrow{MA}\begin{pmatrix}0\\2{,}5\end{pmatrix}$, donc $MA = 2{,}5$. Ainsi \res{MA = MB = MC}~: $A$ est sur le cercle de centre $M$ et de rayon $2{,}5$, c'est-à-dire le cercle de diamètre $[BC]$. C'est normal~: le triangle $ABC$ est rectangle en $A$ (exercice 1).
-\end{vrs}
-\end{corr}
-
-\medskip
-\begin{center}
-\begin{minipage}[t]{0.48\linewidth}
-\centering
-\textbf{Versions A et B}~: $\overrightarrow{BM} = \overrightarrow{MC}$
-
-\smallskip
-\begin{tikzpicture}[scale=0.75]
-	\grillerepere
-	\triangleABC
-	% lecture des coordonnées de M
-	\draw[dashed] (1,0) -- (1,2.5) -- (0,2.5);
-	% vecteurs BM et MC (égaux) et codage BM = MC
-	\draw[->, >=stealth, very thick] (-1,1) -- (0.95,2.46);
-	\draw[->, >=stealth, very thick] (1,2.5) -- (2.95,3.96);
-	\draw[thick] (0.12,1.59) -- (-0.12,1.91);
-	\draw[thick] (2.12,3.09) -- (1.88,3.41);
-	\fill (1,2.5) circle (2.2pt);
-	\node[below right, fill=white, inner sep=1pt, font=\small] at (1.05,2.4) {$M(1~;~2{,}5)$};
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-\centering
-\textbf{Version C}~: $MA = MB = MC = 2{,}5$
-
-\smallskip
-\begin{tikzpicture}[scale=0.75]
-	\grillerepere
-	% cercle de centre M, de rayon 2,5 (diamètre [BC])
-	\draw[thick, dashed] (1,2.5) circle (2.5);
-	\triangleABC
-	\draw (1,2.5) -- (1,5);
-	\fill (1,2.5) circle (2.2pt);
-	\node[below right] at (1,2.5) {$M$};
-\end{tikzpicture}
-\end{minipage}
-\end{center}
-\vfill
-\clearpage
-{\centering\Large\bfseries Correction de l'exercice 4\par}
+{\centering\Large\bfseries Correction de l'exercice 3 et du défi\par}
 \vspace{4pt}
 \begin{corr}
 \setlength{\parskip}{4pt}\setlist[enumerate]{itemsep=6pt, topsep=3pt}
-\begin{partie}[before skip=4pt, after skip=10pt]{Bonus~: le quadrilatère $RIEN$}{A}
+\begin{partie}[before skip=4pt, after skip=10pt]{Exercice 3~: le quadrilatère $RIEN$}{A}
 \setlength{\parskip}{4pt}\setlist[enumerate]{itemsep=6pt, topsep=3pt}
 \begin{enumerate}
 	\item $\overrightarrow{RI}\begin{pmatrix}-2 - 1\\0 - (-1)\end{pmatrix}$, soit $\overrightarrow{RI}\begin{pmatrix}-3\\1\end{pmatrix}$. \quad $\overrightarrow{NE}\begin{pmatrix}0 - 3\\6 - 5\end{pmatrix}$, soit $\overrightarrow{NE}\begin{pmatrix}-3\\1\end{pmatrix}$.
@@ -960,9 +892,8 @@ Justification~: $\overrightarrow{BM}\begin{pmatrix}2\\1{,}5\end{pmatrix}$ et $\o
 	$\overrightarrow{IE}\begin{pmatrix}0 - (-2)\\6 - 0\end{pmatrix}$, soit $\overrightarrow{IE}\begin{pmatrix}2\\6\end{pmatrix}$, donc $IE = \sqrt{4 + 36} = \sqrt{40} = 2\sqrt{10}$.
 
 	$\overrightarrow{RE}\begin{pmatrix}0 - 1\\6 - (-1)\end{pmatrix}$, soit $\overrightarrow{RE}\begin{pmatrix}-1\\7\end{pmatrix}$, donc $RE = \sqrt{1 + 49} = \sqrt{50} = 5\sqrt2$.
-	\item Dans le triangle $RIE$, le plus grand côté est $[RE]$~: $RE^2 = 50$ et $RI^2 + IE^2 = 10 + 40 = 50$. D'après la réciproque du théorème de Pythagore, $RIE$ est rectangle en $I$.
-
-	$RIEN$ est un parallélogramme qui a un angle droit~: \res{RIEN \text{ est un rectangle}}. Ce n'est pas un carré, car $RI \neq IE$.
+	\item Dans le triangle $RIE$, le plus grand côté est $[RE]$~: $RE^2 = 50$ et $RI^2 + IE^2 = 10 + 40 = 50$. D'après la réciproque du théorème de Pythagore, \res{RIE \text{ est rectangle en } I}.
+	\item $RIEN$ est un parallélogramme qui a un angle droit en $I$~: \res{RIEN \text{ est un rectangle}}. Ce n'est pas un carré, car $RI \neq IE$.
 \end{enumerate}
 \end{partie}
 \begin{partie}[before skip=10pt, after skip=4pt]{Défi~: le quadrilatère $BANE$}{C}
@@ -983,7 +914,7 @@ $BA^2 + AN^2 = 29 + 29 = 58 = BN^2$~: le triangle $BAN$ est rectangle en $A$. $B
 \begin{center}
 \begin{minipage}[t]{0.48\linewidth}
 \centering
-\textbf{Bonus}~: $RIEN$ est un rectangle
+\textbf{Exercice 3}~: $RIEN$ est un rectangle
 
 \smallskip
 \begin{tikzpicture}[scale=0.42]
