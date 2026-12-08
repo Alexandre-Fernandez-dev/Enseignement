@@ -105,8 +105,9 @@ Vendredi 04/12 et lundi 07/12 : **pas de cours** (professeur malade le 04/12, ab
 ### AP en classe entière — Révisions du devoir commun (jeudi 10/12 après-midi)
 Hors séances du chapitre : l'AP de la semaine, prévue en révisions pour les volontaires, se fait en classe entière (révision du 07/12 (2)). Fiche calcul 8 : `../Fiches calcul/Fiche calcul 8/2nde_FicheCalcul8.tex` (PDF prof : fiche, puis corrigé, une page par exercice, à projeter au fur et à mesure).
 - **Grille « je sais faire / à revoir »** (2 min) : chaque élève la remplit et choisit son exercice de la partie C.
-- **Partie A, vecteurs** (environ 15 min) : constructions, relation de Chasles, parallélogramme et milieu (Ch1). Pas de repère (chapitre en cours).
-- **Partie B, calcul** (environ 20 min) : fractions, puissances, racines, équation, inéquation, développer, factoriser, Pythagore.
+- **Partie A, vecteurs** (environ 15 min) : constructions, relation de Chasles, parallélogramme (Ch1). Pas de repère (chapitre en cours).
+- **Partie B, calcul** (environ 20 min) : trois calculs (fractions, puissances, racines), une inéquation, développer, factoriser, Pythagore et sa réciproque.
+- Fiche allégée le 08/12 pour tenir en 1 h : une question par capacité du devoir commun.
 - **Partie C, au choix** (le reste) : ensembles et intervalles, fonctions (lecture graphique, calcul), mise en équation.
 - **Devoir** : finir la fiche pour le lundi 14/12 ; corrigé à donner (Pronote) pour le week-end.
 

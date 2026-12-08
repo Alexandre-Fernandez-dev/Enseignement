@@ -90,7 +90,7 @@
 \draw[-{Latex[length=2mm]}, thick] (5,7) -- (7,4) node[midway, right] {$\vec v$};
 \draw[-{Latex[length=2mm]}, thick] (9,5) -- (8,7) node[midway, right=2pt] {$\vec w$};
 \fill (1,3) circle (2.5pt) node[below left] {$A$};
-\fill (10,3) circle (2.5pt) node[below left] {$C$};}
+\fill (10,4) circle (2.5pt) node[below left] {$C$};}
 
 % Quadrillage de l'exercice A3 : points A, B, C
 \newcommand{\figAtrois}{
@@ -131,9 +131,9 @@
 
 \hline
  & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} & & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} \\ \hline
-A1. Somme de vecteurs & \case & \case & A2. Relation de Chasles & \case & \case \\ \hline
+A1. Construire des vecteurs & \case & \case & A2. Relation de Chasles & \case & \case \\ \hline
 A3. Parallélogramme & \case & \case & B1. Fractions, puissances, racines & \case & \case \\ \hline
-B2. Équation, inéquation & \case & \case & B3. Développer, factoriser & \case & \case \\ \hline
+B2. Inéquation & \case & \case & B3. Développer, factoriser & \case & \case \\ \hline
 B4. Pythagore avec des racines & \case & \case & C1. Ensembles, intervalles & \case & \case \\ \hline
 C2. Lecture graphique & \case & \case & C3. Fonctions : calcul & \case & \case \\ \hline
 C4. Mettre en équation & \case & \case & & & \\ \hline
@@ -142,43 +142,31 @@ C4. Mettre en équation & \case & \case & & & \\ \hline
 \titrepartie{Partie A -- Vecteurs {\normalfont\small (environ 15 min)}}
 
 \exo{A1}{Construire des vecteurs}
-\begin{minipage}[t]{0.42\linewidth}
+\begin{minipage}[t]{0.34\linewidth}
 
-Les vecteurs $\vec u$, $\vec v$ et $\vec w$ et les points $A$ et $C$ sont représentés sur le quadrillage ci-contre.
-
-Construire les points $B$ et $D$ tels que~:
-\begin{itemize}[topsep=2pt, itemsep=2pt, leftmargin=1.2em]
-	\item $\overrightarrow{AB} = \vec u + \vec v$~;
-	\item $\overrightarrow{CD} = \vec u - 2\vec w$.
-\end{itemize}
+\enAun{ci-contre}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.56\linewidth}
+\begin{minipage}[t]{0.64\linewidth}
 
 \begin{flushright}
-\begin{tikzpicture}[scale=0.58]
+\begin{tikzpicture}[scale=0.56]
 \figAun
 \end{tikzpicture}
 \end{flushright}
 \end{minipage}
 
 \exo{A2}{Relation de Chasles}
-Simplifier au maximum, en justifiant~: \quad $\overrightarrow{AB} - \overrightarrow{CB} + \overrightarrow{DA}$ \quad et \quad $\overrightarrow{MN} + \overrightarrow{PM} - \overrightarrow{PQ}$.
+\enAdeux
 
 \exo{A3}{Parallélogramme et égalité de vecteurs}
-\begin{minipage}[t]{0.6\linewidth}
+\begin{minipage}[t]{0.53\linewidth}
 
-Les points $A$, $B$ et $C$ sont placés sur le quadrillage ci-contre.
-\begin{enumerate}[topsep=2pt, itemsep=1pt]
-	\item Placer le point $D$ tel que $ABCD$ soit un parallélogramme.
-	\item Placer le point $E$ tel que $\overrightarrow{AB} = \overrightarrow{CE}$.
-	\item Quelle est la nature du quadrilatère $ABEC$~? Justifier.
-	\item Démontrer que $\overrightarrow{DC} = \overrightarrow{CE}$. Que peut-on en déduire pour le point $C$~?
-\end{enumerate}
+\enAtrois{ci-contre}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.38\linewidth}
+\begin{minipage}[t]{0.45\linewidth}
 
 \begin{flushright}
-\begin{tikzpicture}[scale=0.62]
+\begin{tikzpicture}[scale=0.6]
 \figAtrois
 \end{tikzpicture}
 \end{flushright}
@@ -187,83 +175,38 @@ Les points $A$, $B$ et $C$ sont placés sur le quadrillage ci-contre.
 \titrepartie{Partie B -- Calcul {\normalfont\small (environ 20 min)}}
 
 \exo{B1}{Fractions, puissances, racines}
-Calculer et donner le résultat sous la forme la plus simple possible.
-\begin{tasks}[label=\alph*), label-width=1.4em](3)
-	\task $\dfrac56 - \dfrac34$
-	\task $\dfrac34 \times \left(\dfrac23 + \dfrac12\right)$
-	\task $3^5 \times 3^{-3}$
-	\task $\dfrac{(2^3)^2}{2^4}$
-	\task $\sqrt{50}$
-	\task $2\sqrt{12} + \sqrt{75}$
-\end{tasks}
+\enBun
 
-\exo{B2}{Équation, inéquation}
-\begin{enumerate}[topsep=2pt, itemsep=2pt]
-	\item Résoudre dans $\mathbb{R}$ l'équation $2x - 9 = 6x + 1$.
-	\item Résoudre dans $\mathbb{R}$ l'inéquation $5 - 2x > 3x + 20$. Donner l'ensemble des solutions sous la forme d'un intervalle.
-\end{enumerate}
+\exo{B2}{Inéquation}
+\enBdeux
 
 \exo{B3}{Développer, factoriser}
-\begin{enumerate}[topsep=2pt, itemsep=2pt]
-	\item Développer et réduire~: \quad $A = (3x - 2)(1 - 4x) - 2x(x - 5)$ \qquad $B = (5x - 3)^2$.
-	\item Factoriser~:
-
-	$C = x^2 - 49$  $D = 4x^2 - 20x + 25$
-
-	$E = (4x - 1)(2 - x) - (2 - x)(x + 5)$.
-\end{enumerate}
+\enBtrois
 
 \exo{B4}{Pythagore avec des racines}
-\begin{enumerate}[topsep=2pt, itemsep=2pt]
-	\item Le triangle $ABC$ est rectangle en $A$, avec $AB = 3\sqrt2$ et $AC = \sqrt7$. Calculer $BC$.
-	\item Le triangle $DEF$ est tel que $DE = \sqrt8$, $EF = \sqrt{10}$ et $DF = \sqrt{18}$. Est-il rectangle~? Justifier.
-\end{enumerate}
+\enBquatre
 
 \titrepartie{Partie C -- Au choix {\normalfont\small (commence par ce que tu as coché « à revoir »)}}
 
 \exo{C1}{Ensembles et intervalles}
-\begin{enumerate}[topsep=2pt, itemsep=2pt]
-	\item Plus petit ensemble ($\mathbb{N}$, $\mathbb{Z}$, $\mathbb{D}$, $\mathbb{Q}$ ou $\mathbb{R}$) auquel appartient chaque nombre~: \quad $-3^2$ \quad $\dfrac25$ \quad $\dfrac13$ \quad $1 - \sqrt2$.
-	\item Compléter avec $\in$ ou $\notin$~: \quad $5 \ldots [2~;~5[$ \qquad $\pi \ldots [3~;~3{,}1[$.
-	\item Déterminer $I \cap J$ et $I \cup J$ dans chaque cas~:
-
-	a) $I = \,]-3~;~+\infty[$ et $J = \,]-\infty~;~2]$~; \qquad b) $I = [-1~;~4[$ et $J = [4~;~7]$.
-\end{enumerate}
+\enCun
 
 \exo{C2}{Fonctions : lecture graphique}
-\begin{minipage}[t]{0.62\linewidth}
+\begin{minipage}[t]{0.58\linewidth}
 
-Les fonctions $f$ et $g$ sont définies sur $[-2~;~4]$. Leurs courbes $\mathcal{C}_f$ (trait plein) et $\mathcal{C}_g$ (tirets) sont tracées ci-contre. Répondre par lecture graphique.
-\begin{enumerate}[topsep=2pt, itemsep=1pt]
-	\item Donner l'image de $3$ par $f$.
-	\item Donner les antécédents de $0$ par $f$.
-	\item Résoudre l'équation $f(x) = 5$.
-	\item Résoudre l'équation $f(x) = g(x)$.
-	\item Résoudre l'inéquation $f(x) \leqslant g(x)$.
-	\item Résoudre l'inéquation $g(x) > 2$.
-\end{enumerate}
+\enCdeux{ci-contre}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.36\linewidth}
+\begin{minipage}[t]{0.4\linewidth}
 
 \begin{flushright}
-\begin{tikzpicture}[scale=0.5]
+\begin{tikzpicture}[scale=0.55]
 \figCdeux
 \end{tikzpicture}
 \end{flushright}
 \end{minipage}
 
 \exo{C3}{Fonctions : calcul}
-\begin{enumerate}[topsep=2pt, itemsep=2pt]
-	\item On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = 3x - 5$. Calculer $f(-2)$, puis déterminer l'antécédent de $4$ par $f$.
-	\item On considère la fonction $g$ définie sur $\mathbb{R}$ par $g(x) = x^2 - 4$. Les points $A(-3~;~5)$ et $B(1~;~-2)$ appartiennent-ils à la courbe de $g$~? Justifier.
-\end{enumerate}
+\enCtrois
 
 \exo{C4}{Mettre en équation}
-\begin{enumerate}[topsep=2pt, itemsep=2pt]
-	\item Programme de calcul~: \emph{choisir un nombre~; ajouter $3$~; multiplier par $-2$~; ajouter $10$.}
-	\begin{enumerate}[label=\alph*), topsep=1pt, itemsep=1pt]
-		\item On choisit un nombre $x$. Exprimer le résultat en fonction de $x$, puis réduire.
-		\item Quel nombre faut-il choisir pour obtenir $0$~?
-	\end{enumerate}
-	\item Un cahier, une trousse et un sac coûtent $50$~€ en tout. La trousse coûte trois fois le prix du cahier, et le sac coûte $8$~€ de plus que la trousse. Quel est le prix de chaque article~?
-\end{enumerate}
+\enCquatre
