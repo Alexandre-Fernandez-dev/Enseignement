@@ -1,23 +1,30 @@
 %LTeX: language=fr-FR
+% Fichier généré par genere_sujets.py (ne pas modifier à la main : modifier le script et le relancer).
+% Sujet commun à toute la classe (inclusion) : une seule action par question, verbes d'action en gras, mise en page aérée.
+% Barème par question : ex. 1 : 1 point par question (q3 a et b ensemble) ; ex. 2 : 1 point par question ;
+% ex. 3 : q1 2 points (a 1, b 1), q2 2 points ; ex. 4 : 1 point par question ; ex. 5 : 1 point par question.
+% \opt marque discrètement une question facultative pour les élèves qui ont un aménagement (calculatrice, tiers-temps) :
+% ex. 1 q1 et q4, ex. 3 q1 b, ex. 4 q4, soit 4 points, à la place d'un tiers-temps (impossible sur une heure).
+% La marque n'est pas expliquée dans l'énoncé ; l'élève est prévenu à l'oral ; sa note est sur 16, multipliée par 1,25.
 \documentclass[12pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage[hmargin=1.6cm, vmargin=1.1cm]{geometry}
+\usepackage[hmargin=1.6cm, vmargin=1.1cm, includeheadfoot, headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage{tcolorbox}
 \usepackage{xcolor}
-\usepackage{multicol}
-\usepackage{makecell}
-\usepackage{tasks}
 \usepackage{tikz}
+\usepackage{pifont}
+\usepackage{currfile}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
 
 \tcbuselibrary{skins}
 
 \definecolor{bandeau}{HTML}{E8EEF7}
-\definecolor{titrebleu}{HTML}{1A4FA0}
 
 % Bandeau de titre pour chaque exercice
 \newtcbox{\exobox}{
@@ -31,66 +38,100 @@
   \noindent\exobox{Exercice #1 --- #2 \hfill (#3 points)}\par
   \vspace{0.4em}
 }
-% \exercice{numéro}{titre}{barème} : espace + bandeau
+% \exercice{numéro}{titre}{barème} : espace élastique + bandeau (répartit les exercices sur la page)
 \newcommand{\exercice}[3]{%
-  \vspace{0.35em plus 0.5fill}
+  \vspace{1em plus 1fill}
   \exotitre{#1}{#2}{#3}
 }
-% Exercice avec figure : bandeau et questions dans une minipage à gauche, figure à droite alignée en haut
-\newcommand{\exoespace}{\vspace{0.35em plus 0.5fill}}
 
-\pagestyle{empty}
-\setlist{topsep=2pt, itemsep=2pt, parsep=0pt}
+\input{def.tex}
+
+% En-tête et pied de page (même modèle que les fiches d'exercices de 1re ST2S)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\Niveau}
+\fancyhead[C]{Chapitres 3 et 4}
+\fancyhead[R]{\Document\ (\textbf{A}) -- 55 min}
+\fancyfoot[L]{A. Fernandez}
+\fancyfoot[R]{\thepage\ / \pageref{LastPage}}
+\setlist{topsep=4pt, itemsep=9pt, parsep=0pt}
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{0pt}
+
+% Question facultative pour un élève avec aménagement (marque dans la marge de droite)
+\newcommand{\opt}{\hfill{\small$\circ$}}
 
 \begin{document}
 
 \begin{center}
-  {\large\bfseries Contrôle --- Fonctions affines et suites}\\[0.4em]
-  {\itshape 1\textsuperscript{ère} ST2S \quad $\bullet$ \quad Durée~: 55 minutes \quad $\bullet$ \quad Calculatrice non autorisée \quad $\bullet$ \quad \textbf{Sujet A}}
+  {\large\bfseries Contrôle --- Fonctions affines et suites}
 \end{center}
 
 \vspace{0.3em}
-\noindent\textit{La qualité de la rédaction et la justification des réponses seront prises en compte dans la notation.}
+\noindent\textit{\underline{Calculatrice non autorisée.} La qualité de la rédaction et la justification des réponses seront prises en compte dans la notation. Détailler les calculs.}
 
 % ================= Automatismes =================
-\exercice{1}{Automatismes}{4}
-Les trois questions sont indépendantes. Détailler les calculs.
+% Page 1 : deux exercices seulement, questions plus espacées
+\begingroup
+\setlist{topsep=6pt, itemsep=14pt, parsep=0pt}
+\vspace{1.5em}
+\exotitre{1}{Automatismes}{4}
+Les questions sont indépendantes.
 \begin{enumerate}
-  \item Calculer $\sqrt{2} \times \sqrt{18}$.
-  \item Résoudre l'équation $(x + 3)(2x - 8) = 0$.
-  \item Un article coûte $200$~euros. Son prix augmente de $10\,\%$, puis il baisse de $10\,\%$. Calculer le prix final de l'article.
+  \item \textbf{Calculer} $\sqrt{2} \times \sqrt{18}$.\opt
+  \item \textbf{Résoudre} l'équation $(x + 3)(2x - 8) = 0$.
+  \item Un article coûte $200$~euros.
+  \begin{enumerate}[label=\alph*)]
+    \item Son prix augmente de $10\,\%$. \textbf{Calculer} le nouveau prix.
+    \item Ensuite, ce nouveau prix baisse de $10\,\%$. \textbf{Calculer} le prix final.
+  \end{enumerate}
+  \item \textbf{Factoriser} le plus possible $4x^2 + 12x$.\opt
 \end{enumerate}
 
 % ================= Fonctions affines =================
-\exercice{2}{Fonction affine}{6}
+\exercice{2}{Fonction affine}{5}
 Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = -2x + 8$.
 \begin{enumerate}
-  \item Donner le coefficient directeur et l'ordonnée à l'origine de la droite qui représente $f$.
-  \item Donner le sens de variation de $f$ sur $\mathbb{R}$. Justifier.
-  \item Calculer $f(3)$.
-  \item Déterminer, par le calcul, l'antécédent de $14$ par $f$.
-  \item Dresser le tableau de signes de $f(x)$ sur $\mathbb{R}$.
+  \item \textbf{Donner} le coefficient directeur de la droite qui représente $f$.
+  \item \textbf{Donner} l'ordonnée à l'origine de cette droite.
+  \item \textbf{Donner} le sens de variation de $f$ sur $\mathbb{R}$. Justifier avec la question 1.
+  \item \textbf{Déterminer}, par le calcul, l'antécédent de $14$ par $f$.
+  \item \textbf{Dresser} le tableau de signes de la fonction $f$ sur $\mathbb{R}$.
 \end{enumerate}
+\endgroup
 
-\exoespace
-\noindent\begin{minipage}[t]{0.56\linewidth}
-\vspace{0pt}
+\vspace{1em plus 1.5fill}
+\noindent\hfill\textbf{Tournez la page}\enspace{\Large\ding{228}}
+
+% ================= Droites =================
+\newpage
 \exotitre{3}{Droites}{4}
 \begin{enumerate}
-  \item On donne les points $A(1~;~1)$ et $B(3~;~5)$. Calculer le coefficient directeur de la droite $(AB)$, puis déterminer son équation réduite.
-  \item Lire graphiquement l'équation réduite de la droite $d$ représentée ci-contre.
+  \item On donne les points $A(1~;~1)$ et $B(3~;~5)$.
+  \begin{enumerate}[label=\alph*)]
+    \item \textbf{Calculer} le coefficient directeur de la droite $(AB)$.
+    \item \textbf{Déterminer} l'équation réduite de la droite $(AB)$.\opt
+  \end{enumerate}
+\end{enumerate}
+\noindent\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}
+\begin{enumerate}[start=2]
+  \item On a tracé ci-contre la droite $d$.
+  \begin{enumerate}[label=\alph*)]
+    \item \textbf{Lire} le coefficient directeur de $d$.
+    \item \textbf{Lire} l'ordonnée à l'origine de $d$.
+    \item \textbf{Donner} l'équation réduite de $d$.
+  \end{enumerate}
 \end{enumerate}
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.41\linewidth}
+\begin{minipage}[t]{0.42\linewidth}
 \vspace{0pt}
 \centering
-\begin{tikzpicture}[scale=0.5]
+\begin{tikzpicture}[x=0.62cm, y=0.62cm]
   \draw[gray!40, very thin, step=1] (-2,-2) grid (7,5);
-  \draw[->, thick] (-2,0) -- (7.4,0) node[below right] {\small $x$};
-  \draw[->, thick] (0,-2) -- (0,5.4) node[above left] {\small $y$};
+  \draw[->, thick] (-2,0) -- (7.5,0) node[below right] {\small $x$};
+  \draw[->, thick] (0,-2) -- (0,5.5) node[above left] {\small $y$};
   \foreach \x in {-2,-1,1,2,...,7} \node[below, font=\scriptsize] at (\x,0) {$\x$};
   \foreach \y in {-2,-1,1,2,...,5} \node[left, font=\scriptsize] at (0,\y) {$\y$};
   \node[below left, font=\scriptsize] at (0,0) {$0$};
@@ -100,28 +141,33 @@ Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = -2x + 8$.
 \end{minipage}
 
 % ================= Suites =================
-\exercice{4}{Une suite en contexte}{3}
-Un EHPAD accueille $60$ résidents en 2026. Chaque année, il accueille $4$ résidents de plus. On note $r_n$ le nombre de résidents en $2026 + n$. Ainsi $r_0 = 60$.
+\exercice{4}{Une suite en contexte}{4}
+Un EHPAD accueille $60$ résidents en 2026. Chaque année, il accueille $4$ résidents de plus.\\
+On note $r_n$ le nombre de résidents en $2026 + n$. Ainsi $r_0 = 60$.
 \begin{enumerate}
-  \item Calculer $r_1$ et $r_2$.
-  \item Compléter la relation de récurrence~: $r_{n+1} = r_n + \dots$
-  \item On admet que $r_n = 60 + 4n$. Calculer $r_{10}$, puis interpréter ce résultat.
+  \item \textbf{Calculer} $r_1$ et $r_2$.
+  \item \textbf{Exprimer} $r_{n+1}$ en fonction de $r_n$.
+  \item On admet que $r_n = 60 + 4n$. \textbf{Calculer} $r_{10}$.
+  \item \textbf{Interpréter} ce résultat par une phrase.\opt
 \end{enumerate}
 
-\exoespace
-\noindent\begin{minipage}[t]{0.56\linewidth}
+\vspace{1em plus 1fill}
+\noindent\begin{minipage}[t]{0.55\linewidth}
 \vspace{0pt}
-\exotitre{5}{Termes et nuage de points}{3}
+\exotitre{5}{Termes d'une suite}{3}
+\raggedright
 \begin{enumerate}
-  \item La suite $v$ est définie par $v_0 = 3$ et $v_{n+1} = 2 \times v_n - 1$. Calculer $v_1$, $v_2$ et $v_3$ en détaillant les calculs.
-  \item On a représenté ci-contre les premiers termes d'une suite $w$. Lire $w_0$ et $w_3$, puis conjecturer le sens de variation de la suite $w$.
+  \item La suite $v$ est définie par $v_0 = 3$ et\\ ${v_{n+1} = 2 \times v_n - 1}$.\\
+  \textbf{Calculer} $v_1$, $v_2$ et $v_3$.
+  \item On a représenté ci-contre les premiers termes d'une suite $w$. \textbf{Lire} $w_0$ et $w_3$.
+  \item \textbf{Donner} le sens de variation de la suite $w$, d'après le graphique.
 \end{enumerate}
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.41\linewidth}
+\begin{minipage}[t]{0.42\linewidth}
 \vspace{0pt}
 \centering
-\begin{tikzpicture}[x=0.75cm, y=0.29cm]
+\begin{tikzpicture}[x=0.85cm, y=0.4cm]
   \draw[gray!40, very thin, xstep=1, ystep=1] (0,0) grid (6,13);
   \draw[->, thick] (0,0) -- (6.5,0) node[below right] {\small $n$};
   \draw[->, thick] (0,0) -- (0,13.6);
@@ -132,4 +178,5 @@ Un EHPAD accueille $60$ résidents en 2026. Chaque année, il accueille $4$ rés
 \end{tikzpicture}
 \end{minipage}
 
+\vspace*{0pt plus 1fill}
 \end{document}

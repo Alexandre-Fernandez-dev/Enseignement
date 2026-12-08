@@ -1,42 +1,60 @@
 % Source : 2026-2027/Premières ST2S/Ch 4 - Généralités sur les suites/Contrôles/Sommatif/1ST2S_Ch4_Sommatif_SujetA.tex
 \begin{center}
-  {\large\bfseries Contrôle --- Fonctions affines et suites}\\[0.4em]
-  {\itshape 1\textsuperscript{ère} ST2S \quad $\bullet$ \quad Durée~: 55 minutes \quad $\bullet$ \quad Calculatrice non autorisée \quad $\bullet$ \quad \textbf{Sujet A}}
+  {\large\bfseries Contrôle --- Fonctions affines et suites}
 \end{center}
 
-\exercice{1}{Automatismes}{4}
-Les trois questions sont indépendantes. Détailler les calculs.
+\begingroup
+\setlist{topsep=6pt, itemsep=14pt, parsep=0pt}
+
+\exotitre{1}{Automatismes}{4}
+Les questions sont indépendantes.
 \begin{enumerate}
-  \item Calculer $\sqrt{2} \times \sqrt{18}$.
-  \item Résoudre l'équation $(x + 3)(2x - 8) = 0$.
-  \item Un article coûte $200$~euros. Son prix augmente de $10\,\%$, puis il baisse de $10\,\%$. Calculer le prix final de l'article.
+  \item \textbf{Calculer} $\sqrt{2} \times \sqrt{18}$.\opt
+  \item \textbf{Résoudre} l'équation $(x + 3)(2x - 8) = 0$.
+  \item Un article coûte $200$~euros.
+  \begin{enumerate}[label=\alph*)]
+    \item Son prix augmente de $10\,\%$. \textbf{Calculer} le nouveau prix.
+    \item Ensuite, ce nouveau prix baisse de $10\,\%$. \textbf{Calculer} le prix final.
+  \end{enumerate}
+  \item \textbf{Factoriser} le plus possible $4x^2 + 12x$.\opt
 \end{enumerate}
 
-\exercice{2}{Fonction affine}{6}
+\exercice{2}{Fonction affine}{5}
 Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = -2x + 8$.
 \begin{enumerate}
-  \item Donner le coefficient directeur et l'ordonnée à l'origine de la droite qui représente $f$.
-  \item Donner le sens de variation de $f$ sur $\mathbb{R}$. Justifier.
-  \item Calculer $f(3)$.
-  \item Déterminer, par le calcul, l'antécédent de $14$ par $f$.
-  \item Dresser le tableau de signes de $f(x)$ sur $\mathbb{R}$.
+  \item \textbf{Donner} le coefficient directeur de la droite qui représente $f$.
+  \item \textbf{Donner} l'ordonnée à l'origine de cette droite.
+  \item \textbf{Donner} le sens de variation de $f$ sur $\mathbb{R}$. Justifier avec la question 1.
+  \item \textbf{Déterminer}, par le calcul, l'antécédent de $14$ par $f$.
+  \item \textbf{Dresser} le tableau de signes de la fonction $f$ sur $\mathbb{R}$.
 \end{enumerate}
-
-\exoespace
+\endgroup
 
 \exotitre{3}{Droites}{4}
 \begin{enumerate}
-  \item On donne les points $A(1~;~1)$ et $B(3~;~5)$. Calculer le coefficient directeur de la droite $(AB)$, puis déterminer son équation réduite.
-  \item Lire graphiquement l'équation réduite de la droite $d$ représentée ci-contre.
+  \item On donne les points $A(1~;~1)$ et $B(3~;~5)$.
+  \begin{enumerate}[label=\alph*)]
+    \item \textbf{Calculer} le coefficient directeur de la droite $(AB)$.
+    \item \textbf{Déterminer} l'équation réduite de la droite $(AB)$.\opt
+  \end{enumerate}
+\end{enumerate}
+
+\begin{enumerate}[start=2]
+  \item On a tracé ci-contre la droite $d$.
+  \begin{enumerate}[label=\alph*)]
+    \item \textbf{Lire} le coefficient directeur de $d$.
+    \item \textbf{Lire} l'ordonnée à l'origine de $d$.
+    \item \textbf{Donner} l'équation réduite de $d$.
+  \end{enumerate}
 \end{enumerate}
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.41\linewidth}
+\begin{minipage}[t]{0.42\linewidth}
 
-\begin{tikzpicture}[scale=0.5]
+\begin{tikzpicture}[x=0.62cm, y=0.62cm]
 \draw[gray!40, very thin, step=1] (-2,-2) grid (7,5);
-\draw[->, thick] (-2,0) -- (7.4,0) node[below right] {\small $x$};
-\draw[->, thick] (0,-2) -- (0,5.4) node[above left] {\small $y$};
+\draw[->, thick] (-2,0) -- (7.5,0) node[below right] {\small $x$};
+\draw[->, thick] (0,-2) -- (0,5.5) node[above left] {\small $y$};
 \foreach \x in {-2,-1,1,2,...,7} \node[below, font=\scriptsize] at (\x,0) {$\x$};
 \foreach \y in {-2,-1,1,2,...,5} \node[left, font=\scriptsize] at (0,\y) {$\y$};
 \node[below left, font=\scriptsize] at (0,0) {$0$};
@@ -45,26 +63,29 @@ Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = -2x + 8$.
 \end{tikzpicture}
 \end{minipage}
 
-\exercice{4}{Une suite en contexte}{3}
-Un EHPAD accueille $60$ résidents en 2026. Chaque année, il accueille $4$ résidents de plus. On note $r_n$ le nombre de résidents en $2026 + n$. Ainsi $r_0 = 60$.
+\exercice{4}{Une suite en contexte}{4}
+Un EHPAD accueille $60$ résidents en 2026. Chaque année, il accueille $4$ résidents de plus.\\
+On note $r_n$ le nombre de résidents en $2026 + n$. Ainsi $r_0 = 60$.
 \begin{enumerate}
-  \item Calculer $r_1$ et $r_2$.
-  \item Compléter la relation de récurrence~: $r_{n+1} = r_n + \dots$
-  \item On admet que $r_n = 60 + 4n$. Calculer $r_{10}$, puis interpréter ce résultat.
+  \item \textbf{Calculer} $r_1$ et $r_2$.
+  \item \textbf{Exprimer} $r_{n+1}$ en fonction de $r_n$.
+  \item On admet que $r_n = 60 + 4n$. \textbf{Calculer} $r_{10}$.
+  \item \textbf{Interpréter} ce résultat par une phrase.\opt
 \end{enumerate}
 
-\exoespace
-
-\exotitre{5}{Termes et nuage de points}{3}
+\exotitre{5}{Termes d'une suite}{3}
+\raggedright
 \begin{enumerate}
-  \item La suite $v$ est définie par $v_0 = 3$ et $v_{n+1} = 2 \times v_n - 1$. Calculer $v_1$, $v_2$ et $v_3$ en détaillant les calculs.
-  \item On a représenté ci-contre les premiers termes d'une suite $w$. Lire $w_0$ et $w_3$, puis conjecturer le sens de variation de la suite $w$.
+  \item La suite $v$ est définie par $v_0 = 3$ et\\ ${v_{n+1} = 2 \times v_n - 1}$.\\
+  \textbf{Calculer} $v_1$, $v_2$ et $v_3$.
+  \item On a représenté ci-contre les premiers termes d'une suite $w$. \textbf{Lire} $w_0$ et $w_3$.
+  \item \textbf{Donner} le sens de variation de la suite $w$, d'après le graphique.
 \end{enumerate}
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.41\linewidth}
+\begin{minipage}[t]{0.42\linewidth}
 
-\begin{tikzpicture}[x=0.75cm, y=0.29cm]
+\begin{tikzpicture}[x=0.85cm, y=0.4cm]
 \draw[gray!40, very thin, xstep=1, ystep=1] (0,0) grid (6,13);
 \draw[->, thick] (0,0) -- (6.5,0) node[below right] {\small $n$};
 \draw[->, thick] (0,0) -- (0,13.6);
