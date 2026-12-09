@@ -3,6 +3,7 @@
 # PDF et des fichiers GeoGebra de 2026-2027/ (rclone sync, en arrière-plan) : fichiers ajoutés ou
 # modifiés envoyés, fichiers absents du dépôt supprimés du Drive. Seuls les *.pdf et les *.ggb sont
 # concernés ; rien d'autre n'est touché sur le Drive.
+# Le dossier eleves/ (documents sur les élèves, strictement locaux) est exclu.
 # Une seule synchronisation à la fois (verrou flock) : deux envois simultanés créaient des doublons
 # sur le Drive, que rclone refuse ensuite de mettre à jour.
 # Installation (une fois par ordinateur, depuis la racine du dépôt) :
@@ -16,6 +17,6 @@ command -v rclone >/dev/null 2>&1 || exit 0
 (
   flock 9
   rclone sync "$ROOT/$ANNEE" "Drive:Enseignement/$ANNEE/PDF Lycée" \
-    --include "*.pdf" --include "*.ggb" \
+    --filter "- /eleves/**" --filter "+ *.pdf" --filter "+ *.ggb" --filter "- **" \
     --log-file "$GITDIR/rclone-sync.log" --log-level NOTICE
 ) 9>"$GITDIR/rclone-sync.lock" >/dev/null 2>&1 &

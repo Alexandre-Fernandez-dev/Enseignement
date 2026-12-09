@@ -16,6 +16,7 @@ DST="$CLE/PDF Lycée"                                 # dossier de destination s
 PDF2IWB="$SCRIPTS/pdf2iwb.sh"                        # pdf2iwb.sh à côté de ce script
 # Les documents personnels (plans de classe, listes) vont dans $CLE/Documents,
 # hors de DST : le miroir n'y touche pas.
+# $SRC/eleves (documents sur les élèves, strictement locaux) n'est jamais copié sur la clé.
 # -----------------------------------------------------------------------
 
 DRY=""
@@ -29,7 +30,7 @@ fi
 git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1 \
   || { echo "$ROOT n'est pas un dépôt git : arrêt." >&2; exit 1; }
 # Garde-fou : une source vide ou mal configurée viderait la clé.
-if [[ ! -d "$SRC" ]] || [[ -z "$(find "$SRC" -type f -iname '*.pdf' -print -quit)" ]]; then
+if [[ ! -d "$SRC" ]] || [[ -z "$(find "$SRC" -path "$SRC/eleves" -prune -o -type f -iname '*.pdf' -print -quit)" ]]; then
   echo "Aucun PDF trouvé dans $SRC : arrêt pour ne pas vider la clé." >&2
   exit 1
 fi
@@ -46,7 +47,7 @@ rsync -rt --modify-window=2 $DRY --itemize-changes \
   --delete --delete-excluded \
   --filter='P *.iwb' --filter='P *.IWB' --filter='P *.enb' --filter='P *.ENB' \
   --filter='P *_[Aa]nnote.pdf' --filter='P *_[Aa]nnote.PDF' \
-  --include='*/' --include='*.pdf' --include='*.PDF' --exclude='*' \
+  --exclude='/eleves/' --include='*/' --include='*.pdf' --include='*.PDF' --exclude='*' \
   --prune-empty-dirs \
   "$SRC/" "$DST/" || { echo "Échec de rsync : arrêt." >&2; exit 1; }
 
@@ -77,7 +78,7 @@ while IFS= read -r -d '' src; do
   else
     echo "ÉCHEC : $rel" >&2; n_err=$((n_err+1))
   fi
-done < <(find "$SRC" -type f -iname '*.pdf' -print0)
+done < <(find "$SRC" -path "$SRC/eleves" -prune -o -type f -iname '*.pdf' -print0)
 
 echo "== Suppression des .iwb orphelins =="
 n_del=0

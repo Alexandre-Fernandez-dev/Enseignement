@@ -122,7 +122,8 @@ def alleger(texte: str, figures: bool) -> str:
 
 def a_inclure(chemin: Path, avec_ap: bool) -> bool:
     parties = chemin.relative_to(SOURCE).parts
-    if "Textes" in parties or ".build" in parties or chemin.name == "def.tex":
+    if ("Textes" in parties or ".build" in parties or "eleves" in parties
+            or chemin.name == "def.tex"):
         return False
     if not avec_ap and "AP" in parties:
         return False
@@ -148,7 +149,7 @@ def main() -> None:
         nb += 1
     for md in sorted(SOURCE.rglob("*.md")):
         rel = md.relative_to(SOURCE)
-        if "Textes" in rel.parts or not (md.name.endswith("_Sequence.md")
+        if "Textes" in rel.parts or "eleves" in rel.parts or not (md.name.endswith("_Sequence.md")
                                           or md.name == "progression.md"):
             continue
         sortie = CIBLE / rel

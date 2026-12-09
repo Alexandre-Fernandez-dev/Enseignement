@@ -1,3 +1,7 @@
+# Documents sur les élèves, pour Claude Code seulement : strictement locaux
+# (exclus aussi du Drive, de la clé et des Textes du Projet).
+/2026-2027/eleves/
+
 **/build
 .build/
 ## Core latex/pdflatex auxiliary files:

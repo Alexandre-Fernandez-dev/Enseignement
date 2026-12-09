@@ -15,6 +15,7 @@ Auteur : Alexandre Fernandez (pied de page : « A. Fernandez »).
 
 - `2026-2027/` : année en cours, au Lycée Louise Michel.
 - `2024-2025/` : archive d'un autre établissement (Lycée Lucie Aubrac), **à ne jamais modifier**. On peut y reprendre des contenus, mais en adaptant l'en-tête et les conventions à l'année en cours (le `\Structure` n'est pas le même).
+- `2026-2027/eleves/` : documents sur les élèves, déposés pour que Claude y ait accès. **Strictement local** : ignoré par git, exclu du Drive (hook), de la clé (`sync-cle.sh`) et des Textes du Projet. N'en reprendre le contenu dans aucun fichier versionné ni sur le Drive (déroulés compris).
 - Les images d'un chapitre sont dans `Images/` (via `\graphicspath{ {../Images/} }` ou `{../../Images/}`, selon la profondeur).
 
 ## Progression annuelle (par niveau)
@@ -124,7 +125,7 @@ Le dépôt GitHub contient tout le contexte (documents, PDF, scripts, CLAUDE.md,
 2. Logiciels : TeX Live (XeLaTeX, `latexmk`), `rclone`, `python3`, et les dépendances de la clé USB listées plus haut.
 3. `rclone config` : recréer le remote `Drive:` (type drive, compte Google du Drive), utilisé par le hook.
 4. Clé du compte de service : console.cloud.google.com, projet du compte de service > Clés > Ajouter une clé > JSON, ranger le fichier dans `~/.config/lycee/compte-service.json` (`chmod 600`), puis `python3 scripts/progressions.py verifier`. Les partages du Drive restent valables ; la variable de l'environnement cloud aussi.
-Ne restent que sur l'ancienne machine : le travail non committé ou non poussé, la mémoire locale de Claude Code et l'historique des conversations locales (les sessions cloud restent sur claude.ai).
+Ne restent que sur l'ancienne machine : le travail non committé ou non poussé, le dossier `2026-2027/eleves/` (à recopier à la main), la mémoire locale de Claude Code et l'historique des conversations locales (les sessions cloud restent sur claude.ai).
 
 ## Consignes générales
 
