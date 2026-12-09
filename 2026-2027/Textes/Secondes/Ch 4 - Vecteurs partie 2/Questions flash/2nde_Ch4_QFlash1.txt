@@ -1,0 +1,14 @@
+% Source : 2026-2027/Secondes/Ch 4 - Vecteurs partie 2/Questions flash/2nde_Ch4_QFlash1.tex
+\fontsize{25}{34}\selectfont
+
+\begin{prop}{1. Calcul numérique}
+\qr{Écrire $\sqrt{28} + \sqrt{63}$\\ sous la forme $a\sqrt{b}$.}{1.3em}{$\sqrt{4 \times 7} + \sqrt{9 \times 7}$\\ $= 2\sqrt7 + 3\sqrt7 = 5\sqrt7$}
+\end{prop}
+
+\begin{prop}{2. Calcul littéral}
+\qr{Isoler $y$ dans l'égalité\\ $2x - y = 5$.}{2.4em}{$-y = 5 - 2x$\\ donc $y = 2x - 5$.}
+\end{prop}
+
+\begin{prop}{3. Vecteurs}
+\qr{Compléter :\\ $\overrightarrow{AB} + \overrightarrow{B\ldots} = \overrightarrow{AC}$\par$\overrightarrow{MN} - \overrightarrow{PN} = \ldots$}{3.6em}{$\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}$\par$\overrightarrow{MN} + \overrightarrow{NP} = \overrightarrow{MP}$\\ (relation de Chasles)}
+\end{prop}

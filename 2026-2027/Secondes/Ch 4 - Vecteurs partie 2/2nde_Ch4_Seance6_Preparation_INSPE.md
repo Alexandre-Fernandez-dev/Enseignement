@@ -75,17 +75,24 @@ Deux cours ont été annulés : le vendredi 04/12 (professeur malade) et le lund
 - Feuille d'exercices du chapitre : ex. 9 (construction dans un repère, puis calculs), ex. 10 (point défini par une somme, règle du parallélogramme), ex. 11 (relation de Chasles en coordonnées, forces en physique ; à la q2 a, seulement les coordonnées de $\vec F$ : la norme est vue le 17/12).
 - Cours, section 5 (version élève à compléter, version prof projetée).
 - Corrigé des exercices, projeté au fur et à mesure (pages des ex. 9, 10 et 11).
-- Questions flash de la période (MathALÉA).
+- Questions flash : une diapositive, trois questions (`Questions flash/2nde_Ch4_QFlash1.pdf`, version prof avec les réponses ; `_ELEVE` sans les réponses, à projeter).
 
 **Déroulement de la séance**
 | Phases | Durée | Modalité |
 |---|---|---|
-| Phase 1 : questions flash (activités mentales) | 8 min | individuel, correction orale collective |
+| Phase 1 : questions flash (activités mentales), détail ci-dessous | 8 min | individuel (3 min, réponses dans le cahier), puis correction orale collective (5 min : un élève explique chaque réponse) |
 | Phase 2 : activité (ex. 9 q1). Tracer $\vec u(3~;~1)$ à partir de $O$, puis $\vec v(1~;~-2)$ au bout du premier ; en déduire $\vec u + \vec v$, lire ses coordonnées, conjecturer une règle | 10 min | individuel puis binômes ; mise en commun orale de la conjecture |
 | Phase 3 : institutionnalisation (cours, section 5). Propriété : coordonnées de $\vec u + \vec v$ et de $\vec u - \vec v$ ; lien avec la relation de Chasles | 8 min | collectif, dialogué ; les élèves complètent le cours |
 | Phase 4 : entraînement différencié. Ex. 9 q2-q3 pour tous, puis ex. 10 (point $M$ tel que $\overrightarrow{AM} = \vec u + \vec v$ ; point $Q$ tel que $\overrightarrow{MQ} = \overrightarrow{MN} + \overrightarrow{MP}$), ex. 11 pour les plus rapides | 20 min | individuel ; aide ciblée du professeur ; corrigé projeté question par question |
 | Phase 5 : bilan. Correction de l'ex. 10 q2 : $MNQP$ est un parallélogramme, d'où la règle du parallélogramme (somme de deux vecteurs de même origine) ; relation de Chasles en coordonnées | 7 min | collectif |
 | Phase 6 : clôture. Ce qu'il faut savoir faire pour le devoir commun de l'après-midi | 2 min | collectif |
+
+**Phase 1 : les questions flash et leur rôle.** Rituel de chaque séance : trois questions (un calcul numérique, un calcul littéral, une autre), à faire en une minute chacune ; les thèmes changent toutes les deux semaines. Le 14/12 commence une nouvelle période (« isoler une variable » en calcul littéral). Les trois questions sont choisies pour préparer la séance et le devoir commun de l'après-midi :
+1. **Calcul numérique, racines carrées** : écrire $\sqrt{28} + \sqrt{63}$ sous la forme $a\sqrt b$ (réponse : $2\sqrt7 + 3\sqrt7 = 5\sqrt7$). Automatisme de l'exercice 1 du devoir commun de l'après-midi (avec d'autres nombres) ; réactive la période « racines carrées » et prépare les normes du 17/12.
+2. **Calcul littéral, isoler une variable** (thème de la période) : isoler $y$ dans $2x - y = 5$ (réponse : $-y = 5 - 2x$, donc $y = 2x - 5$). C'est le geste qui permet de trouver les coordonnées d'un point défini par une égalité de vecteurs (ex. 10, quatrième sommet d'un parallélogramme), avec le piège du signe moins.
+3. **Vecteurs, relation de Chasles** (chapitre 1) : compléter $\overrightarrow{AB} + \overrightarrow{B\ldots} = \overrightarrow{AC}$ et $\overrightarrow{MN} - \overrightarrow{PN} = \ldots$ (réponses : $\overrightarrow{BC}$ ; $\overrightarrow{MN} + \overrightarrow{NP} = \overrightarrow{MP}$). La correction réactive la relation de Chasles, sur laquelle s'appuie le lien fait en phase 3 entre la somme en coordonnées et la relation de Chasles ; elle est aussi au devoir commun de l'après-midi. La correction se termine par : « aujourd'hui, on va voir ce que donne la somme avec des coordonnées ».
+
+Les autres thèmes de la période (diagrammes, trigonométrie) commencent le jeudi 17/12.
 
 Si le temps manque : en phase 4, l'ex. 10 q2 est traité directement au bilan ; l'ex. 11 reste à faire à la maison. Ne jamais supprimer l'institutionnalisation ni le bilan.
 

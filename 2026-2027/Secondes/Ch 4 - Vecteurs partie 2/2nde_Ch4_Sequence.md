@@ -123,7 +123,7 @@ Hors séances du chapitre : l'AP de la semaine, prévue en révisions pour les v
 ### Séance 4 — Somme de vecteurs (lundi 14/12, visite INSPÉ ; devoir commun l'après-midi, sur une séance à part)
 Préparation détaillée : `2nde_Ch4_Seance6_Preparation_INSPE.md` (séance 6 au départ, puis 5 et 3 ; séance 4 depuis la révision du 07/12 (2) ; contenu inchangé).
 - **Prérequis** : coordonnées d'un vecteur (séance 1), de $\overrightarrow{AB}$ et parallélogramme (séance 2, jeudi 10/12). La séance n'utilise ni la distance ni le milieu.
-- **Questions flash** (8 min).
+- **Questions flash** (8 min) : `Questions flash/2nde_Ch4_QFlash1.tex`. $\sqrt{28} + \sqrt{63} = 5\sqrt7$ (automatisme du devoir commun, autres nombres) ; isoler $y$ dans $2x - y = 5$ (thème de la période) ; relation de Chasles ($\overrightarrow{AB} + \overrightarrow{B\ldots} = \overrightarrow{AC}$, $\overrightarrow{MN} - \overrightarrow{PN}$). Choisies pour préparer la séance et le devoir commun (justification dans la préparation INSPÉ, phase 1).
 - **Activité** (10 min) : ex. 9 q1, construire $\vec u + \vec v$ bout à bout dans le repère, lire ses coordonnées, conjecturer la règle.
 - **Cours** (8 min) : 5. Coordonnées de $\vec u + \vec v$ et de $\vec u - \vec v$, lien avec la relation de Chasles.
 - **Exercices différenciés** (20 min) : ex. 9 q2-q3 pour tous, ex. 10 ensuite, ex. 11 pour les plus rapides. Corrigé projeté au fur et à mesure. **À l'ex. 11 q2 a, ne pas demander la norme de $\vec F$** (vue le 17/12) : seulement ses coordonnées (noté aussi dans le classeur du Drive).
