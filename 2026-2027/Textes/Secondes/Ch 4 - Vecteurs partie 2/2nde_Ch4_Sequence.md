@@ -24,7 +24,7 @@ Ce chapitre prolonge le chapitre 1 (vecteurs sans repère). Au chapitre 1, la tr
 | Progression du chapitre | `2nde_Ch4_Progression.tex` |
 | Activité 1 (carte au trésor) et corrigé | `Activités/Activité 1/2nde_Ch4_Act1.tex`, `2nde_Ch4_Act1_Corrige.tex` |
 | Cours (prof et élève) | à faire : `Cours/2nde_Ch4_Cours.tex` |
-| Fiche d'exercices et corrigé | `Exercices/2nde_Ch4_Exos.tex` (rédigée le 01/12 ; exercices Sésamath utilisés : `Exercices/2nde_Ch4_Exos_Sources.md`) ; corrigé prof : `Exercices/Corrigés/2nde_Ch4_Exos_Corrige.tex` (rédigé le 01/12) |
+| Fiche d'exercices et corrigé | `Exercices/2nde_Ch4_Exos.tex` (rédigée le 01/12 ; exercices Sésamath utilisés : `Exercices/2nde_Ch4_Exos_Sources.md`) ; corrigé prof : `Exercices/Corrigés/2nde_Ch4_Exos_Corrige.tex` (rédigé le 01/12 ; depuis le 09/12, un exercice par page, énoncé rappelé en haut : la page N est l'exercice N) |
 | Activité 2 (synthèse) | supprimée faute de temps (révision du 19/11) ; l'ancienne activité « géométrie dans le plan » (exercice 1) peut servir de révision pour le devoir commun |
 | Contrôle formatif A/B | à faire : `Contrôles/Form 1/`, sur le modèle de l'ancienne interrogation (lecture puis calcul de coordonnées) |
 | Fiche calcul 8 : révisions du devoir commun (AP du jeudi 10/12) | `../Fiches calcul/Fiche calcul 8/2nde_FicheCalcul8.tex` |
@@ -95,7 +95,7 @@ Depuis les révisions du 07/12, l'ordre des séances n'est plus celui du cours :
 Vendredi 04/12 et lundi 07/12 : **pas de cours** (professeur malade le 04/12, absent le matin du 07/12 : ni le cours ni les séances en demi-groupe, qui le suivent le matin, n'ont eu lieu). La séance 2 passe au jeudi 10/12 ; les devoirs donnés le 03/12 restent dus. La séance différenciée du 07/12 (fiche calcul 7) passe au lundi 14/12.
 
 ### Séance 2 — Coordonnées de $\overrightarrow{AB}$ (jeudi 10/12, au lieu du vendredi 04/12)
-- **Questions flash** (prévues au Drive pour le 04/12) : ordre de grandeur ; identités remarquables (développer $(a - b)^2$, prépare la distance) ; exploiter une courbe (lire les coordonnées d'un point). Pendant les questions flash : passer dans les rangs regarder les cahiers et agrafer les cours.
+- **Questions flash** (MathALÉA, lien dans la case D16 de la progression, préparées le 09/12) : ordre de grandeur d'un produit ; identités remarquables (développer $(a - b)^2$, prépare la distance) ; exploiter une courbe (résoudre graphiquement une inéquation). Pendant les questions flash : passer dans les rangs regarder les cahiers et agrafer les cours.
 - **Vérifier le cours noté** ; correction de l'exemple du 2.1 et retour sur l'activité.
 - **Correction** : ex. 1 (5 min, corrigé projeté).
 - **Cours** : coordonnées de $\overrightarrow{AB}$, égalité de vecteurs, parallélogramme et quatrième sommet. C'est le prérequis du milieu (séance 3, le lendemain), de la somme (séance 4), de la séance différenciée du 14/12 (coordonnées de $\overrightarrow{BC}$ à l'ex. 1, $\overrightarrow{RI} = \overrightarrow{NE}$ à l'ex. 3) et de l'exercice 7 adapté du devoir commun.
@@ -123,7 +123,7 @@ Hors séances du chapitre : l'AP de la semaine, prévue en révisions pour les v
 ### Séance 4 — Somme de vecteurs (lundi 14/12, visite INSPÉ ; devoir commun l'après-midi, sur une séance à part)
 Préparation détaillée : `2nde_Ch4_Seance6_Preparation_INSPE.md` (séance 6 au départ, puis 5 et 3 ; séance 4 depuis la révision du 07/12 (2) ; contenu inchangé).
 - **Prérequis** : coordonnées d'un vecteur (séance 1), de $\overrightarrow{AB}$ et parallélogramme (séance 2, jeudi 10/12). La séance n'utilise ni la distance ni le milieu.
-- **Questions flash** (8 min) : `Questions flash/2nde_Ch4_QFlash1.tex`. $\sqrt{28} + \sqrt{63} = 5\sqrt7$ (automatisme du devoir commun, autres nombres) ; isoler $x_D$ dans $x_C - x_D = 3$ (thème de la période ; calcul du quatrième sommet d'un parallélogramme) ; relation de Chasles ($\overrightarrow{AB} + \overrightarrow{B\ldots} = \overrightarrow{AC}$, $\overrightarrow{MN} - \overrightarrow{PN}$). Choisies pour préparer la séance et le devoir commun (justification dans la préparation INSPÉ, phase 1).
+- **Questions flash** (8 min) : `Questions flash/2nde_Ch4_QFlash1.tex`. $\sqrt{28} + \sqrt{63} = 5\sqrt7$ (automatisme du devoir commun, autres nombres) ; isoler $x_D$ dans $x_C - x_D = 3$ (thème de la période ; calcul du quatrième sommet d'un parallélogramme) ; relation de Chasles ($\overrightarrow{AB} + \ldots = \overrightarrow{AC}$, $\overrightarrow{MN} - \overrightarrow{PN}$). Choisies pour préparer la séance et le devoir commun (justification dans la préparation INSPÉ, phase 1).
 - **Activité** (10 min) : ex. 9 q1, construire $\vec u + \vec v$ bout à bout dans le repère, lire ses coordonnées, conjecturer la règle.
 - **Cours** (8 min) : 5. Coordonnées de $\vec u + \vec v$ et de $\vec u - \vec v$, lien avec la relation de Chasles.
 - **Exercices différenciés** (20 min) : ex. 9 q2-q3 pour tous, ex. 10 ensuite, ex. 11 pour les plus rapides. Corrigé projeté au fur et à mesure. **À l'ex. 11 q2 a, ne pas demander la norme de $\vec F$** (vue le 17/12) : seulement ses coordonnées (noté aussi dans le classeur du Drive).

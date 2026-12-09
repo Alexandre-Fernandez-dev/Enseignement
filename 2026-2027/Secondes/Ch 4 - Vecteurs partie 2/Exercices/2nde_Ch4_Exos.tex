@@ -4,6 +4,7 @@
 % (plan initial : 2nde_Ch4_Exos_Plan.md). La nature d'un triangle et l'introduction du milieu sont
 % aussi travaillées en séance différenciée (Fiche calcul 7, lundi 07/12) : on n'y reprend pas ses points.
 % Imprimée en recto verso : viser 4 pages.
+% Chaque énoncé est balisé (%<*exN> … %</exN>) : le corrigé (Corrigés/) le rappelle avec \CatchFileBetweenTags.
 \documentclass[a4paper,11pt]{article}
 
 % ---------- Préambule (repris de 2nde_Ch3_Exos.tex) ----------
@@ -94,6 +95,7 @@ Dans tous les exercices, le plan est muni d'un repère orthonormé $(O~;~\vec\im
 
 % Sésamath 40, 41 et 44 p. 162 (figure refaite). Séance 1 déjà chargée (activité + cours) : exercice court, en devoir.
 \begin{exercice}{1}
+%<*ex1>
 \cote{0.5}{%
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item Lire les coordonnées des vecteurs $\vec u$, $\vec v$ et $\vec w$.
@@ -113,10 +115,12 @@ Dans tous les exercices, le plan est muni d'un repère orthonormé $(O~;~\vec\im
   \foreach \P/\x/\y/\pos in {A/2/2/above right, B/4/-1/below right, C/-3/2/above left}
     { \fill (\x,\y) circle (2.5pt); \node[\pos, outer sep=2pt] at (\x,\y) {$\P$}; }
 \end{tikzpicture}}
+%</ex1>
 \end{exercice}
 
 % Sésamath 45 et 46 p. 162
 \begin{exercice}{2}
+%<*ex2>
 \cote{0.6}{%
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On considère les points $\pt{A}{3}{-2}$, $\pt{B}{-1}{2}$ et $\pt{C}{2}{3}$.
@@ -127,10 +131,12 @@ Dans tous les exercices, le plan est muni d'un repère orthonormé $(O~;~\vec\im
   \item On considère les points $\pt{A}{1}{2}$, $\pt{B}{-2}{5}$ et $\pt{C}{-3}{-3}$.
   Calculer les coordonnées des vecteurs $\V{AB}$, $\V{CA}$ et $\V{BC}$.
 \end{enumerate}}{\repere{0.55}{-2}{4}{-3}{4}}
+%</ex2>
 \end{exercice}
 
 % Sésamath 48, 49 et 51 p. 162
 \begin{exercice}{3}
+%<*ex3>
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On considère les points $\pt{A}{3}{5}$, $\pt{B}{2}{-1}$, $\pt{C}{-2}{-4}$ et $\pt{D}{-1}{2}$.
   Calculer les coordonnées des vecteurs $\V{AB}$ et $\V{DC}$. Que peut-on dire du quadrilatère $ABCD$~? Justifier.
@@ -140,10 +146,12 @@ Dans tous les exercices, le plan est muni d'un repère orthonormé $(O~;~\vec\im
   Le quadrilatère $MPNR$ est-il un parallélogramme~? Justifier.
 \end{enumerate}
 \textbf{Attention à l'ordre des sommets~:} $ABCD$ se lit en suivant son contour, $A$, $B$, $C$ puis $D$.
+%</ex3>
 \end{exercice}
 
 % Sésamath 108 et 111 p. 166 (méthode 5 p. 158)
 \begin{exercice}{4}
+%<*ex4>
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On considère le point $\pt{A}{5}{2}$ et le vecteur $\vec u\col{-2}{3}$.
   Calculer les coordonnées du point $B$ tel que $\V{AB} = \vec u$.
@@ -154,6 +162,7 @@ Dans tous les exercices, le plan est muni d'un repère orthonormé $(O~;~\vec\im
     \task On note $(x~;~y)$ les coordonnées de $H$. Traduire $\V{EF} = \V{HG}$ par deux équations, puis calculer les coordonnées de $H$.
   \end{tasks}}{\repere{0.55}{-4}{7}{-2}{5}}
 \end{enumerate}
+%</ex4>
 \end{exercice}
 
 % =====================================================
@@ -161,6 +170,7 @@ Dans tous les exercices, le plan est muni d'un repère orthonormé $(O~;~\vec\im
 
 % Sésamath 71, 72 et 73 p. 164 (73 d : valeurs changées, le manuel donne √241/6 ; ici AB = 5/2)
 \begin{exercice}{5}
+%<*ex5>
 Donner les résultats sous la forme $a\sqrt b$, avec $b$ entier le plus petit possible, quand c'est possible.
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item Calculer la norme des vecteurs suivants.
@@ -177,15 +187,18 @@ Donner les résultats sous la forme $a\sqrt b$, avec $b$ entier le plus petit po
     \task (pour aller plus loin) $A\left(\frac12~;~1\right)$ et $\pt{B}{2}{3}$
   \end{tasks}
 \end{enumerate}
+%</ex5>
 \end{exercice}
 
 % Sésamath 75 p. 164 (le triangle isocèle du 76 est déjà travaillé en séance différenciée)
 \begin{exercice}{6}
+%<*ex6>
 On considère les points $\pt{F}{7}{-1}$, $\pt{I}{5}{-4}$ et $\pt{L}{-4}{2}$.
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item Calculer les longueurs $FI$, $FL$ et $IL$.
   \item Justifier que le triangle $FIL$ est rectangle en $I$.
 \end{enumerate}
+%</ex6>
 \end{exercice}
 
 % =====================================================
@@ -193,6 +206,7 @@ On considère les points $\pt{F}{7}{-1}$, $\pt{I}{5}{-4}$ et $\pt{L}{-4}{2}$.
 
 % Sésamath 42 p. 162 (q1, en entrée du cours sur le milieu), 63 p. 163, 113 et 114 p. 166
 \begin{exercice}{7}
+%<*ex7>
 \cote{0.56}{%
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On considère le point $\pt{A}{-3}{4}$ et le vecteur $\vec u\col{4}{-3}$.
@@ -206,10 +220,12 @@ On considère les points $\pt{F}{7}{-1}$, $\pt{I}{5}{-4}$ et $\pt{L}{-4}{2}$.
   \item On considère les points $\pt{A}{3}{-2}$ et $\pt{M}{0}{3}$. Déterminer les coordonnées du point $B$ tel que $M$ soit le milieu du segment $[AB]$.
   \item On considère les points $\pt{H}{1}{1}$ et $\pt{U}{4}{-1}$. Déterminer les coordonnées du point $M$, symétrique de $H$ par rapport à $U$.
 \end{enumerate}
+%</ex7>
 \end{exercice}
 
 % Sésamath 69 p. 164 et 112 p. 166
 \begin{exercice}{8}
+%<*ex8>
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On considère les points $\pt{A}{-2}{5}$, $\pt{B}{-1}{1}$, $\pt{C}{3}{0}$ et $\pt{D}{2}{4}$.
   \begin{tasks}(1)
@@ -223,6 +239,7 @@ On considère les points $\pt{F}{7}{-1}$, $\pt{I}{5}{-4}$ et $\pt{L}{-4}{2}$.
     \emph{Rappel~: un parallélogramme qui a deux côtés consécutifs de même longueur est un losange.}
   \end{tasks}
 \end{enumerate}
+%</ex8>
 \end{exercice}
 
 % =====================================================
@@ -230,6 +247,7 @@ On considère les points $\pt{F}{7}{-1}$, $\pt{I}{5}{-4}$ et $\pt{L}{-4}{2}$.
 
 % Sésamath 53 (figure remplacée par des coordonnées), 56 (sans u - v ni -2w) et 59 p. 163 (première égalité)
 \begin{exercice}{9}
+%<*ex9>
 \cote{0.6}{%
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On considère les vecteurs $\vec u\col{3}{1}$ et $\vec v\col{1}{-2}$.
@@ -245,10 +263,12 @@ On considère les points $\pt{F}{7}{-1}$, $\pt{I}{5}{-4}$ et $\pt{L}{-4}{2}$.
   \item Les vecteurs $\vec u$ et $\vec v$ ont pour coordonnées respectives $\col{2}{-3}$ et $\col{-1}{5}$.
   Calculer les coordonnées du vecteur $\vec w$ tel que $\vec u + \vec w = \vec v$.
 \end{enumerate}
+%</ex9>
 \end{exercice}
 
 % Méthode 5 b) p. 158, et règle du parallélogramme (d'après 118 p. 166, sans le produit)
 \begin{exercice}{10}
+%<*ex10>
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On considère le point $\pt{A}{1}{2}$ et les vecteurs $\vec u\col{3}{-1}$ et $\vec v\col{-1}{4}$.
   Calculer les coordonnées du point $M$ tel que $\V{AM} = \vec u + \vec v$.
@@ -258,11 +278,13 @@ On considère les points $\pt{F}{7}{-1}$, $\pt{I}{5}{-4}$ et $\pt{L}{-4}{2}$.
     \task Calculer les coordonnées des vecteurs $\V{MN}$ et $\V{PQ}$. Que peut-on dire du quadrilatère $MNQP$~?
   \end{tasks}
 \end{enumerate}
+%</ex10>
 \end{exercice}
 
 % Sésamath 55 p. 163 (Chasles en coordonnées, points refaits) et 150 p. 170 « Vers STI2D » (forces, valeurs refaites).
 % Entraînement supplémentaire : pas forcément traité en classe.
 \begin{exercice}{11}
+%<*ex11>
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On considère les points $\pt{A}{1}{2}$, $\pt{B}{4}{3}$, $\pt{C}{2}{-1}$ et $\pt{D}{-2}{1}$.
   \begin{tasks}(1)
@@ -275,6 +297,7 @@ On considère les points $\pt{F}{7}{-1}$, $\pt{I}{5}{-4}$ et $\pt{L}{-4}{2}$.
     \task Quelle force $\vec F_3$ faut-il ajouter pour que l'objet reste immobile, c'est-à-dire pour que $\vec F_1 + \vec F_2 + \vec F_3 = \vec 0$~?
   \end{tasks}
 \end{enumerate}
+%</ex11>
 \end{exercice}
 
 % =====================================================
@@ -283,6 +306,7 @@ On considère les points $\pt{F}{7}{-1}$, $\pt{I}{5}{-4}$ et $\pt{L}{-4}{2}$.
 
 % D'après Sésamath 54 p. 163 : construction de k u, puis lecture et calcul (vecteurs plus petits que dans le manuel, pour un quadrillage à carreaux de 4,5 mm)
 \begin{exercice}{12}
+%<*ex12>
 \cote{0.5}{%
 On considère les vecteurs $\vec u\col{-2}{4}$ et $\vec v\col{2}{-2}$.
   \begin{tasks}(1)
@@ -290,10 +314,12 @@ On considère les vecteurs $\vec u\col{-2}{4}$ et $\vec v\col{2}{-2}$.
     \task Construire les vecteurs $2\vec u$, $-3\vec v$, $\frac12\vec u$ et $\frac32\vec v$.
     \task Lire leurs coordonnées, puis les vérifier par le calcul.
   \end{tasks}}{\quadrillage{0.45}{18}{10}}
+%</ex12>
 \end{exercice}
 
 % Sésamath 57, 58, 60 p. 163 et 115 p. 166 (le 117 a été retiré)
 \begin{exercice}{13}
+%<*ex13>
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On considère le vecteur $\vec u\col{-2}{5}$. Calculer les coordonnées des vecteurs suivants.
   \begin{tasks}(3)
@@ -310,6 +336,7 @@ On considère les vecteurs $\vec u\col{-2}{4}$ et $\vec v\col{2}{-2}$.
   \end{tasks}
   \item On considère les points $\pt{A}{3}{-4}$ et $\pt{B}{-1}{2}$. Quelles sont les coordonnées du point $C$ tel que $\V{AC} = -2\V{AB}$~?
 \end{enumerate}
+%</ex13>
 \end{exercice}
 
 % =====================================================
@@ -317,6 +344,7 @@ On considère les vecteurs $\vec u\col{-2}{4}$ et $\vec v\col{2}{-2}$.
 
 % Sésamath 124 p. 167 (sans la translation), avec le milieu des diagonales
 \begin{exercice}{14}
+%<*ex14>
 \cote{0.64}{%
 On considère les points $\pt{A}{4}{5}$, $\pt{B}{-3}{4}$ et $\pt{C}{1}{1}$.
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -328,6 +356,7 @@ On considère les points $\pt{A}{4}{5}$, $\pt{B}{-3}{4}$ et $\pt{C}{1}{1}$.
   \emph{Rappel~: un parallélogramme qui a un angle droit et deux côtés consécutifs de même longueur est un carré.}
   \item Calculer les coordonnées du point $R$, symétrique de $A$ par rapport à $C$.
 \end{enumerate}}{\repere{0.42}{-4}{5}{-4}{9}}
+%</ex14>
 \end{exercice}
 
 \end{document}

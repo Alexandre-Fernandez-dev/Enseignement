@@ -57,6 +57,7 @@
 
 \partie{Coordonnées d'un vecteur}
 
+\enonce{1}
 \begin{exercice}{1}
 \cote{0.52}{
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -85,6 +86,7 @@
 \end{tikzpicture}}
 \end{exercice}
 
+\enonce{2}
 \begin{exercice}{2}
 \cote{0.6}{
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -102,6 +104,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{3}
 \begin{exercice}{3}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On calcule les deux vecteurs~:
@@ -116,6 +119,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{4}
 \begin{exercice}{4}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On note $B(x~;~y)$. L'égalité $\V{AB} = \vec u$ donne~:
@@ -136,6 +140,7 @@
 \pagebreak
 \partie{Norme d'un vecteur, distance entre deux points}
 
+\enonce{5}
 \begin{exercice}{5}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On applique $\|\vec u\| = \sqrt{x^2 + y^2}$~:
@@ -151,6 +156,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{6}
 \begin{exercice}{6}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On calcule les vecteurs, puis les longueurs~:
@@ -166,6 +172,7 @@
 \pagebreak
 \partie{Milieu d'un segment}
 
+\enonce{7}
 \begin{exercice}{7}
 \cote{0.58}{
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -192,6 +199,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{8}
 \begin{exercice}{8}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item \begin{enumerate}[label=\alph*.]
@@ -218,6 +226,7 @@
 \pagebreak
 \partie{Somme de vecteurs}
 
+\enonce{9}
 \begin{exercice}{9}
 \cote{0.58}{
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -238,6 +247,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{10}
 \begin{exercice}{10}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On calcule d'abord la somme~:
@@ -260,6 +270,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{11}
 \begin{exercice}{11}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item \begin{enumerate}[label=\alph*.]
@@ -284,6 +295,7 @@
 \pagebreak
 \partie{Produit d'un vecteur par un réel}
 
+\enonce{12}
 \begin{exercice}{12}
 \cote{0.44}{
 On multiplie chaque coordonnée par le réel~:
@@ -302,6 +314,7 @@ $k\vec u$ a la même direction que $\vec u$~; le même sens si $k > 0$, le sens 
 \end{tikzpicture}}
 \end{exercice}
 
+\enonce{13}
 \begin{exercice}{13}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On multiplie chaque coordonnée de $\vec u\col{-2}{5}$~:
@@ -323,6 +336,11 @@ $k\vec u$ a la même direction que $\vec u$~; le même sens si $k > 0$, le sens 
 \pagebreak
 \partie{Synthèse}
 
+\linespread{1.15}\selectfont
+\setlist{itemsep=5pt, topsep=4pt}
+\renewcommand{\cl}[1]{\par$\displaystyle #1$\par}
+
+\enonce{14}
 \begin{exercice}{14}
 \cote{0.6}{
 \begin{enumerate}[label=\arabic*., leftmargin=*]

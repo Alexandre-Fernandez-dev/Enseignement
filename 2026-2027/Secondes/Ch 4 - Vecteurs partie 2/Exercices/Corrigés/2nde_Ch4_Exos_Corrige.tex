@@ -1,5 +1,7 @@
 %LTeX: language=fr-FR
 % Corrigé (version prof) de la feuille d'exercices du Ch4 : ../2nde_Ch4_Exos.tex.
+% Un exercice par page, énoncé rappelé en haut : il est lu dans la feuille (balises %<*exN> … %</exN>),
+% donc une modification de l'énoncé dans la feuille passe aussi dans le corrigé.
 % Feuille d'exercices du Ch4 (vecteurs dans un repère), d'après le manuel Sésamath 2nde, ch. 6
 % (numéros en commentaire avant chaque exercice). Répartition par séance : 2nde_Ch4_Sequence.md
 % (plan initial : 2nde_Ch4_Exos_Plan.md). La nature d'un triangle et l'introduction du milieu sont
@@ -20,6 +22,7 @@
 \usepackage{currfile}
 \usepackage{fancyhdr}
 \usepackage{lastpage}
+\usepackage{catchfilebetweentags}
 \settasks{label=\alph*., after-item-skip=10pt, before-skip=6pt, after-skip=6pt}
 \setlength{\parindent}{0pt}
 \setlist{itemsep=12pt, topsep=8pt}
@@ -30,7 +33,7 @@
 % Environnement "exercice" : \begin{exercice}{<numéro>} ... \end{exercice}
 % Exercice dans un cadre titré, comme les dossiers des fiches d'AP (gris clair, impression en noir et blanc).
 % L'espace avant le cadre s'allonge quand la page a de la place ; à l'intérieur du cadre, rien ne s'allonge.
-\newtcolorbox{exobox}[1]{enhanced, unbreakable, before upper=\raggedright, colback=white, colframe=gray!45, boxrule=0.5pt, arc=1mm, left=2mm, right=2mm, top=3mm, bottom=3mm, title={Exercice #1}, fonttitle=\bfseries, coltitle=black, colbacktitle=gray!12, toptitle=0.8mm, bottomtitle=0.8mm, before skip=0pt, after skip=0pt}
+\newtcolorbox{exobox}[1]{enhanced, unbreakable, before upper=\raggedright, colback=white, colframe=gray!45, boxrule=0.5pt, arc=1mm, left=2mm, right=2mm, top=3mm, bottom=3mm, title={Exercice #1 -- corrigé}, fonttitle=\bfseries, coltitle=black, colbacktitle=gray!12, toptitle=0.8mm, bottomtitle=0.8mm, before skip=0pt, after skip=0pt}
 \newenvironment{exercice}[1]{%
   \par\ifapressection\vspace{6pt}\global\apressectionfalse\else\vspace{10pt plus 18pt}\fi
   \begin{exobox}{#1}%
@@ -77,6 +80,22 @@
 
 
 % ---------- Corrigé ----------
+% Une page par exercice : nouvelle page avant chaque partie (sauf la première) et avant chaque exercice
+% qui ne suit pas un titre de partie.
+\let\partieFeuille\partie
+\renewcommand{\partie}[1]{\ifpremieresection\else\clearpage\fi\partieFeuille{#1}}
+% Énoncé rappelé : \enonce{N} lit l'exercice N dans la feuille, sans l'interligne ni les espacements du corrigé.
+% Les repères et quadrillages vierges de la feuille n'y sont pas dessinés (la figure complétée est dans le corrigé).
+\newtcolorbox{enoncebox}[1]{enhanced, unbreakable, colback=gray!6, colframe=gray!45, boxrule=0.4pt, arc=1mm, left=2mm, right=2mm, top=1mm, bottom=1mm, title={Exercice #1 -- énoncé}, fonttitle=\bfseries\small, coltitle=black, colbacktitle=gray!18, toptitle=0.6mm, bottomtitle=0.6mm, before skip=0pt, after skip=0pt, before upper={\renewcommand{\repere}[5]{}\renewcommand{\quadrillage}[3]{}\let\cote\coteEnonce\let\coteq\coteEnonce\raggedright\linespread{1}\small\selectfont\setlist{itemsep=2pt, topsep=2pt}\settasks{after-item-skip=1pt, before-skip=1pt, after-skip=1pt}}}
+% Dans l'énoncé rappelé, \cote met le texte en pleine largeur quand la figure est vide (repère vierge)
+\newcommand{\coteEnonce}[3]{\setbox0=\hbox{#3}\ifdim\wd0=0pt\relax #2\par\else
+  \begin{minipage}[t]{#1\linewidth}#2\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr0.98\linewidth-#1\linewidth\relax}\vspace{-0.8em}\centering#3\end{minipage}\par\fi}
+% Lecture avec \endlinechar=13 : les fins de ligne du source redeviennent des espaces
+\newtoks\enonceTok
+\newcommand{\enonce}[1]{\par\ifapressection\vspace{6pt}\else\clearpage\fi
+  \CatchFileBetweenTags\enonceTok{../2nde_Ch4_Exos.tex}{ex#1}[\endlinechar=13 ]%
+  \begin{enoncebox}{#1}\the\enonceTok\end{enoncebox}\par}
 % Aéré pour être projeté : interligne plus grand, fractions en grand, pas de contrainte de pages
 \linespread{1.3}
 \colorlet{surlignage}{gray!25}
@@ -123,6 +142,7 @@
 
 \partie{Coordonnées d'un vecteur}
 
+\enonce{1}
 \begin{exercice}{1}
 \cote{0.52}{%
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -151,6 +171,7 @@
 \end{tikzpicture}}
 \end{exercice}
 
+\enonce{2}
 \begin{exercice}{2}
 \cote{0.6}{%
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -168,6 +189,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{3}
 \begin{exercice}{3}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On calcule les deux vecteurs~:
@@ -182,6 +204,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{4}
 \begin{exercice}{4}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On note $B(x~;~y)$. L'égalité $\V{AB} = \vec u$ donne~:
@@ -202,6 +225,7 @@
 \pagebreak
 \partie{Norme d'un vecteur, distance entre deux points}
 
+\enonce{5}
 \begin{exercice}{5}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On applique $\|\vec u\| = \sqrt{x^2 + y^2}$~:
@@ -217,6 +241,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{6}
 \begin{exercice}{6}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On calcule les vecteurs, puis les longueurs~:
@@ -232,6 +257,7 @@
 \pagebreak
 \partie{Milieu d'un segment}
 
+\enonce{7}
 \begin{exercice}{7}
 \cote{0.58}{%
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -258,6 +284,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{8}
 \begin{exercice}{8}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item \begin{enumerate}[label=\alph*.]
@@ -284,6 +311,7 @@
 \pagebreak
 \partie{Somme de vecteurs}
 
+\enonce{9}
 \begin{exercice}{9}
 \cote{0.58}{%
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -304,6 +332,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{10}
 \begin{exercice}{10}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On calcule d'abord la somme~:
@@ -326,6 +355,7 @@
 \end{enumerate}
 \end{exercice}
 
+\enonce{11}
 \begin{exercice}{11}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item \begin{enumerate}[label=\alph*.]
@@ -350,6 +380,7 @@
 \pagebreak
 \partie{Produit d'un vecteur par un réel}
 
+\enonce{12}
 \begin{exercice}{12}
 \cote{0.44}{%
 On multiplie chaque coordonnée par le réel~:
@@ -368,6 +399,7 @@ $k\vec u$ a la même direction que $\vec u$~; le même sens si $k > 0$, le sens 
 \end{tikzpicture}}
 \end{exercice}
 
+\enonce{13}
 \begin{exercice}{13}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On multiplie chaque coordonnée de $\vec u\col{-2}{5}$~:
@@ -388,7 +420,13 @@ $k\vec u$ a la même direction que $\vec u$~; le même sens si $k > 0$, le sens 
 
 \pagebreak
 \partie{Synthèse}
+% Exercice 14 resserré (interligne, espaces entre questions et autour des calculs) pour que l'énoncé
+% et le corrigé tiennent sur une page
+\linespread{1.15}\selectfont
+\setlist{itemsep=5pt, topsep=4pt}
+\renewcommand{\cl}[1]{\par\vspace{1pt}\hspace*{1.5em}$\displaystyle #1$\par\vspace{1pt}}
 
+\enonce{14}
 \begin{exercice}{14}
 \cote{0.6}{%
 \begin{enumerate}[label=\arabic*., leftmargin=*]
