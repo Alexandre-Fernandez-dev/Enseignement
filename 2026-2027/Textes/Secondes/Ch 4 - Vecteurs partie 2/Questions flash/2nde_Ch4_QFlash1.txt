@@ -6,7 +6,7 @@
 \end{prop}
 
 \begin{prop}{2. Calcul littéral}
-\qr{Isoler $y$ dans l'égalité\\ $2x - y = 5$.}{2.4em}{$-y = 5 - 2x$\\ donc $y = 2x - 5$.}
+\qr{Isoler $x_D$ dans l'égalité\\ $x_C - x_D = 3$.}{2.4em}{$-x_D = 3 - x_C$\\ donc $x_D = x_C - 3$.}
 \end{prop}
 
 \begin{prop}{3. Vecteurs}
