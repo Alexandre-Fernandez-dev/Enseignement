@@ -336,8 +336,8 @@ $k\vec u$ a la même direction que $\vec u$~; le même sens si $k > 0$, le sens 
 \pagebreak
 \partie{Synthèse}
 
-\linespread{1.15}\selectfont
-\setlist{itemsep=5pt, topsep=4pt}
+\linespread{1.05}\selectfont
+\setlist{itemsep=3pt, topsep=2pt}
 \renewcommand{\cl}[1]{\par$\displaystyle #1$\par}
 
 \enonce{14}

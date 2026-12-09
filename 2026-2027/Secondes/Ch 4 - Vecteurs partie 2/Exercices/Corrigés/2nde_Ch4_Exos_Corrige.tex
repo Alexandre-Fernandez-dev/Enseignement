@@ -86,7 +86,7 @@
 \renewcommand{\partie}[1]{\ifpremieresection\else\clearpage\fi\partieFeuille{#1}}
 % Énoncé rappelé : \enonce{N} lit l'exercice N dans la feuille, sans l'interligne ni les espacements du corrigé.
 % Les repères et quadrillages vierges de la feuille n'y sont pas dessinés (la figure complétée est dans le corrigé).
-\newtcolorbox{enoncebox}[1]{enhanced, unbreakable, colback=gray!6, colframe=gray!45, boxrule=0.4pt, arc=1mm, left=2mm, right=2mm, top=1mm, bottom=1mm, title={Exercice #1 -- énoncé}, fonttitle=\bfseries\small, coltitle=black, colbacktitle=gray!18, toptitle=0.6mm, bottomtitle=0.6mm, before skip=0pt, after skip=0pt, before upper={\renewcommand{\repere}[5]{}\renewcommand{\quadrillage}[3]{}\let\cote\coteEnonce\let\coteq\coteEnonce\raggedright\linespread{1}\small\selectfont\setlist{itemsep=2pt, topsep=2pt}\settasks{after-item-skip=1pt, before-skip=1pt, after-skip=1pt}}}
+\newtcolorbox{enoncebox}[1]{enhanced, unbreakable, colback=gray!6, colframe=gray!45, boxrule=0.4pt, arc=1mm, left=2mm, right=2mm, top=1mm, bottom=1mm, title={Exercice #1 -- énoncé}, fonttitle=\bfseries, coltitle=black, colbacktitle=gray!18, toptitle=0.6mm, bottomtitle=0.6mm, before skip=0pt, after skip=0pt, before upper={\renewcommand{\repere}[5]{}\renewcommand{\quadrillage}[3]{}\let\cote\coteEnonce\let\coteq\coteEnonce\raggedright\linespread{1}\selectfont\setlist{itemsep=2pt, topsep=2pt}\settasks{after-item-skip=1pt, before-skip=1pt, after-skip=1pt}}}
 % Dans l'énoncé rappelé, \cote met le texte en pleine largeur quand la figure est vide (repère vierge)
 \newcommand{\coteEnonce}[3]{\setbox0=\hbox{#3}\ifdim\wd0=0pt\relax #2\par\else
   \begin{minipage}[t]{#1\linewidth}#2\end{minipage}\hfill
@@ -422,8 +422,8 @@ $k\vec u$ a la même direction que $\vec u$~; le même sens si $k > 0$, le sens 
 \partie{Synthèse}
 % Exercice 14 resserré (interligne, espaces entre questions et autour des calculs) pour que l'énoncé
 % et le corrigé tiennent sur une page
-\linespread{1.15}\selectfont
-\setlist{itemsep=5pt, topsep=4pt}
+\linespread{1.05}\selectfont
+\setlist{itemsep=3pt, topsep=2pt}
 \renewcommand{\cl}[1]{\par\vspace{1pt}\hspace*{1.5em}$\displaystyle #1$\par\vspace{1pt}}
 
 \enonce{14}
