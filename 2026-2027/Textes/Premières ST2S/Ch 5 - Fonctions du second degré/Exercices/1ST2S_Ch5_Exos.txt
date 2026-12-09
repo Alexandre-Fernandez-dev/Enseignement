@@ -27,6 +27,7 @@
 \partie{Forme factorisée : racines et signe}
 
 \begin{exercice}{1}
+
 Donner les racines de chaque fonction, c'est-à-dire les solutions de l'équation $f(x) = 0$.
 \begin{tasks}(2)
   \task $f(x) = -3(x - 1)(x + 2)$
@@ -34,9 +35,11 @@ Donner les racines de chaque fonction, c'est-à-dire les solutions de l'équatio
   \task $h(x) = 5x(x - 3)$
   \task $k(t) = -(t + 1)(t - 7)$
 \end{tasks}
+
 \end{exercice}
 
 \begin{exercice}{2}
+
 \cote{0.5}{
 La courbe ci-contre représente une fonction $f$ de la forme $f(x) = a(x - x_1)(x - x_2)$, avec $x_1 < x_2$.
 \begin{enumerate}[label=\arabic*.]
@@ -51,9 +54,11 @@ La courbe ci-contre représente une fonction $f$ de la forme $f(x) = a(x - x_1)(
 \draw[thick, domain=-1.4:3.4, samples=60] plot (\x,{-2*(\x+1)*(\x-3)});
 \node[right, font=\small] at (2.9,3) {$\mathcal{C}_f$};
 \end{tikzpicture}}
+
 \end{exercice}
 
 \begin{exercice}{3}
+
 \begin{enumerate}[label=\arabic*.]
   \item Dresser le tableau de signes de $g(x) = 2(x + 1)(x + 4)$ sur $\mathbb{R}$.
   \item Soit $h(x) = -3(x - 1)(x - 3)$.
@@ -62,9 +67,11 @@ La courbe ci-contre représente une fonction $f$ de la forme $f(x) = a(x - x_1)(
     \item En déduire les solutions de l'inéquation $h(x) < 0$ (entraînement).
   \end{enumerate}
 \end{enumerate}
+
 \end{exercice}
 
 \begin{exercice}{4 (pour aller plus loin)}
+
 \begin{enumerate}[label=\arabic*.]
   \item Donner une expression d'une fonction $B$ du second degré qui a le tableau de signes suivant.
 
@@ -76,11 +83,13 @@ La courbe ci-contre représente une fonction $f$ de la forme $f(x) = a(x - x_1)(
   \end{tabular}
   \item On suppose de plus que $B(0) = 10$. Donner l'expression de $B(x)$.
 \end{enumerate}
+
 \end{exercice}
 
 \partie{La parabole : allure, axe de symétrie, sommet, variations}
 
 \begin{exercice}{5}
+
 Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = 2(x + 1)(x - 3)$.
 \begin{enumerate}[label=\arabic*.]
   \item Déterminer les racines de $f$.
@@ -89,9 +98,11 @@ Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = 2(x + 1)(x - 3)$.
   \item Que vaut cet extremum~?
   \item Dresser le tableau de variations de $f$.
 \end{enumerate}
+
 \end{exercice}
 
 \begin{exercice}{6}
+
 Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = -(x + 1)(x - 5)$.
 \begin{enumerate}[label=\arabic*.]
   \item Déterminer les racines de $f$, puis les coordonnées du sommet de sa courbe. S'agit-il d'un minimum ou d'un maximum~?
@@ -119,14 +130,17 @@ Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = -(x + 1)(x - 5)$.
 \partie{Forme développée}
 
 \begin{exercice}{7}
+
 \begin{enumerate}[label=\arabic*.]
   \item Développer et réduire $f(x) = 3(x - 2)(x + 5)$, puis donner les coefficients $a$, $b$ et $c$.
   \item Montrer que, pour tout réel $t$, $2t^2 - 4t - 6 = 2(t + 1)(t - 3)$.
   \item Développer et réduire $g(x) = -0{,}5(x + 2)(x - 6)$ (entraînement).
 \end{enumerate}
+
 \end{exercice}
 
 \begin{exercice}{8}
+
 \begin{enumerate}[label=\arabic*.]
   \item Soit $f(x) = x^2 - 6x + 5$.
   \begin{enumerate}[label=\alph*.]
@@ -137,18 +151,22 @@ Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = -(x + 1)(x - 5)$.
   \end{enumerate}
   \item Même étude pour $g(x) = -2x^2 + 8x + 1$ (entraînement).
 \end{enumerate}
+
 \end{exercice}
 
 \begin{exercice}{9}
+
 Dresser le tableau de variations de chaque fonction, définie sur $\mathbb{R}$. Préciser les coordonnées du sommet de la parabole.
 \begin{tasks}(3)
   \task $f(x) = -2x^2 + 1$
   \task $g(x) = 3x^2 + 2$
   \task $h(x) = 5 - 4x^2$
 \end{tasks}
+
 \end{exercice}
 
 \begin{exercice}{10}
+
 \cote{0.58}{
 La courbe ci-contre représente une fonction $f$ de la forme $f(x) = ax^2 + c$.
 \begin{enumerate}[label=\arabic*.]
@@ -162,9 +180,11 @@ La courbe ci-contre représente une fonction $f$ de la forme $f(x) = ax^2 + c$.
 \draw[thick, domain=-2.45:2.45, samples=50] plot (\x,{2*\x*\x-4});
 \node[right, font=\small] at (1.2,-2) {$\mathcal{C}_f$};
 \end{tikzpicture}}
+
 \end{exercice}
 
 \begin{exercice}{11}
+
 \cote{0.42}{
 Associer chaque fonction à sa courbe :
 \[ f_1(x) = x^2 + 1, \qquad f_2(x) = \frac{x^2}{9}, \]
@@ -182,28 +202,34 @@ Justifier. On pourra calculer l'image de $0$, puis celle de $3$.}{
 \node[above, font=\small] at (5.5,4) {$\mathcal{C}_C$};
 \node[right, font=\small] at (4.47,-6) {$\mathcal{C}_D$};
 \end{tikzpicture}}
+
 \end{exercice}
 
 \partie{Factoriser une forme développée}
 
 \begin{exercice}{12}
+
 Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^2 + 2x - 3$.
 \begin{enumerate}[label=\arabic*.]
   \item Parmi les nombres $1$, $2$ et $-3$, lesquels sont des racines de $f$~? Justifier par un calcul.
   \item En déduire une forme factorisée de $f(x)$, puis la vérifier en développant.
   \item Dresser le tableau de signes de $f(x)$ sur $\mathbb{R}$.
 \end{enumerate}
+
 \end{exercice}
 
 \begin{exercice}{13 (entraînement)}
+
 Soit $f(x) = 2x^2 + 6x - 20$.
 \begin{enumerate}[label=\arabic*.]
   \item Calculer $f(-5)$, $f(-1)$, $f(1)$ et $f(2)$.
   \item En déduire une forme factorisée de $f(x)$. Vérifier en développant.
 \end{enumerate}
+
 \end{exercice}
 
 \begin{exercice}{14}
+
 \cote{0.6}{
 Soit $f(x) = -4x^2 + 36$. Sa courbe est donnée ci-contre.
 \begin{enumerate}[label=\arabic*.]
@@ -217,9 +243,11 @@ Soit $f(x) = -4x^2 + 36$. Sa courbe est donnée ci-contre.
 \axes{-4}{4.4}{-8}{42}{-3,-2,2,3}{20,36}
 \draw[thick, domain=-3.3:3.3, samples=50] plot (\x,{-4*\x*\x+36});
 \end{tikzpicture}}
+
 \end{exercice}
 
 \begin{exercice}{15}
+
 Factoriser chaque expression, puis vérifier en développant.
 \begin{tasks}(2)
   \task $f(x) = x^2 + 2x - 8$, sachant que $2$ est une racine
@@ -227,9 +255,11 @@ Factoriser chaque expression, puis vérifier en développant.
   \task $h(x) = x^2 - 6x$
   \task $k(x) = -3x^2 + 12x$
 \end{tasks}
+
 \end{exercice}
 
 \begin{exercice}{16}
+
 Soit $f(x) = 4x^2 + 8x - 60$.
 \begin{enumerate}[label=\arabic*.]
   \item Montrer que $3$ est une racine de $f$.
@@ -237,20 +267,24 @@ Soit $f(x) = 4x^2 + 8x - 60$.
   \item En déduire une forme factorisée de $f(x)$.
   \item Dresser le tableau de signes de $f(x)$, puis résoudre l'inéquation $f(x) \leqslant 0$.
 \end{enumerate}
+
 \end{exercice}
 
 \begin{exercice}{17 (entraînement)}
+
 Soit $f(t) = 2t^2 - 16t + 24$.
 \begin{enumerate}[label=\arabic*.]
   \item Vérifier que $2$ est une racine de $f$.
   \item On admet que la droite d'équation $t = 4$ est l'axe de symétrie de la courbe de $f$. En déduire la deuxième racine de $f$.
   \item En déduire une forme factorisée de $f(t)$.
 \end{enumerate}
+
 \end{exercice}
 
 \partie{Problèmes}
 
 \begin{exercice}{18}
+
 Un centre de vaccination est ouvert de 8 h à 21 h. Le nombre de personnes présentes dans le centre à l'heure $t$ est modélisé par
 \[ C(t) = -8t^2 + 232t - 1\,232, \qquad t \in [8~;~21]. \]
 \begin{enumerate}[label=\arabic*.]
@@ -259,9 +293,11 @@ Un centre de vaccination est ouvert de 8 h à 21 h. Le nombre de personnes prés
   \item En déduire l'heure à laquelle l'affluence est maximale.
   \item Combien de personnes sont alors présentes dans le centre~?
 \end{enumerate}
+
 \end{exercice}
 
 \begin{exercice}{19}
+
 Un joueur renvoie une balle de tennis. La hauteur de la balle, en mètres, en fonction de la distance horizontale $x$ au joueur, en mètres, est modélisée par la fonction $f$ définie sur $[0~;~11]$ par
 \[ f(x) = -0{,}05x^2 + 0{,}4x + 1{,}65. \]
 \cote{0.4}{
@@ -288,4 +324,5 @@ Un joueur renvoie une balle de tennis. La hauteur de la balle, en mètres, en fo
     \item En utilisant la symétrie de la courbe, résoudre l'équation $f(x) = 1{,}65$. Interpréter le résultat.
   \end{enumerate}
 \end{enumerate}
+
 \end{exercice}

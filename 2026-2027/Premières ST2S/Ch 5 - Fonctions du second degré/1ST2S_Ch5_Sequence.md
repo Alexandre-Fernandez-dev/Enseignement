@@ -123,7 +123,7 @@ Exercices et questions « entraînement », prévus ni en classe ni en devoir (�
 
 ## À faire (décidé le 02/12, à préparer plus tard)
 
-- [x] **Corrigé de la fiche d'exercices** (`Exercices/Corrigés/1ST2S_Ch5_Exos_Corrige.tex`, fait le 02/12, 10 pages, une partie par page) : mettre en ligne le corrigé des ex. 6, 7, 8 et 12 q1 pendant les vacances de Noël, puis celui des ex. 14, 18 et 19 après le vendredi 08/01 (pas de correction en classe).
+- [x] **Corrigé de la fiche d'exercices** (`Exercices/Corrigés/1ST2S_Ch5_Exos_Corrige.tex`, fait le 02/12 ; au format des corrigés de Seconde depuis le 09/12 : un exercice par page, énoncé rappelé en haut et lu dans la feuille grâce aux balises `%<*exN>`, 19 pages, la page N est l'exercice N) : mettre en ligne le corrigé des ex. 6, 7, 8 et 12 q1 pendant les vacances de Noël, puis celui des ex. 14, 18 et 19 après le vendredi 08/01 (pas de correction en classe).
 - [ ] **Formatif A/B (15 min, vendredi 18/12, 1re heure)** dans `Contrôles/Form 1/` : partie 1 du cours (la partie 2 n'est vue qu'après le formatif). Proposition : racines et tableau de signes d'une forme factorisée ; retrouver $a$ sur une courbe.
 - [ ] **Sommatif court A/B (35 min, jeudi 14/01)** dans `Contrôles/Sommatif/`, précédé de 15 min de retour sur les devoirs. Proposition : trois ou quatre exercices courts, sans calcul long : racines et signe d'une forme factorisée ; axe, sommet et variations ; axe d'une forme développée en résolvant $f(x) = c$ ; factoriser connaissant deux racines.
 

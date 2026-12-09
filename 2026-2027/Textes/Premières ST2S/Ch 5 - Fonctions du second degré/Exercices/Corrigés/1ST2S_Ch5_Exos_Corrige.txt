@@ -32,6 +32,7 @@
 
 \partie{Forme factorisée : racines et signe}
 
+\enonce{1}
 \begin{exercice}{1}
 \begin{tasks}(2)
   \task $f(x) = -3(x - 1)(x + 2)$ : racines $\res{1}$ et $\res{-2}$.
@@ -42,6 +43,7 @@
 Pour $x + 2 = x - (-2)$ : la racine est $-2$, et non $2$.
 \end{exercice}
 
+\enonce{2}
 \begin{exercice}{2}
 \cote{0.55}{
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -63,6 +65,7 @@ Pour $x + 2 = x - (-2)$ : la racine est $-2$, et non $2$.
 \end{tikzpicture}}
 \end{exercice}
 
+\enonce{3}
 \begin{exercice}{3}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item Racines de $g$ : $-4$ et $-1$. Une ligne par facteur :
@@ -92,6 +95,7 @@ Pour $x + 2 = x - (-2)$ : la racine est $-2$, et non $2$.
 \end{enumerate}
 \end{exercice}
 
+\enonce[4 (pour aller plus loin)]{4}
 \begin{exercice}{4 (pour aller plus loin)}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item Les racines sont $-5$ et $2$ : $B(x) = a\,(x + 5)(x - 2)$. $B(x)$ est négatif à l'extérieur des racines, donc $a < 0$. Par exemple : $\res{B(x) = -(x + 5)(x - 2)}$.
@@ -100,9 +104,9 @@ Pour $x + 2 = x - (-2)$ : la racine est $-2$, et non $2$.
 \end{enumerate}
 \end{exercice}
 
-\pagebreak
 \partie{La parabole : allure, axe de symétrie, sommet, variations}
 
+\enonce{5}
 \begin{exercice}{5}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item Racines : $\res{-1}$ et $\res{3}$.
@@ -119,6 +123,7 @@ Pour $x + 2 = x - (-2)$ : la racine est $-2$, et non $2$.
 \end{enumerate}
 \end{exercice}
 
+\enonce{6}
 \begin{exercice}{6}
 \cote{0.55}{
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -150,9 +155,9 @@ Pour $x + 2 = x - (-2)$ : la racine est $-2$, et non $2$.
 \end{tikzpicture}}
 \end{exercice}
 
-\pagebreak
 \partie{Forme développée}
 
+\enonce{7}
 \begin{exercice}{7}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On développe le produit des parenthèses, puis on multiplie par $3$ :
@@ -165,6 +170,7 @@ Pour $x + 2 = x - (-2)$ : la racine est $-2$, et non $2$.
 \end{enumerate}
 \end{exercice}
 
+\enonce{8}
 \begin{exercice}{8}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item \begin{enumerate}[label=\alph*.]
@@ -192,6 +198,7 @@ Pour $x + 2 = x - (-2)$ : la racine est $-2$, et non $2$.
 \end{enumerate}
 \end{exercice}
 
+\enonce{9}
 \begin{exercice}{9}
 Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S(0~;~c)$.
 
@@ -214,6 +221,7 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
 \end{tabular}
 \end{exercice}
 
+\enonce{10}
 \begin{exercice}{10}
 \cote{0.58}{
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -234,6 +242,7 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
 \end{tikzpicture}}
 \end{exercice}
 
+\enonce{11}
 \begin{exercice}{11}
 \cote{0.55}{
 \begin{itemize}[leftmargin=*, label=--]
@@ -259,9 +268,9 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
 \end{tikzpicture}}
 \end{exercice}
 
-\pagebreak
 \partie{Factoriser une forme développée}
 
+\enonce{12}
 \begin{exercice}{12}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On calcule les images :
@@ -280,6 +289,7 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
 \end{enumerate}
 \end{exercice}
 
+\enonce[13 (entraînement)]{13}
 \begin{exercice}{13 (entraînement)}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On calcule les quatre images~:
@@ -290,6 +300,7 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
 \end{enumerate}
 \end{exercice}
 
+\enonce{14}
 \begin{exercice}{14}
 \cote{0.58}{
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -318,6 +329,7 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
 \end{tikzpicture}}
 \end{exercice}
 
+\enonce{15}
 \begin{exercice}{15}
 \begin{tasks}(2)
   \task $f(x) = (x - 2)(x - k)$, de terme constant $(-2) \times (-k) = 2k$. $2k = -8$, donc $k = -4$ : $\res{f(x) = (x - 2)(x + 4)}$.
@@ -333,6 +345,7 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
 \end{tasks}
 \end{exercice}
 
+\enonce{16}
 \begin{exercice}{16}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item $f(3) = 4 \times 9 + 8 \times 3 - 60 = 36 + 24 - 60 = \res{0}$ : $3$ est une racine de $f$.
@@ -349,6 +362,7 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
 \end{enumerate}
 \end{exercice}
 
+\enonce[17 (entraînement)]{17}
 \begin{exercice}{17 (entraînement)}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item $f(2) = 2 \times 4 - 16 \times 2 + 24 = 8 - 32 + 24 = \res{0}$.
@@ -357,9 +371,9 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
 \end{enumerate}
 \end{exercice}
 
-\pagebreak
 \partie{Problèmes}
 
+\enonce{18}
 \begin{exercice}{18}
 \begin{enumerate}[label=\arabic*., leftmargin=*]
   \item On remplace $t$ par $11$~:
@@ -376,6 +390,7 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
 \end{enumerate}
 \end{exercice}
 
+\enonce{19}
 \begin{exercice}{19}
 \cote{0.5}{
 \begin{enumerate}[label=\arabic*., leftmargin=*]
@@ -384,7 +399,7 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
     \item Le point le plus haut a pour abscisse $4$ : $\res{4 \text{ m}}$.
   \end{enumerate}
 \end{enumerate}}{
-\begin{tikzpicture}[x=0.6cm, y=1.1cm, >={Latex[length=1.5mm]}]
+\begin{tikzpicture}[x=0.6cm, y=0.95cm, >={Latex[length=1.5mm]}]
 \draw[gray!45, very thin, xstep=1, ystep=0.5] (0,0) grid (12,3);
 \axes{0}{12.4}{0}{3.4}{1,2,3,4,5,6,7,8,9,10,11}{1,2,3}
 \draw[thick, domain=0:11, samples=60] plot (\x,{-0.05*\x*\x+0.4*\x+1.65});
@@ -395,12 +410,8 @@ Pour $ax^2 + c$, l'axe de symétrie est l'axe des ordonnées et le sommet est $S
 \end{tikzpicture}}
 \begin{enumerate}[label=\arabic*., leftmargin=*, start=2]
   \item \begin{enumerate}[label=\alph*.]
-    \item On remplace $x$ par $11$~:
-    \cl{f(11) = -0{,}05 \times 121 + 0{,}4 \times 11 + 1{,}65 = -6{,}05 + 4{,}4 + 1{,}65 = \res{0}}
-    On retrouve que la balle touche le sol à $11$ m.
-    \item On remplace $x$ par $-3$~:
-    \cl{f(-3) = -0{,}05 \times 9 + 0{,}4 \times (-3) + 1{,}65 = -0{,}45 - 1{,}2 + 1{,}65 = 0}
-    Donc $-3$ est une racine de $f$.
+    \item $f(11) = -0{,}05 \times 121 + 0{,}4 \times 11 + 1{,}65 = -6{,}05 + 4{,}4 + 1{,}65 = \res{0}$ : on retrouve que la balle touche le sol à $11$ m.
+    \item $f(-3) = -0{,}05 \times 9 + 0{,}4 \times (-3) + 1{,}65 = -0{,}45 - 1{,}2 + 1{,}65 = 0$, donc $-3$ est une racine de $f$.
     \item Deux racines $-3$ et $11$, et $a = -0{,}05$ : $\res{f(x) = -0{,}05(x + 3)(x - 11)}$.
     \item L'axe passe au milieu des racines :
     \cl{x = \frac{-3 + 11}{2} = 4 \qquad f(4) = -0{,}05 \times 16 + 1{,}6 + 1{,}65 = 2{,}45}
