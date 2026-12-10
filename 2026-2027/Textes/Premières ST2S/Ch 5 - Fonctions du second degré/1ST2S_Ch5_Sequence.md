@@ -36,7 +36,7 @@ Le cours de spécialité est construit autour du discriminant et de la forme can
 | Activité 1 (dauphin) et corrigé | `Activités/Activité 1/1ST2S_Ch5_Act1.tex`, `1ST2S_Ch5_Act1_Corrige.tex` |
 | Fichier GeoGebra (parabole, curseurs $a$, $x_1$, $x_2$, $c$) | `Activités/Activité 1/1ST2S_Ch5_Parabole.ggb`, généré par `genere_ggb.py` |
 | Cours (prof et élève) | `Cours/1ST2S_Ch5_Cours.tex` |
-| Fiche d'exercices (19 exercices, 4 pages, recto verso) | `Exercices/1ST2S_Ch5_Exos.tex` ; corrigé prof : `Exercices/Corrigés/1ST2S_Ch5_Exos_Corrige.tex` |
+| Fiche d'exercices (19 exercices, 4 pages, recto verso) | `Exercices/1ST2S_Ch5_Exos.tex` ; corrigé prof : `Exercices/Corrigés/1ST2S_Ch5_Exos_Corrige.tex` ; version à projeter, sans réponses, en paysage, un exercice par page (page N = exercice N, comme le corrigé), énoncé à gauche et moitié droite libre pour corriger : `Exercices/1ST2S_Ch5_Exos_Projection.pdf`, et un PDF par exercice, plus rapide à ouvrir sur le TNI : `Exercices/Projection/1ST2S_Ch5_Exos_Projection_Ex01.pdf`… (produits par `compile.sh`) |
 | Sélection dans le manuel Lelivrescolaire 2021, sources de la feuille | `Exercices/Extraction_Livrescolaire.md`, `Exercices/1ST2S_Ch5_Exos_Sources.md` (captures dans `livrescolaire-2021/`, non versionnées) |
 | Contrôle formatif A/B (15 min, vendredi 18/12) | à faire : `Contrôles/Form 1/` |
 | Sommatif court A/B (35 min, jeudi 14/01) | à faire : `Contrôles/Sommatif/` |

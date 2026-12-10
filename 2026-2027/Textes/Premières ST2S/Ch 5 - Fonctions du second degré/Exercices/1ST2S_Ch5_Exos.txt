@@ -1,16 +1,100 @@
 % Source : 2026-2027/Premières ST2S/Ch 5 - Fonctions du second degré/Exercices/1ST2S_Ch5_Exos.tex
-% --- Figures définies dans le préambule ---
-% Axes et graduations d'un repère (dans un tikzpicture) :
-% \axes{xmin}{xmax}{ymin}{ymax}{graduations x}{graduations y}
-\newcommand{\axes}[6]{
-\draw[->] (#1,0) -- (#2,0);
-\draw[->] (0,#3) -- (0,#4);
-\foreach \x in {#5} {\draw (\x,0) ++(0,-2pt) -- ++(0,4pt); \node[below, font=\scriptsize] at (\x,0) {$\x$};}
-\foreach \y in {#6} {\draw (0,\y) ++(-2pt,0) -- ++(4pt,0); \node[left, font=\scriptsize] at (0,\y) {$\y$};}
-\node[below left, font=\scriptsize] at (0,0) {$0$};
-}
-% --- Fin des figures ---
+, compilé par compile.sh → 1ST2S_Ch5_Exos_Projection.pdf.
+\documentclass[a4paper,11pt]{article}
 
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{tasks}
+\usetikzlibrary{arrows.meta}
+\usepackage[margin=1.4cm, top=1.7cm, bottom=1.5cm]{geometry}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage{currfile}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\settasks{label=\alph*., after-item-skip=1pt, before-skip=1pt, after-skip=1pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt, topsep=2pt}
+
+\input{def.tex}
+
+\newtcolorbox{exobox}[1]{enhanced, unbreakable, before upper=\raggedright, colback=white, colframe=gray!45, boxrule=0.5pt, arc=1mm, left=2mm, right=2mm, top=1mm, bottom=1mm, title={Exercice #1}, fonttitle=\bfseries, coltitle=black, colbacktitle=gray!12, toptitle=0.8mm, bottomtitle=0.8mm, before skip=0pt, after skip=0pt}
+\newenvironment{exercice}[1]{
+  \par\ifapressection\global\apressectionfalse\else\fi
+  \begin{exobox}{#1}
+}{
+  \end{exobox}\par
+}
+
+\newif\ifpremieresection \premieresectiontrue
+\newif\ifapressection \apressectionfalse
+\newcommand{\partie}[1]{\par\Needspace{12\baselineskip}\ifpremieresection\global\premieresectionfalse\else\fi\global\apressectiontrue\noindent{\large\textbf{#1}}\par\smallskip\hrule\par}
+
+\newcommand{\cote}[3]{
+  \begin{minipage}[t]{#1\linewidth}#2\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr0.98\linewidth-#1\linewidth\relax}\centering#3\end{minipage}\par}
+
+\newcommand{\cotec}[2]{
+  \begin{minipage}[c]{0.48\linewidth}#1\end{minipage}\hfill
+  \begin{minipage}[c]{0.5\linewidth}\centering#2\end{minipage}}
+
+\newcommand{\axes}[6]{
+  \draw[->] (#1,0) -- (#2,0);
+  \draw[->] (0,#3) -- (0,#4);
+  \foreach \x in {#5} {\draw (\x,0) ++(0,-2pt) -- ++(0,4pt); \node[below, font=\scriptsize] at (\x,0) {$\x$};}
+  \foreach \y in {#6} {\draw (0,\y) ++(-2pt,0) -- ++(4pt,0); \node[left, font=\scriptsize] at (0,\y) {$\y$};}
+  \node[below left, font=\scriptsize] at (0,0) {$0$};
+}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+  \def\largeurEnonce{0.49}
+
+  \def\apresListe{\par}
+  \def\reglagesLignes{
+    \@rightskip=0pt plus 0.3\linewidth \rightskip=\@rightskip \parfillskip=0pt plus 0.3\linewidth
+    \spaceskip=\fontdimen2\font minus \fontdimen4\font \xspaceskip=\spaceskip
+    \thickmuskip=5mu \medmuskip=4mu minus 2mu
+    \hyphenpenalty=10000 \exhyphenpenalty=10000 \binoppenalty=10000 \relpenalty=10000
+    \tolerance=200 \emergencystretch=0.1\linewidth \lineskiplimit=2pt \lineskip=4pt}
+  \renewenvironment{exercice}[1]{
+    \par\ifapressection\global\apressectionfalse\else\clearpage\fi
+
+    \nointerlineskip\noindent\rlap{\tikz[remember picture, overlay]{\coordinate (debutExo) at (0,0);
+      \draw[gray!45, shorten >=1cm] ({(\largeurEnonce+0.02)*\textwidth},0) -- ({(\largeurEnonce+0.02)*\textwidth},0 |- current page.south);}}\par\nointerlineskip
+    \hsize=\largeurEnonce\textwidth \linewidth=\hsize
+    \raggedright\LARGE\linespread{1.1}\selectfont\reglagesLignes
+    \setlist{itemsep=4pt plus 1fill, topsep=4pt, first=\reglagesLignes, after=\apresListe}
+    \settasks{label-width=1.3em, after-item-skip=4pt plus 1fill, after-skip=4pt plus 1fill, item-format=\reglagesLignes}
+  }{
+    \par
+  }
+
+  \newdimen\figL \newdimen\figH \newdimen\figLmax \newdimen\figHmax \newdimen\figX
+  \newcommand{\figureDroite}[1]{\sbox\figbox{#1}
+    \ifdim\wd\figbox>0pt
+      \figL=\wd\figbox \figH=\dimexpr\ht\figbox+\dp\figbox\relax
+      \figLmax=0.4\textwidth \figHmax=\dimexpr\textheight-6cm\relax
+      \figX=\dimexpr\largeurEnonce\textwidth+0.05\textwidth\relax
+      \edef\figfacteur{\fpeval{min(1.6, \figLmax/\figL, \figHmax/\figH)}}
+      \nointerlineskip\noindent\rlap{\tikz[remember picture, overlay]\node[anchor=north west, inner sep=0pt] at ([xshift=\figX, yshift=-0.2cm]debutExo) {\scalebox{\figfacteur}{\usebox\figbox}};}\par\nointerlineskip
+    \fi}
+  \renewcommand{\cote}[3]{\par\figureDroite{#3}\ignorespaces#2\par}
+  \renewcommand{\cotec}[2]{\par\figureDroite{#2}{\centering#1\par}}
+
+  \newcolumntype{C}[1]{>{\centering\arraybackslash}m{1.7\dimexpr#1\relax}}
+  \setlength{\tabcolsep}{3pt}
+  \makeatother
+
+  \ExplSyntaxOn
+  \cs_set_eq:NN \__projection_tasks_body:nnnn \tasks_body:nnnn
+  \cs_set_protected:Npn \tasks_body:nnnn #1#2#3#4 { \__projection_tasks_body:nnnn {#1} {#2} {1} {#4} }
+  \ExplSyntaxOff
+
+\begin{document}
 \flushbottom
 
 \fancyhf{}
@@ -110,21 +194,17 @@ Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = -(x + 1)(x - 5)$.
   \item Compléter le tableau de valeurs, puis tracer la courbe de $f$ dans le repère.
 \end{enumerate}
 
-\begin{minipage}[c]{0.48\linewidth}
+\cotec{
 \renewcommand{\arraystretch}{1.6}
 \begin{tabular}{|c|*{7}{C{0.55cm}|}}
   \hline
   $x$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ \\ \hline
   $f(x)$ & & & & & & & \\ \hline
-\end{tabular}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.5\linewidth}
-
+\end{tabular}}{
 \begin{tikzpicture}[x=0.7cm, y=0.3cm, >={Latex[length=1.5mm]}]
 \draw[gray!45, very thin, xstep=1, ystep=1] (-2,-2) grid (6,10);
 \axes{-2}{6.4}{-2}{10.6}{-1,1,2,3,4,5}{2,4,6,8,10}
-\end{tikzpicture}
-\end{minipage}
+\end{tikzpicture}}
 \end{exercice}
 
 \partie{Forme développée}
@@ -285,10 +365,10 @@ Soit $f(t) = 2t^2 - 16t + 24$.
 
 \begin{exercice}{18}
 
-Un centre de vaccination est ouvert de 8 h à 21 h. Le nombre de personnes présentes dans le centre à l'heure $t$ est modélisé par
+Un centre de vaccination est ouvert de 8~h à~21~h. Le nombre de personnes présentes dans le centre à l'heure $t$ est modélisé par
 \[ C(t) = -8t^2 + 232t - 1\,232, \qquad t \in [8~;~21]. \]
 \begin{enumerate}[label=\arabic*.]
-  \item Combien de personnes sont présentes à 11 h~?
+  \item Combien de personnes sont présentes à 11~h~?
   \item Montrer que, pour tout $t \in [8~;~21]$, $C(t) = -8(t - 7)(t - 22)$.
   \item En déduire l'heure à laquelle l'affluence est maximale.
   \item Combien de personnes sont alors présentes dans le centre~?
