@@ -54,7 +54,7 @@ Dans tous les exercices, le plan est muni d'un repère orthonormé $(O~;~\vec\im
 \draw[thick, ->] (-4,3) -- (-1,4) node[midway, above] {$\vec u$};
 \draw[thick, ->] (1,4) -- (1,1) node[midway, left] {$\vec v$};
 \draw[thick, ->] (-4,-1) -- (-2,-4) node[midway, left] {$\vec w$};
-\foreach \P/\x/\y/\pos in {A/2/2/above right, B/4/-1/below right, C/-3/2/above left}
+\foreach \P/\x/\y/\pos in {A/2/2/above right, B/4/-1/below right, C/-3/2/below left}
 { \fill (\x,\y) circle (2.5pt); \node[\pos, outer sep=2pt] at (\x,\y) {$\P$}; }
 \end{tikzpicture}}
 
@@ -118,7 +118,7 @@ Donner les résultats sous la forme $a\sqrt b$, avec $b$ entier le plus petit po
   \end{tasks}
   \item On considère les points $\pt{A}{5}{-1}$ et $\pt{B}{-2}{1}$. Calculer les coordonnées du vecteur $\V{AB}$, puis la longueur $AB$.
   \item Dans chaque cas, calculer la distance $AB$.
-  \begin{tasks}(2)
+  \begin{tasks}(\colonnesLongues)
     \task $\pt{A}{1}{-5}$ et $\pt{B}{4}{1}$
     \task $\pt{A}{3}{-2}$ et $\pt{B}{-5}{0}$
     \task (pour aller plus loin) $A\left(\frac12~;~1\right)$ et $\pt{B}{2}{3}$
@@ -274,6 +274,7 @@ On considère les points $\pt{A}{4}{5}$, $\pt{B}{-3}{4}$ et $\pt{C}{1}{1}$.
   \item Placer ces points dans le repère ci-contre.
   \item Calculer les longueurs $CA$, $CB$ et $AB$. En déduire la nature du triangle $ABC$.
   \item Calculer les coordonnées du point $D$ tel que $CBDA$ soit un parallélogramme, puis le placer.
+  \suiteProjection{On considère les points $\pt{A}{4}{5}$, $\pt{B}{-3}{4}$ et $\pt{C}{1}{1}$.}
   \item Calculer les coordonnées du milieu $K$ de $[AB]$, puis celles du milieu de $[CD]$. Que remarque-t-on~?
   \item Quelle est la nature du quadrilatère $CBDA$~? Justifier.\\
   \emph{Rappel~: un parallélogramme qui a un angle droit et deux côtés consécutifs de même longueur est un carré.}

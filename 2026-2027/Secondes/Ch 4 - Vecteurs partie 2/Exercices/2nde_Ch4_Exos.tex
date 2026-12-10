@@ -21,6 +21,8 @@
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \settasks{label=\alph*., after-item-skip=1pt, before-skip=1pt, after-skip=1pt}
+\newcommand{\colonnesLongues}{2}% tâches longues (ex. 5 q3) : 2 colonnes sur la feuille, 1 dans la version à projeter
+\newcommand{\suiteProjection}[1]{}% sans effet sur la feuille ; dans la version à projeter, suite de l'exercice sur une nouvelle page (#1 : rappel des données)
 \setlength{\parindent}{0pt}
 \setlist{itemsep=2pt, topsep=2pt}
 
@@ -75,6 +77,68 @@
   \begin{minipage}[t]{#1\linewidth}#2\end{minipage}\hfill
   \begin{minipage}[t]{\dimexpr0.98\linewidth-#1\linewidth\relax}\vspace{-0.8em}\centering#3\end{minipage}\par}
 
+% Version à projeter sur le tableau numérique (2nde_Ch4_Exos_Projection.pdf, produite par compile.sh), en paysage :
+% un exercice par page (page N = exercice N, comme dans le corrigé). Énoncé en grand dans la moitié gauche,
+% questions réparties sur la hauteur (ressorts « fill » ; pas de cadre, un tcolorbox ne laisse pas ses
+% ressorts s'étirer). Moitié droite libre pour corriger (trait gris), figure en haut de cette moitié,
+% au niveau des questions qui l'utilisent, agrandie (×1,6 au plus) tout en laissant de la place.
+% Titres à la taille du texte, pas de césure ni de mot seul en dernière ligne.
+\ifdefined\PROJECTION
+  \makeatletter
+  \geometry{landscape, margin=1.2cm, top=1cm, bottom=1cm}
+  % ni en-tête ni pied de page : le \pagestyle{fancy} du document est ignoré (reste le \pagestyle{empty} du préambule)
+  \AtBeginDocument{\renewcommand{\pagestyle}[1]{}}
+  \let\partieFeuille\partie
+  \renewcommand{\partie}[1]{\ifpremieresection\else\clearpage\fi\partieFeuille{\LARGE #1}}
+  \renewcommand{\colonnesLongues}{1}
+  \def\largeurEnonce{0.49}
+  % Retours à la ligne : fer à gauche avec des espaces fixes (entre les mots et dans les formules) ; une dernière ligne de moins
+  % d'un quart de la largeur (un mot seul) est refusée ; ni césure ni coupure dans une formule.
+  % Appliqué au texte, au début de chaque liste (LaTeX y remet \parfillskip à zéro) et dans chaque
+  % sous-question de tasks (boîte qui remet tout à zéro).
+  \def\reglagesLignes{%
+    \@rightskip=0pt plus 0.3\linewidth \rightskip=\@rightskip \parfillskip=0pt plus 0.3\linewidth
+    \spaceskip=\fontdimen2\font minus \fontdimen4\font \xspaceskip=\spaceskip
+    \thickmuskip=5mu \medmuskip=4mu minus 2mu
+    \hyphenpenalty=10000 \exhyphenpenalty=10000 \binoppenalty=10000 \relpenalty=10000
+    \tolerance=200 \emergencystretch=0.1\linewidth \lineskiplimit=2pt \lineskip=4pt}
+  % bandeau « Exercice N » et trait de séparation, sur toute la largeur même dans une liste
+  \newcommand{\bandeau}[1]{\noindent\hspace*{-\@totalleftmargin}\rlap{\colorbox{gray!12}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\LARGE\bfseries #1}}}\par\nobreak\smallskip}
+  \newcommand{\traitSeparation}{\nointerlineskip\noindent\hspace*{-\@totalleftmargin}\rlap{\tikz[remember picture, overlay]\draw[gray!45, shorten >=1cm] ({(\largeurEnonce+0.02)*\textwidth},0) -- ({(\largeurEnonce+0.02)*\textwidth},0 |- current page.south);}\par\nointerlineskip\vspace{6pt}}
+  % exercice long (ex. 14) : la suite des questions sur une nouvelle page, avec le rappel des données
+  \renewcommand{\suiteProjection}[1]{\par\vspace{0pt plus 1fill}\newpage
+    \bandeau{Exercice \numeroExercice\ (suite)}\traitSeparation
+    \noindent\hspace*{-\@totalleftmargin}\parbox[t]{\largeurEnonce\textwidth}{\reglagesLignes #1}\par}
+  \renewenvironment{exercice}[1]{%
+    \par\ifapressection\vspace{6pt}\global\apressectionfalse\else\clearpage\fi
+    \def\numeroExercice{#1}\bandeau{Exercice #1}\traitSeparation
+    \hsize=\largeurEnonce\textwidth \linewidth=\hsize
+    \raggedright\LARGE\linespread{1.1}\selectfont\reglagesLignes
+    \setlist{itemsep=4pt plus 1fill, topsep=4pt, first=\reglagesLignes}%
+    \settasks{label-width=1.3em, after-item-skip=4pt plus 1fill, after-skip=4pt plus 1fill, item-format=\reglagesLignes}%
+  }{%
+    \par\vspace{0pt plus 1fill}%
+  }
+  % figures réduites (×1,6 au plus) pour laisser de la place à la correction,
+  % sauf les figures à lire, aussi grandes que la moitié droite le permet : exercices listés ici
+  \@namedef{grandeFigure@1}{}
+  \newsavebox\figbox
+  \newdimen\figL \newdimen\figH \newdimen\figLmax \newdimen\figHmax
+  \renewcommand{\cote}[3]{\if@inlabel\@tempswafalse\else\par\@tempswatrue\fi\sbox\figbox{\let\normalsize\footnotesize\footnotesize#3}% étiquettes réduites : la figure est agrandie
+    \ifdim\wd\figbox>0pt
+      \figL=\wd\figbox \figH=\dimexpr\ht\figbox+\dp\figbox\relax
+      \figLmax=0.4\textwidth \figHmax=\dimexpr\textheight-6cm\relax \def\figmax{1.6}%
+      \@ifundefined{grandeFigure@\numeroExercice}{}{\figLmax=0.45\textwidth \def\figmax{3}}%
+      \edef\figfacteur{\fpeval{min(\figmax, \figLmax/\figL, \figHmax/\figH)}}%
+      \def\figure@droite##1{\rlap{\hspace{\dimexpr\largeurEnonce\textwidth+0.05\textwidth-\@totalleftmargin\relax}\raisebox{\dimexpr-\height+##1\relax}[0pt][0pt]{\scalebox{\figfacteur}{\usebox\figbox}}}}%
+      % au début d'une question (\item \coteq) : figure accrochée à la ligne de la question ; sinon, sur une ligne vide de hauteur nulle
+      \if@inlabel\leavevmode\figure@droite{0.8em}\else\nointerlineskip\noindent\figure@droite{0pt}\par\nointerlineskip\fi
+    \fi
+    \ignorespaces#2\par\if@tempswa\vspace{0pt plus 1fill}\fi}
+  \let\coteq\cote
+  \makeatother
+\fi
+
 \begin{document}
 \flushbottom
 \pagestyle{fancy}
@@ -112,7 +176,7 @@ Dans tous les exercices, le plan est muni d'un repère orthonormé $(O~;~\vec\im
   \draw[thick, ->] (-4,3) -- (-1,4) node[midway, above] {$\vec u$};
   \draw[thick, ->] (1,4) -- (1,1) node[midway, left] {$\vec v$};
   \draw[thick, ->] (-4,-1) -- (-2,-4) node[midway, left] {$\vec w$};
-  \foreach \P/\x/\y/\pos in {A/2/2/above right, B/4/-1/below right, C/-3/2/above left}
+  \foreach \P/\x/\y/\pos in {A/2/2/above right, B/4/-1/below right, C/-3/2/below left}
     { \fill (\x,\y) circle (2.5pt); \node[\pos, outer sep=2pt] at (\x,\y) {$\P$}; }
 \end{tikzpicture}}
 %</ex1>
@@ -181,7 +245,7 @@ Donner les résultats sous la forme $a\sqrt b$, avec $b$ entier le plus petit po
   \end{tasks}
   \item On considère les points $\pt{A}{5}{-1}$ et $\pt{B}{-2}{1}$. Calculer les coordonnées du vecteur $\V{AB}$, puis la longueur $AB$.
   \item Dans chaque cas, calculer la distance $AB$.
-  \begin{tasks}(2)
+  \begin{tasks}(\colonnesLongues)
     \task $\pt{A}{1}{-5}$ et $\pt{B}{4}{1}$
     \task $\pt{A}{3}{-2}$ et $\pt{B}{-5}{0}$
     \task (pour aller plus loin) $A\left(\frac12~;~1\right)$ et $\pt{B}{2}{3}$
@@ -351,6 +415,7 @@ On considère les points $\pt{A}{4}{5}$, $\pt{B}{-3}{4}$ et $\pt{C}{1}{1}$.
   \item Placer ces points dans le repère ci-contre.
   \item Calculer les longueurs $CA$, $CB$ et $AB$. En déduire la nature du triangle $ABC$.
   \item Calculer les coordonnées du point $D$ tel que $CBDA$ soit un parallélogramme, puis le placer.
+  \suiteProjection{On considère les points $\pt{A}{4}{5}$, $\pt{B}{-3}{4}$ et $\pt{C}{1}{1}$.}
   \item Calculer les coordonnées du milieu $K$ de $[AB]$, puis celles du milieu de $[CD]$. Que remarque-t-on~?
   \item Quelle est la nature du quadrilatère $CBDA$~? Justifier.\\
   \emph{Rappel~: un parallélogramme qui a un angle droit et deux côtés consécutifs de même longueur est un carré.}

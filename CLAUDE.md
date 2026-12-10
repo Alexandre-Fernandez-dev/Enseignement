@@ -40,7 +40,7 @@ Le nom du `.tex` détermine celui du PDF ; il doit être unique et explicite :
 `<Niveau>_Ch<N>_<Type>[_<Variante>].tex`, sans espace ni accent.
 - Niveau : `1ST2S`, `2nde`. N : numéro du dossier `Ch N`.
 - Type : `Cours`, `Progression`, `Act1`, `Exos1` (ou `Exos` s'il n'y en a qu'une), `Manuel` (scan du manuel), `Flash1`, `Form2`, `TestAP`…
-- Variante : `_SujetA` / `_SujetB`, `_Corrige`. Version élève générée : suffixe `_ELEVE`. PDF annoté au tableau : suffixe `_Annote` en dernier (ex. `2nde_Ch1_Cours_ELEVE_Annote.pdf`).
+- Variante : `_SujetA` / `_SujetB`, `_Corrige`. Version élève générée : suffixe `_ELEVE`. Version à projeter générée (un exercice par page) : suffixe `_Projection` ; son découpage, un PDF par exercice : `Projection/<nom>_Projection_Ex01.pdf`… (ou `_ExA1` pour un repère avec une lettre) PDF annoté au tableau : suffixe `_Annote` en dernier (ex. `2nde_Ch1_Cours_ELEVE_Annote.pdf`).
 - Hors chapitre : `2nde_AP_Fractions1`, `2nde_FicheCalcul2`…
 
 Exemples : `1ST2S_Ch2_Cours.pdf`, `2nde_Ch1_Form2_SujetA.pdf`, `2nde_Ch1_Form2_Corrige.pdf`.
@@ -59,7 +59,7 @@ Pour un nouveau dossier de document, il faut créer ce `def.tex`. Le document lu
 ## Compilation
 
 - **XeLaTeX** (le préambule charge `fontspec`) : `latexmk -xelatex fichier.tex`, lancé **dans le dossier du fichier** (les chemins `def.tex` et `graphicspath` sont relatifs).
-- `compile.sh fichier.tex` (recette LaTeX Workshop par défaut) produit les versions prof et élève. Les fichiers auxiliaires vont dans le sous-dossier `.build/` (option `-auxdir=.build`). Seul le `.synctex.gz` reste à côté du PDF.
+- `compile.sh fichier.tex` (recette LaTeX Workshop par défaut) produit les versions prof et élève. Si le document contient un bloc `\ifdefined\PROJECTION` (en début de ligne), il produit aussi `<nom>_Projection.pdf`, la version à projeter sur le tableau numérique : pour une feuille d'exercices, en paysage, sans en-tête ni pied de page, un exercice par page (page N = exercice N, comme dans le corrigé) ; énoncé en grand à gauche, questions réparties sur la hauteur, moitié droite libre pour corriger, figure en haut de cette moitié (réduite pour laisser de la place, sauf une figure à lire, listée par `\@namedef{grandeFigure@N}{}`). Un exercice trop long continue sur une page « (suite) » placée juste après lui, avec le rappel des données (`\suiteProjection{…}` dans la feuille, sans effet sur la version imprimée). Modèles : `2nde_Ch4_Exos.tex` (feuille d'exercices) ; `2nde_FicheCalcul8.tex` (énoncés écrits en macros, réutilisés tels quels ; repères A1, B2…). Puis `scripts/decouper_projection.sh` la découpe en un PDF par exercice (page « suite » comprise) dans le sous-dossier `Projection/` : un petit PDF s'ouvre plus vite sur le tableau. Les fichiers auxiliaires vont dans le sous-dossier `.build/` (option `-auxdir=.build`). Seul le `.synctex.gz` reste à côté du PDF.
 - Les fichiers auxiliaires sont ignorés par git. Les PDF et les fichiers GeoGebra (`.ggb`) sont versionnés.
 - Après une modification, recompiler pour vérifier qu'il n'y a pas d'erreur.
 

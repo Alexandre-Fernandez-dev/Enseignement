@@ -127,18 +127,6 @@
 
 {\centering\itshape Réponses dans le cahier, constructions sur la fiche. La correction est projetée au fur et à mesure.\par}
 
-{\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\small
-
-\hline
- & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} & & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} \\ \hline
-A1. Construire des vecteurs & \case & \case & A2. Relation de Chasles & \case & \case \\ \hline
-A3. Parallélogramme & \case & \case & B1. Fractions, puissances, racines & \case & \case \\ \hline
-B2. Inéquation & \case & \case & B3. Développer, factoriser & \case & \case \\ \hline
-B4. Pythagore avec des racines & \case & \case & C1. Ensembles, intervalles & \case & \case \\ \hline
-C2. Lecture graphique & \case & \case & C3. Fonctions : calcul & \case & \case \\ \hline
-C4. Mettre en équation & \case & \case & & & \\ \hline
-\end{tabularx}}
-
 \titrepartie{Partie A -- Vecteurs {\normalfont\small (environ 15 min)}}
 
 \exo{A1}{Construire des vecteurs}
@@ -172,7 +160,7 @@ C4. Mettre en équation & \case & \case & & & \\ \hline
 \end{flushright}
 \end{minipage}
 
-\titrepartie{Partie B -- Calcul {\normalfont\small (environ 20 min)}}
+\titrepartie{Partie B -- Calcul {\normalfont\small (environ 15 min)}}
 
 \exo{B1}{Fractions, puissances, racines}
 \enBun
@@ -183,10 +171,7 @@ C4. Mettre en équation & \case & \case & & & \\ \hline
 \exo{B3}{Développer, factoriser}
 \enBtrois
 
-\exo{B4}{Pythagore avec des racines}
-\enBquatre
-
-\titrepartie{Partie C -- Au choix {\normalfont\small (commence par ce que tu as coché « à revoir »)}}
+\titrepartie{Partie C -- Au choix {\normalfont\small (commence par ce qui te semble le plus difficile)}}
 
 \exo{C1}{Ensembles et intervalles}
 \enCun
@@ -210,3 +195,17 @@ C4. Mettre en équation & \case & \case & & & \\ \hline
 
 \exo{C4}{Mettre en équation}
 \enCquatre
+
+\titrepartie{Bilan {\normalfont\small (2 min, en fin de séance)}}
+Pour chaque exercice, coche « je sais » ou « à revoir ». Avant le devoir commun, refais en priorité les exercices cochés « à revoir ».
+
+{\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\small
+
+\hline
+ & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} & & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} \\ \hline
+A1. Construire des vecteurs & \case & \case & A2. Relation de Chasles & \case & \case \\ \hline
+A3. Parallélogramme & \case & \case & B1. Fractions, puissances, racines & \case & \case \\ \hline
+B2. Inéquation & \case & \case & B3. Développer, factoriser & \case & \case \\ \hline
+C1. Ensembles, intervalles & \case & \case & C2. Lecture graphique & \case & \case \\ \hline
+C3. Fonctions : calcul & \case & \case & C4. Mettre en équation & \case & \case \\ \hline
+\end{tabularx}}

@@ -79,7 +79,7 @@
 \draw[thick, ->] (-4,3) -- (-1,4) node[midway, above] {$\vec u$};
 \draw[thick, ->] (1,4) -- (1,1) node[midway, left] {$\vec v$};
 \draw[thick, ->] (-4,-1) -- (-2,-4) node[midway, left] {$\vec w$};
-\foreach \P/\x/\y/\pos in {A/2/2/above right, B/4/-1/below right, C/-3/2/above left}
+\foreach \P/\x/\y/\pos in {A/2/2/above right, B/4/-1/below right, C/-3/2/below left}
 { \fill (\x,\y) circle (2.5pt); \node[\pos, outer sep=2pt] at (\x,\y) {$\P$}; }
 \draw[thick, ->, densely dashed] (2,2) -- (5,3);
 \fill (5,3) circle (2.5pt); \node[above right] at (5,3) {$D$};

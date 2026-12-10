@@ -2,7 +2,8 @@
 % Fiche calcul 8 (Seconde) : révisions du devoir commun du lundi 14/12/2026.
 % Séance : AP du jeudi 10/12/2026 après-midi, en classe entière (55 min). Préambule repris de la fiche calcul 7.
 % Version prof : énoncé, puis corrigé (une page par exercice). Version élève (_ELEVE) : énoncé seul.
-% Compilation : compile.sh 2nde_FicheCalcul8.tex (produit les deux versions).
+% Version à projeter (_Projection, puis un PDF par exercice dans Projection/) : énoncés seuls, un exercice par page.
+% Compilation : compile.sh 2nde_FicheCalcul8.tex (produit les trois versions).
 \documentclass[a4paper,11pt,fleqn]{article}
 
 \usepackage{tasks}
@@ -404,6 +405,7 @@
 
 \usepackage{lastpage}
 \settasks{before-skip=3pt plus 3pt, after-skip=2pt}
+\newcommand{\colonnesLongues}{3}% colonnes de l'exercice B1 : 3 sur la fiche, 1 dans la version à projeter
 % Liste à puces dans les encadrés
 \newenvironment{liste}{\begin{itemize}[label=\textbullet, itemsep=1pt, topsep=1pt, leftmargin=1.6em]}{\end{itemize}}
 % Un exercice du corrigé : pas de cadre, un trait gras à gauche (comme les encadrés Rappels et coups de pouce)
@@ -468,7 +470,7 @@ Les points $A$, $B$ et $C$ sont placés sur le quadrillage #1.
 \end{enumerate}}
 \newcommand{\enBun}{%
 Calculer et donner le résultat sous la forme la plus simple possible.
-\begin{tasks}[label=\alph*), label-width=1.4em](3)
+\begin{tasks}[label=\alph*), label-width=1.4em](\colonnesLongues)
 	\task $\dfrac34 \times \left(\dfrac23 + \dfrac12\right)$
 	\task $(2^3)^2 \times 2^{-4}$
 	\task $2\sqrt{12} + \sqrt{75}$
@@ -479,11 +481,6 @@ Résoudre dans $\mathbb{R}$ l'inéquation $5 - 2x > 3x + 20$. Donner l'ensemble 
 \begin{enumerate}[topsep=2pt, itemsep=2pt]
 	\item Développer et réduire~: \quad $A = (3x - 2)(1 - 4x) - 2x(x - 5)$.
 	\item Factoriser au maximum~: \quad $C = 10x^2 - 15x$ \qquad $D = (4x - 1)(2 - x) - (2 - x)(x - 3)$.
-\end{enumerate}}
-\newcommand{\enBquatre}{%
-\begin{enumerate}[topsep=2pt, itemsep=2pt]
-	\item Le triangle $ABC$ est rectangle en $A$, avec $AB = 3\sqrt2$ et $AC = \sqrt7$. Calculer $BC$.
-	\item Le triangle $DEF$ est tel que $DE = \sqrt8$, $EF = \sqrt{10}$ et $DF = \sqrt{18}$. Est-il rectangle~? Justifier.
 \end{enumerate}}
 \newcommand{\enCun}{%
 \begin{enumerate}[topsep=2pt, itemsep=2pt]
@@ -518,7 +515,68 @@ Les fonctions $f$ et $g$ sont définies sur $[-2~;~4]$. Leurs courbes $\mathcal{
 
 \Theme[Classique]{nombres}{}{}{}
 \geometry{left=1.2cm, right=1.2cm, top=2cm, bottom=2cm, headsep=0.3cm, footskip=0.8cm}
+
+% Version à projeter au tableau pour corriger (compile.sh : 2nde_FicheCalcul8_Projection.pdf) :
+% en paysage, sans en-tête ni pied de page, sans les réponses ; un exercice par page, dans l'ordre
+% de la fiche (A1 à C4), sous un bandeau « Exercice A1 -- … » ; énoncé en grand dans la moitié gauche,
+% questions réparties sur la hauteur, moitié droite libre pour corriger, figure en haut de cette moitié.
+% Les énoncés sont les macros \enAun… de la fiche. Modèle : Secondes/Ch 4/Exercices/2nde_Ch4_Exos.tex.
+\ifdefined\PROJECTION
+  \makeatletter
+  \geometry{landscape, margin=1.2cm, top=1cm, bottom=1cm}
+  \renewcommand{\colonnesLongues}{1}
+  \def\largeurEnonce{0.49}
+  % retours à la ligne : fer à gauche peu irrégulier, ni césure ni mot seul en dernière ligne, formules jamais coupées
+  \def\reglagesLignes{%
+    \@rightskip=0pt plus 0.3\linewidth \rightskip=\@rightskip \parfillskip=0pt plus 0.3\linewidth
+    \spaceskip=\fontdimen2\font minus \fontdimen4\font \xspaceskip=\spaceskip
+    \thickmuskip=5mu \medmuskip=4mu minus 2mu
+    \hyphenpenalty=10000 \exhyphenpenalty=10000 \binoppenalty=10000 \relpenalty=10000
+    \tolerance=1000 \emergencystretch=0.1\linewidth \lineskiplimit=2pt \lineskip=4pt}% 1000 : une ligne courte avant une longue formule est permise
+  % bandeau « Exercice … » et trait de séparation, sur toute la largeur
+  \newcommand{\bandeau}[1]{\noindent\rlap{{\fboxsep=3pt\colorbox{gray!12}{\parbox{\dimexpr\textwidth-2\fboxsep}{\LARGE\bfseries #1}}}}\par\nobreak\smallskip}
+  \newcommand{\traitSeparation}{\nointerlineskip\noindent\rlap{\tikz[remember picture, overlay]\draw[gray!45, shorten >=1cm] ({(\largeurEnonce+0.02)*\textwidth},0) -- ({(\largeurEnonce+0.02)*\textwidth},0 |- current page.south);}\par\nointerlineskip\vspace{6pt}}
+  % figure de la fiche, agrandie en entier (points, traits et étiquettes compris). #1 : unité du quadrillage (cm) ; #2 : \figAun…
+  % (unité plutôt qu'échelle : les points gardent la même taille d'une figure à l'autre)
+  \newcommand{\figProjection}[2]{\scalebox{1.3}{\normalsize\begin{tikzpicture}[x=#1cm, y=#1cm, step=#1cm]#2\end{tikzpicture}}}
+  % une page par exercice. #1 : repère et titre ; #2 : figure (tikzpicture) en haut de la moitié droite, ou rien
+  \newcommand{\exoProjection}[2]{%
+    \par\vspace{0pt plus 1fill}\clearpage
+    \bandeau{Exercice #1}\traitSeparation
+    \ifblank{#2}{}{\nointerlineskip\noindent\rlap{\hspace{\dimexpr\largeurEnonce\textwidth+0.05\textwidth\relax}\raisebox{-\height}[0pt][0pt]{#2}}\par\nointerlineskip}%
+    \hsize=\largeurEnonce\textwidth \linewidth=\hsize
+    \raggedright\Large\linespread{1.1}\selectfont\reglagesLignes}
+  % questions réparties sur la hauteur : l'espacement est imposé après les réglages propres à chaque liste
+  % (itemsep plus grand que topsep : après une sous-liste, c'est lui qui reste, avec son ressort)
+  \setlist{before={\setlength{\topsep}{6pt}\setlength{\itemsep}{8pt plus 1fill}}, first=\reglagesLignes}
+  \settasks{after-item-skip=4pt plus 1fill, after-skip=4pt plus 1fill, item-format=\reglagesLignes}
+  \makeatother
+\fi
 \begin{document}
+\ifdefined\PROJECTION
+\pagestyle{empty}
+\exoProjection{A1 -- Construire des vecteurs}{\figProjection{0.54}{\figAun}}
+\enAun{ci-contre}
+\exoProjection{A2 -- Relation de Chasles}{}
+\enAdeux
+\exoProjection{A3 -- Parallélogramme et égalité de vecteurs}{\figProjection{0.85}{\figAtrois}}
+\enAtrois{ci-contre}
+\exoProjection{B1 -- Fractions, puissances, racines}{}
+\enBun
+\exoProjection{B2 -- Inéquation}{}
+\enBdeux
+\exoProjection{B3 -- Développer, factoriser}{}
+\enBtrois
+\exoProjection{C1 -- Ensembles et intervalles}{}
+\enCun
+\exoProjection{C2 -- Fonctions : lecture graphique}{\figProjection{0.93}{\figCdeux}}
+\enCdeux{ci-contre}
+\exoProjection{C3 -- Fonctions : calcul}{}
+\enCtrois
+\exoProjection{C4 -- Mettre en équation}{}
+\enCquatre
+\par\vspace{0pt plus 1fill}
+\else
 \raggedbottom
 \pagestyle{fancy}
 \setlength{\headwidth}{\textwidth}
@@ -535,20 +593,7 @@ Les fonctions $f$ et $g$ sont définies sur $[-2~;~4]$. Leurs courbes $\mathcal{
 {\centering\itshape Réponses dans le cahier, constructions sur la fiche. La correction est projetée au fur et à mesure.\par}
 \vspace{6pt}
 
-\noindent\textbf{Avant de commencer (2 min).} Pour chaque ligne, coche « je sais » ou « à revoir ». Fais les parties A et B, puis, dans la partie C, commence par ce que tu as coché « à revoir ».
-
-\smallskip
-{\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\small
-\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|>{\raggedright\arraybackslash}X|c|c|}
-\hline
- & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} & & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} \\ \hline
-A1. Construire des vecteurs & \case & \case & A2. Relation de Chasles & \case & \case \\ \hline
-A3. Parallélogramme & \case & \case & B1. Fractions, puissances, racines & \case & \case \\ \hline
-B2. Inéquation & \case & \case & B3. Développer, factoriser & \case & \case \\ \hline
-B4. Pythagore avec des racines & \case & \case & C1. Ensembles, intervalles & \case & \case \\ \hline
-C2. Lecture graphique & \case & \case & C3. Fonctions : calcul & \case & \case \\ \hline
-C4. Mettre en équation & \case & \case & & & \\ \hline
-\end{tabularx}}
+\noindent Fais les parties A et B, puis les exercices de ton choix dans la partie C.
 
 % =====================================================================
 \titrepartie{Partie A -- Vecteurs {\normalfont\small (environ 15 min)}}
@@ -585,7 +630,7 @@ C4. Mettre en équation & \case & \case & & & \\ \hline
 \end{minipage}
 
 % =====================================================================
-\titrepartie{Partie B -- Calcul {\normalfont\small (environ 20 min)}}
+\titrepartie{Partie B -- Calcul {\normalfont\small (environ 15 min)}}
 
 \exo{B1}{Fractions, puissances, racines}
 \enBun
@@ -593,15 +638,12 @@ C4. Mettre en équation & \case & \case & & & \\ \hline
 \exo{B2}{Inéquation}
 \enBdeux
 
-\clearpage
 \exo{B3}{Développer, factoriser}
 \enBtrois
 
-\exo{B4}{Pythagore avec des racines}
-\enBquatre
-
 % =====================================================================
-\titrepartie{Partie C -- Au choix {\normalfont\small (commence par ce que tu as coché « à revoir »)}}
+\clearpage
+\titrepartie{Partie C -- Au choix {\normalfont\small (commence par ce qui te semble le plus difficile)}}
 
 \exo{C1}{Ensembles et intervalles}
 \enCun
@@ -625,6 +667,22 @@ C4. Mettre en équation & \case & \case & & & \\ \hline
 
 \exo{C4}{Mettre en équation}
 \enCquatre
+
+% =====================================================================
+\titrepartie{Bilan {\normalfont\small (2 min, en fin de séance)}}
+Pour chaque exercice, coche « je sais » ou « à revoir ». Avant le devoir commun, refais en priorité les exercices cochés « à revoir ».
+
+\smallskip
+{\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\small
+\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|>{\raggedright\arraybackslash}X|c|c|}
+\hline
+ & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} & & {\footnotesize\bfseries Je sais} & {\footnotesize\bfseries À revoir} \\ \hline
+A1. Construire des vecteurs & \case & \case & A2. Relation de Chasles & \case & \case \\ \hline
+A3. Parallélogramme & \case & \case & B1. Fractions, puissances, racines & \case & \case \\ \hline
+B2. Inéquation & \case & \case & B3. Développer, factoriser & \case & \case \\ \hline
+C1. Ensembles, intervalles & \case & \case & C2. Lecture graphique & \case & \case \\ \hline
+C3. Fonctions : calcul & \case & \case & C4. Mettre en équation & \case & \case \\ \hline
+\end{tabularx}}
 
 % =====================================================================
 % Corrigé : version prof seulement, une page par exercice
@@ -734,21 +792,6 @@ On divise par $-5$, qui est négatif~: on change le sens de l'inégalité. L'ens
 \end{enumerate}
 \end{corr}
 
-\pagecorrige{B4. Pythagore avec des racines}
-\begin{rappelenonce}
-\enBquatre
-\end{rappelenonce}
-\begin{corr}
-\begin{enumerate}[topsep=0pt, itemsep=6pt]
-	\item Le triangle $ABC$ est rectangle en $A$. D'après le théorème de Pythagore~:
-	\[BC^2 = AB^2 + AC^2 = \big(3\sqrt2\big)^2 + \big(\sqrt7\big)^2 = 9 \times 2 + 7 = 25,\]
-	donc \res{BC = 5}.
-	\item Le plus grand côté est $[DF]$. On compare~: $DF^2 = 18$ et $DE^2 + EF^2 = 8 + 10 = 18$.
-
-	On a $DF^2 = DE^2 + EF^2$~: d'après la réciproque du théorème de Pythagore, \rest{$DEF$ est rectangle en $E$}.
-\end{enumerate}
-\end{corr}
-
 \pagecorrige{C1. Ensembles et intervalles}
 \begin{rappelenonce}
 \enCun
@@ -825,4 +868,5 @@ On divise par $-5$, qui est négatif~: on change le sens de l'inégalité. L'ens
 \end{corr}
 
 \fi
+\fi% fin de la fiche (hors version à projeter)
 \end{document}

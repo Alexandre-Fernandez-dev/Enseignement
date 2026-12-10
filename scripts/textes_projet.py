@@ -98,6 +98,8 @@ def macros_figures(preambule: str) -> str:
 def alleger(texte: str, figures: bool) -> str:
     debut = texte.find("\\begin{document}")
     preambule = texte[:debut] if debut >= 0 else ""
+    # version à projeter (\ifdefined\PROJECTION) : mise en page seulement, les énoncés sont ceux de la fiche
+    preambule = re.sub(r"\\ifdefined\\PROJECTION.*?\n\\fi\b", "", preambule, flags=re.S)
     if debut >= 0:
         texte = texte[debut + len("\\begin{document}"):]
     texte = texte.replace("\\end{document}", "")
@@ -110,6 +112,8 @@ def alleger(texte: str, figures: bool) -> str:
     texte = re.sub(r"(?m)(?<!\\)%.*$", "", texte)          # commentaires
     # définitions des macros prof/élève et mise en page : inutiles à la lecture
     texte = re.sub(r"\\ifdefined\\ELEVE.*?\\fi\b", "", texte, flags=re.S)
+    texte = re.sub(r"\\ifdefined\\PROJECTION.*?\\else\b", "", texte, flags=re.S)
+    texte = re.sub(r"(?m)^\\fi\s*$", "", texte)            # \fi restés seuls
     texte = re.sub(r"(?m)^\s*\\(maketitle|thispagestyle|pagestyle|tableofcontents"
                    r"|newsavebox|newpage|clearpage|vfill|medskip|bigskip|smallskip"
                    r"|noindent|centering)\b.*$", "", texte)
