@@ -74,12 +74,12 @@ Exercices et questions « entraînement », prévus ni en classe ni en devoir (�
   - Question 5 : $f(t) = -0{,}5(t^2 - 6t + 5) = -0{,}5t^2 + 3t - 2{,}5$.
   - Bilan : forme factorisée, racines (solutions de $f(x) = 0$), forme développée ; $a$ est le même dans les deux formes. Avec GeoGebra, faire varier $x_1$ et $x_2$ (la courbe coupe l'axe des abscisses en $x_1$ et $x_2$) puis, après la question 5, cocher « Afficher la forme développée » : la formule développée s'affiche et suit les curseurs.
 - Si la correction déborde, on s'arrête après la question 3 et la suite passe au vendredi 11/12 (2e heure).
-- **Fait le 10/12** : activité jusqu'à la question 4 (tableau de valeurs, courbe projetée avec GeoGebra). Devoir pour le vendredi 11/12 : tracer la courbe (q4 b), développer $f(t)$ (q5), compléter les deux premiers points du bilan (parabole, racines).
+- **Fait le 10/12** : activité jusqu'à la question 4 (tableau de valeurs, courbe tracée avec GeoGebra) et les deux premiers points du bilan (parabole, racines). Devoir pour le vendredi 11/12 : développer $f(t)$ (q5) et compléter la fin du bilan (forme développée).
 - Devoir pour le vendredi 11/12 : réviser le contrôle mixte.
 
 ### Séance 2 — Définitions, racines, retrouver $a$ (vendredi 11/12, 2e heure, après le contrôle mixte)
 - Pas de questions flash (les élèves sortent d'un contrôle de 55 min).
-- **Fin de l'activité 1** (5 min) : correction du devoir (tracé, question 5 par double distributivité, deux premiers points du bilan), puis dernier point du bilan (forme développée, $a$ est le même dans les deux formes). GeoGebra déjà fait le 10/12.
+- **Fin de l'activité 1** (5 min) : correction du devoir : question 5 (par double distributivité) et fin du bilan (forme développée, $a$ est le même dans les deux formes). GeoGebra déjà fait le 10/12.
 - **Cours** : 1.1, rapidement, puisque le bilan a déjà donné les définitions (exemple du dauphin, définition, proposition sur les racines ; les exemples cherchés par les élèves).
 - **En classe** : ex. 1 à l'écrit, juste après le 1.1 (application avant la suite du cours), corrigé au tableau.
 - **Cours** : 1.2, rappel de la question 3 de l'activité (méthode ; l'exemple cherché par les élèves).
