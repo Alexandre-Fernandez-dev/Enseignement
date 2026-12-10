@@ -10,7 +10,7 @@ Le « Document préparatoire à la visite de formation » est à envoyer 3 jours
 **Titre de la séquence** : Vecteurs dans un repère (vecteurs, partie 2)
 **Domaine** : géométrie
 **Niveau** : Seconde générale et technologique
-**Nombre de séances** : 7 séances d'1 h en classe entière, plus une heure d'AP en classe entière pour réviser le devoir commun (jeudi 10/12) et une séance différenciée en demi-groupe (lundi 14/12)
+**Nombre de séances** : 8 séances d'1 h en classe entière (la dernière en partie), plus une heure d'AP en classe entière pour réviser le devoir commun (jeudi 10/12)
 
 **Place de la séquence dans les programmes**
 Programme de mathématiques de Seconde générale et technologique en vigueur, partie « Géométrie », « Vecteurs et problèmes de géométrie ». La colinéarité (déterminant, alignement, parallélisme) est traitée au chapitre « Colinéarité », en février.
@@ -48,14 +48,15 @@ Programme de mathématiques de Seconde générale et technologique en vigueur, p
 | Séance | Date | Objectif |
 |---|---|---|
 | 1 | jeudi 03/12 | Activité « carte au trésor » ; repère ; coordonnées d'un vecteur (lecture, tracé) |
-| 2 | jeudi 10/12 | Coordonnées de $\overrightarrow{AB}$ ; égalité de vecteurs ; quatrième sommet d'un parallélogramme. L'après-midi, AP en classe entière : révisions du devoir commun |
-| 3 | vendredi 11/12 | Milieu d'un segment, symétrique (par une égalité de vecteurs), parallélogramme par les diagonales |
-| 4 | **lundi 14/12 (visite)** | Somme de vecteurs : construire $\vec u + \vec v$, calculer ses coordonnées, relation de Chasles, règle du parallélogramme. Juste après, en demi-groupe : séance différenciée (distance découverte avec le théorème de Pythagore, nature d'un triangle et d'un quadrilatère) ; devoir commun l'après-midi |
-| 5 | jeudi 17/12 | Norme et distance ; nature d'un triangle |
-| 6 | vendredi 18/12 | Produit d'un vecteur par un réel |
-| 7 | lundi 04/01 | Contrôle formatif court ; bilan du chapitre (retour sur le formatif le 07/01) |
+| 2 | jeudi 10/12 | Coordonnées de $\overrightarrow{AB}$ ; égalité de vecteurs ; parallélogramme. L'après-midi, AP en classe entière : révisions du devoir commun |
+| 3 | vendredi 11/12 | Parallélogramme par une égalité de vecteurs ; point défini par un vecteur ; quatrième sommet d'un parallélogramme |
+| 4 | **lundi 14/12 (visite)** | Somme de vecteurs : construire $\vec u + \vec v$, calculer ses coordonnées, relation de Chasles, règle du parallélogramme. Devoir commun l'après-midi |
+| 5 | jeudi 17/12 | Milieu d'un segment, symétrique (par une égalité de vecteurs), parallélogramme par les diagonales |
+| 6 | vendredi 18/12 | Norme et distance, découvertes avec le théorème de Pythagore ; nature d'un triangle |
+| 7 | lundi 04/01 | Contrôle formatif court ; produit d'un vecteur par un réel |
+| 8 | jeudi 07/01 | Retour sur le formatif ; bilan du chapitre (puis début du chapitre suivant) |
 
-Deux cours ont été annulés : le vendredi 04/12 (professeur malade) et le lundi 07/12 (professeur absent). La séance visitée, sur la somme, devient la séance 4 (révisions du 07/12) : elle n'utilise que les coordonnées d'un vecteur et de $\overrightarrow{AB}$ (séances 1 et 2), pas la distance ; son contenu ne change pas. L'heure d'AP du jeudi 10/12 se fait en classe entière pour réviser le devoir commun, ce qui libère le vendredi 11/12 pour le milieu. La distance passe après la somme (17/12), et le chapitre se termine à la rentrée de janvier. Au devoir commun, la classe a une version adaptée de l'exercice sur les vecteurs dans un repère, sans milieu ni norme (proposition de l'équipe).
+Deux cours ont été annulés : le vendredi 04/12 (professeur malade) et le lundi 07/12 (professeur absent). La séance visitée, sur la somme, devient la séance 4 (révisions du 07/12) : elle n'utilise que les coordonnées d'un vecteur et de $\overrightarrow{AB}$ (séances 1 et 2), pas la distance ; son contenu ne change pas. L'heure d'AP du jeudi 10/12 se fait en classe entière pour réviser le devoir commun. La séance 2 n'ayant pas suffi, le vendredi 11/12 est consacré au parallélogramme et au point défini par un vecteur, utiles au devoir commun. Le milieu (17/12) et la distance (18/12) passent après la somme, et le produit par un réel à la rentrée de janvier. Au devoir commun, la classe a une version adaptée de l'exercice sur les vecteurs dans un repère, sans milieu ni norme (proposition de l'équipe).
 
 ---
 
@@ -68,7 +69,7 @@ Deux cours ont été annulés : le vendredi 04/12 (professeur malade) et le lund
 
 **Objectif** : savoir construire $\vec u + \vec v$, calculer ses coordonnées (et celles de $\vec u - \vec v$), et utiliser une somme pour trouver un point.
 
-**Prérequis** : somme de vecteurs et relation de Chasles sans repère (chapitre 1, septembre) ; coordonnées d'un vecteur, lecture et tracé (séance 1) ; coordonnées de $\overrightarrow{AB}$, égalité de vecteurs, parallélogramme (séance 2, jeudi 10/12).
+**Prérequis** : somme de vecteurs et relation de Chasles sans repère (chapitre 1, septembre) ; coordonnées d'un vecteur, lecture et tracé (séance 1) ; coordonnées de $\overrightarrow{AB}$, égalité de vecteurs, parallélogramme (séances 2 et 3, jeudi 10/12 et vendredi 11/12).
 
 **Matériel**
 - Vidéoprojecteur.
@@ -113,7 +114,7 @@ Si le temps manque : en phase 4, l'ex. 10 q2 est traité directement au bilan ; 
 - Un calendrier contraint :
   - le contrôle du chapitre précédent a été reporté d'une séance ;
   - le devoir commun tombe le même jour que la séance visitée.
-- La séquence, d'abord prévue en 6 séances, a été étalée sur 7 pour n'aborder qu'une notion par séance. Deux cours ont ensuite été annulés (04/12 et 07/12) : la somme passe avant la distance, qu'elle n'utilise pas ; une heure d'AP en classe entière sert à réviser le devoir commun, et le chapitre se termine à la rentrée de janvier. La séance différenciée, reportée au 14/12, fait découvrir la distance avant le cours. Pour le devoir commun, l'équipe a proposé à la classe une version adaptée de l'exercice sur les vecteurs dans un repère (sans milieu ni norme).
+- La séquence, d'abord prévue en 6 séances, a été étalée sur 7 pour n'aborder qu'une notion par séance. Deux cours ont ensuite été annulés (04/12 et 07/12) : la somme passe avant la distance, qu'elle n'utilise pas ; une heure d'AP en classe entière sert à réviser le devoir commun, et le chapitre se termine à la rentrée de janvier. La séance différenciée prévue en demi-groupe (découverte de la distance) n'a finalement pas lieu : la distance est découverte en classe entière, le 18/12. Pour le devoir commun, l'équipe a proposé à la classe une version adaptée de l'exercice sur les vecteurs dans un repère (sans milieu ni norme).
 - Doser une séance d'1 h qui combine questions flash, activité, cours et exercices.
 - Écrire sans ambiguïté les coordonnées d'une expression : on écrit « $\vec u + \vec v$ : $\begin{pmatrix}4\\-1\end{pmatrix}$ » et non $\vec u + \vec v\begin{pmatrix}4\\-1\end{pmatrix}$, où la colonne semble ne porter que sur $\vec v$.
 
@@ -128,7 +129,6 @@ Si le temps manque : en phase 4, l'ex. 10 q2 est traité directement au bilan ; 
 - Exercices gradués : ex. 9 q2-q3 pour tous, ex. 10 ensuite, ex. 11 (Chasles en coordonnées, forces en physique) pour les plus rapides.
 - Coups de pouce oraux, par exemple pour l'ex. 10 : « Calcule d'abord $\vec u + \vec v$, puis écris $\overrightarrow{AM}$ avec les coordonnées de $M$. »
 - Corrigé projeté question par question, pour que chacun avance à son rythme.
-- Juste après la séance, en demi-groupe, un plan de travail différencié en trois versions fait découvrir la distance et l'utilise pour la nature d'un triangle et d'un quadrilatère.
 
 **Organisation de la formation avec le tuteur** (à compléter)
 - Nombre de visites réalisées par le tuteur dans mes classes :

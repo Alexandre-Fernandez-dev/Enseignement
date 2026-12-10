@@ -1,6 +1,7 @@
 # Déroulement de la séquence — Seconde, Ch. 4 : Vecteurs dans un repère
 
-Période : du 03/12/2026 au 04/01/2027, soit 7 séances d'1 h (lundi, jeudi, vendredi), plus une heure d'AP en classe entière pour réviser le devoir commun (jeudi 10/12 après-midi).
+Période : du 03/12/2026 au 07/01/2027, soit 8 séances d'1 h (lundi, jeudi, vendredi ; la dernière en partie), plus une heure d'AP en classe entière pour réviser le devoir commun (jeudi 10/12 après-midi).
+**Révision du 10/12** : le 10/12, la séance 2 s'est arrêtée à l'ex. 2 q1 (temps manqué ; devoir : ex. 2 q2 et ex. 3 q1-q2). Le vendredi 11/12 devient une séance « parallélogramme et point défini par un vecteur » (ex. 3 et 4) : elle prépare les questions 3, 5 et 6 de l'exercice 7 adapté du devoir commun (4,25 points sur 7). Le milieu passe au jeudi 17/12, avant la distance (vendredi 18/12, avec la question flash sur la division posée). Pas de séance en demi-groupe le lundi 14/12 (entretien après la visite INSPÉ) : la séance différenciée (fiche calcul 7) est abandonnée ; son ex. 1 sert d'activité de découverte de la distance le 18/12. Le produit par un réel passe à la rentrée, le lundi 04/01, avec le formatif ; bilan du chapitre et début de « Variations et signes » le jeudi 07/01.
 **Révision du 07/12 (2)** : l'AP du jeudi 10/12 après-midi (révisions du devoir commun, prévues pour les volontaires) se fait en classe entière, avec la fiche calcul 8. Le vendredi 11/12 redevient un cours du Ch4 : le milieu (cours 4), qui ne dépend que de l'égalité de vecteurs vue la veille. Lundi 14/12 : somme (visite, séance 4) et séance différenciée ; jeudi 17/12 : distance ; vendredi 18/12 : produit par un réel et division posée ; lundi 04/01 : formatif, bilan, puis début de « Variations et signes », qui garde sa date. Le formatif est rendu le jeudi 07/01.
 **Révision du 07/12 (pas de cours le lundi 07/12 : professeur absent le matin)**, en partie remplacée par la révision (2) ci-dessus : le chapitre déborde sur janvier. La somme (séance visitée du 14/12) n'utilise ni la distance ni le milieu : elle passe avant eux.
 - Jeudi 10/12 : séance 2, cours 2 ($\overrightarrow{AB}$, égalité de vecteurs, parallélogramme).
@@ -44,7 +45,7 @@ Les racines carrées du 16/11 préparent directement le calcul des distances.
 
 - **Semaines du 23/11 et du 30/11** : racines carrées, fiche calcul 6 en deux séances qui se suivent (`../Fiches calcul/Fiche calcul 6/2nde_FicheCalcul6.tex` : séance 1 définition et produit, séance 2 quotient et racine d'une somme). Elle prépare les distances.
 - **Jeudi 10/12 après-midi, AP en classe entière** (révision du 07/12 (2) ; prévue d'abord le lundi 14/12 en demi-groupe, puis le vendredi 11/12) : fiche calcul 8, révisions du devoir commun, `../Fiches calcul/Fiche calcul 8/2nde_FicheCalcul8.tex` (choix : `2nde_FicheCalcul8_Ebauche.md`). D'après le modèle « CC1 » : vecteurs du Ch1 (constructions, relation de Chasles, parallélogramme), calcul (fractions, puissances, racines, équation, inéquation, développer, factoriser, Pythagore), puis une partie au choix (ensembles, fonctions, mise en équation). Pas de vecteurs dans un repère : c'est le chapitre en cours (remarque de l'enseignant du 07/12, qui a aussi demandé une fiche plus courte : un recto verso). Correction projetée exercice par exercice ; le reste à finir pour le lundi 14/12. Voir « Préparation du devoir commun » plus bas.
-- **Lundi 14/12** (prévue le lundi 07/12, reportée : pas de cours ce jour-là ; **fiche inchangée**) : séance différenciée en plan de travail (travail INSPE sur la différenciation), à la place de la fiche calcul, en demi-groupe, après le cours 2 du jeudi 10/12 ($\overrightarrow{AB}$, égalité de vecteurs, parallélogramme). Elle a lieu le matin, juste après le cours en classe entière sur la somme (visite) ; devoir commun l'après-midi. **Impressions à faire le vendredi 11/12** : fiche élève, coups de pouce (à découper en bandes), pages de corrigé en 2 ou 3 exemplaires, bandelettes (3 pages) ; apporter un compas. **Révision du 06/12** : le cours 3 n'est pas encore fait (cours du 04/12 annulé). L'ex. 1 fait donc découvrir la distance : placer $H(3\,;\,1)$, lire $BH = 4$ et $HC = 3$, les comparer aux coordonnées de $\overrightarrow{BC}$, calculer $BC$ avec Pythagore, puis $AC$ de la même façon, compléter la formule $PQ = \sqrt{(x_Q - x_P)^2 + (y_Q - y_P)^2}$, et conclure (rectangle en $A$). La formule est validée à la correction de l'ex. 1 ; l'ex. 2 est inchangé. Le cours 3 du jeudi 17/12 l'institutionnalise (norme). **Révision du 06/12 (2)** : l'ex. 3 sur le milieu est retiré (une seule découverte par séance ; le milieu est vu au cours 4, le vendredi 11/12 depuis la révision du 07/12 (2)). L'ex. 3 est maintenant $RIEN$ (ex. 82 p. 164 de Sésamath, l'ancien bonus), commun et corrigé en classe : $\overrightarrow{RI} = \overrightarrow{NE}$ (cours 2 du matin), $RI = \sqrt{10}$, $IE = \sqrt{40}$, $RE = \sqrt{50}$, rectangle en $I$ ; « À retenir » : montrer qu'un quadrilatère est un rectangle. Le défi $BANE$ (carré) reste pour les plus rapides. Coup de pouce 7 (milieu) supprimé. Fiche : `../Fiches calcul/Fiche calcul 7/2nde_FicheCalcul7.tex`. Le PDF prof contient la fiche (p. 1-2), les coups de pouce (p. 3), les bandelettes « Mon parcours » (p. 4) et le corrigé rédigé, une page par exercice (p. 5 à 7), à imprimer pour la **table d'appui**.
+- **Lundi 14/12, abandonnée (révision du 10/12)** : pas de séance en demi-groupe ce jour-là (entretien après la visite INSPÉ), et la séance différenciée n'est pas reprise ; son ex. 1 sert d'activité de découverte de la distance le vendredi 18/12. Ce qui suit décrit la séance telle qu'elle était prévue. (Prévue le lundi 07/12, reportée : pas de cours ce jour-là ; **fiche inchangée**) : séance différenciée en plan de travail (travail INSPE sur la différenciation), à la place de la fiche calcul, en demi-groupe, après le cours 2 du jeudi 10/12 ($\overrightarrow{AB}$, égalité de vecteurs, parallélogramme). Elle a lieu le matin, juste après le cours en classe entière sur la somme (visite) ; devoir commun l'après-midi. **Impressions à faire le vendredi 11/12** : fiche élève, coups de pouce (à découper en bandes), pages de corrigé en 2 ou 3 exemplaires, bandelettes (3 pages) ; apporter un compas. **Révision du 06/12** : le cours 3 n'est pas encore fait (cours du 04/12 annulé). L'ex. 1 fait donc découvrir la distance : placer $H(3\,;\,1)$, lire $BH = 4$ et $HC = 3$, les comparer aux coordonnées de $\overrightarrow{BC}$, calculer $BC$ avec Pythagore, puis $AC$ de la même façon, compléter la formule $PQ = \sqrt{(x_Q - x_P)^2 + (y_Q - y_P)^2}$, et conclure (rectangle en $A$). La formule est validée à la correction de l'ex. 1 ; l'ex. 2 est inchangé. Le cours 3 du jeudi 17/12 l'institutionnalise (norme). **Révision du 06/12 (2)** : l'ex. 3 sur le milieu est retiré (une seule découverte par séance ; le milieu est vu au cours 4, le vendredi 11/12 depuis la révision du 07/12 (2)). L'ex. 3 est maintenant $RIEN$ (ex. 82 p. 164 de Sésamath, l'ancien bonus), commun et corrigé en classe : $\overrightarrow{RI} = \overrightarrow{NE}$ (cours 2 du matin), $RI = \sqrt{10}$, $IE = \sqrt{40}$, $RE = \sqrt{50}$, rectangle en $I$ ; « À retenir » : montrer qu'un quadrilatère est un rectangle. Le défi $BANE$ (carré) reste pour les plus rapides. Coup de pouce 7 (milieu) supprimé. Fiche : `../Fiches calcul/Fiche calcul 7/2nde_FicheCalcul7.tex`. Le PDF prof contient la fiche (p. 1-2), les coups de pouce (p. 3), les bandelettes « Mon parcours » (p. 4) et le corrigé rédigé, une page par exercice (p. 5 à 7), à imprimer pour la **table d'appui**.
   - Choix retenus après le retour du formateur INSPE : pas de groupes de niveau. Chaque élève choisit sa version et peut en changer. Le parcours a la même longueur pour tous : on différencie par les nombres (entiers, négatifs, fractions) et par le guidage, pas par le nombre d'exercices. Un bonus, hors parcours, occupe les plus rapides.
   - Déroulé (55 min ; révision du 06/12). On corrige au tableau les deux exercices dont la correction est la même pour tous : l'ex. 1 et l'ex. 3, communs. L'ex. 2 a des points différents selon la version : il se corrige avec les corrigés de la table d'appui (organisation vue au cours INSPE : un exercice fait par tous au début, un exercice du milieu du parcours, tous deux corrigés en classe).
     - 0-3 : installation (fiches posées sur les tables avant l'entrée des élèves : ceux qui sont installés commencent l'ex. 1) ;
@@ -82,9 +83,9 @@ Les racines carrées du 16/11 préparent directement le calcul des distances.
 
 ## Séances
 
-Une séance d'1 h compte environ 8 à 10 min de questions flash, sauf les séances chargées (activité du 03/12, cours 4 du 11/12, formatif du 04/01). Chaque devoir est corrigé en début de séance suivante. En classe, on garde les exercices qui installent la notion. La suite d'un exercice commencé, ou un exercice du même type, est donnée en devoir pour la séance suivante (environ 15 min de travail).
+Une séance d'1 h compte environ 8 à 10 min de questions flash, sauf les séances chargées (activité du 03/12, cours 4 du 17/12, formatif du 04/01). Chaque devoir est corrigé en début de séance suivante. En classe, on garde les exercices qui installent la notion. La suite d'un exercice commencé, ou un exercice du même type, est donnée en devoir pour la séance suivante (environ 15 min de travail).
 Les numéros d'exercices renvoient à la nouvelle feuille : plan dans `Exercices/2nde_Ch4_Exos_Plan.md` (01/12). L'ancienne feuille (2GT) n'est plus utilisée.
-Depuis les révisions du 07/12, l'ordre des séances n'est plus celui du cours : sections 1 et 2, puis 4 (milieu, 11/12), 5 (somme, 14/12), 3 (distance, 17/12) et 6 (produit, 18/12). Le dire aux élèves : la page de la section 3 reste vide pour l'instant.
+Depuis les révisions du 07/12 et du 10/12, l'ordre des séances n'est plus celui du cours : sections 1 et 2, puis 5 (somme, 14/12), 4 (milieu, 17/12), 3 (distance, 18/12) et 6 (produit, 04/01). Le dire aux élèves : la page de la section 3 reste vide pour l'instant.
 
 ### Séance 1 — Découverte (jeudi 03/12, fait)
 - **Activité 1** (environ 20 min, une page, compactée le 27/11) : la carte au trésor, limitée à l'essentiel des sections 1 et 2 du cours. Partie A : suivre des déplacements codés en colonne dans un repère (coordonnées d'un vecteur). Partie B : retrouver le déplacement entre deux points, puis par le calcul ($x_B - x_A$, $y_B - y_A$).
@@ -101,6 +102,7 @@ Vendredi 04/12 et lundi 07/12 : **pas de cours** (professeur malade le 04/12, ab
 - **Cours** : coordonnées de $\overrightarrow{AB}$, égalité de vecteurs, parallélogramme et quatrième sommet. C'est le prérequis du milieu (séance 3, le lendemain), de la somme (séance 4), de la séance différenciée du 14/12 (coordonnées de $\overrightarrow{BC}$ à l'ex. 1, $\overrightarrow{RI} = \overrightarrow{NE}$ à l'ex. 3) et de l'exercice 7 adapté du devoir commun.
 - **En classe** : ex. 2 (lecture sur la figure puis calcul) et ex. 3 q1-q2 ; si le temps manque, ex. 2 seul. Lire avec eux la note « Attention à l'ordre des sommets » à la fin de l'ex. 3 ($EFHG$ : on compare $\overrightarrow{EF}$ et $\overrightarrow{GH}$).
 - **Devoir** (pour vendredi) : ex. 3 q3 (le cas « non ») et ex. 4 (ou ex. 3 en entier).
+- **Fait** (Drive) : ex. 2 commencé, pas le temps de finir la q2 ; ex. 3 non commencé en classe. Devoir pour le 11/12 : finir l'ex. 2 (q2, corrigé en ligne), puis ex. 3 q1 et q2. L'ex. 4 passe au vendredi 11/12 (révision du 10/12).
 
 ### AP en classe entière — Révisions du devoir commun (jeudi 10/12 après-midi)
 Hors séances du chapitre : l'AP de la semaine, prévue en révisions pour les volontaires, se fait en classe entière (révision du 07/12 (2)). Fiche calcul 8 : `../Fiches calcul/Fiche calcul 8/2nde_FicheCalcul8.tex` (PDF prof : fiche, puis corrigé, une page par exercice, à projeter au fur et à mesure).
@@ -111,56 +113,61 @@ Hors séances du chapitre : l'AP de la semaine, prévue en révisions pour les v
 - **Partie C, au choix** (le reste) : ensembles et intervalles, fonctions (lecture graphique, calcul), mise en équation.
 - **Devoir** : finir la fiche pour le lundi 14/12 ; corrigé à donner (Pronote) pour le week-end.
 
-### Séance 3 — Milieu et symétrique (vendredi 11/12)
-- Pas de questions flash (séance chargée).
-- **Correction** de l'ex. 3 q3 et de l'ex. 4 (5 min, corrigé projeté).
-- **En entrée** (5 min) : ex. 7 q1 ($\overrightarrow{AB} = \vec u$ et $\overrightarrow{CA} = \vec u$ : « que dire de $A$ ? ») : découverte du milieu, puis lien avec la moyenne des coordonnées.
-- **Cours** (18 min) : 4. Caractérisation vectorielle ($I$ milieu de $[AB]$ si et seulement si $\overrightarrow{AI} = \overrightarrow{IB}$), formule des coordonnées du milieu, symétrique par l'égalité $\overrightarrow{AM} = \overrightarrow{MB}$, puis méthode « parallélogramme : les diagonales ont le même milieu ». La démonstration de la formule est un approfondissement.
-- **En classe** (18 min) : ex. 7 q2 (milieu), q3 (extrémité) et q4 (symétrique) ; si le temps manque, q4 en devoir.
-- **Fin de séance** (2 min) : annoncer le dispositif de la séance différenciée du lundi (versions A, B, C au choix, droit de changer, table d'appui, coups de pouce numérotés).
-- **Devoir** : finir la fiche calcul 8 (révisions du devoir commun) ; ex. 7 q4 si besoin. L'ex. 8 (losange) attend la norme (17/12).
+### Séance 3 — Parallélogramme et point défini par un vecteur (vendredi 11/12, révision du 10/12)
+But : les questions 3 (placer $E$ tel que $\overrightarrow{AE} = \vec u$), 5 (quatrième sommet) et 6 (quadrilatère qui n'est pas un parallélogramme) de l'exercice 7 adapté du devoir commun, soit 4,25 points sur 7. Le bilan « ce qu'il faut savoir faire lundi » est mis sur Pronote par l'enseignant.
+- **0-5** : pas de questions flash ; l'ex. 2 q2 n'est pas corrigé en classe (corrigé en ligne). Rappel : $ABCD$ est un parallélogramme si et seulement si $\overrightarrow{AB} = \overrightarrow{DC}$.
+- **5-20** : correction de l'ex. 3 q1 et q2 (faites en devoir).
+- **20-40** : ex. 4 q1 (point $B$ tel que $\overrightarrow{AB} = \vec u$), puis q2 (quatrième sommet : placer, puis calculer).
+- **40-55** : ex. 3 q3 (le cas « non »), puis correction.
+- **Devoir** : finir la fiche calcul 8 (révisions du devoir commun).
+- À projeter : `Exercices/Projection/2nde_Ch4_Exos_Projection_Ex03.pdf` et `_Ex04.pdf`.
 
 ### Séance 4 — Somme de vecteurs (lundi 14/12, visite INSPÉ ; devoir commun l'après-midi, sur une séance à part)
 Préparation détaillée : `2nde_Ch4_Seance6_Preparation_INSPE.md` (séance 6 au départ, puis 5 et 3 ; séance 4 depuis la révision du 07/12 (2) ; contenu inchangé).
-- **Prérequis** : coordonnées d'un vecteur (séance 1), de $\overrightarrow{AB}$ et parallélogramme (séance 2, jeudi 10/12). La séance n'utilise ni la distance ni le milieu.
+- **Prérequis** : coordonnées d'un vecteur (séance 1), de $\overrightarrow{AB}$ et parallélogramme (séances 2 et 3, jeudi 10/12 et vendredi 11/12). La séance n'utilise ni la distance ni le milieu.
 - **Questions flash** (8 min) : `Questions flash/2nde_Ch4_QFlash1.tex`. $\sqrt{28} + \sqrt{63} = 5\sqrt7$ (automatisme du devoir commun, autres nombres) ; isoler $x_D$ dans $x_C - x_D = 3$ (thème de la période ; calcul du quatrième sommet d'un parallélogramme) ; relation de Chasles ($\overrightarrow{AB} + \ldots = \overrightarrow{AC}$, $\overrightarrow{MN} - \overrightarrow{PN}$). Choisies pour préparer la séance et le devoir commun (justification dans la préparation INSPÉ, phase 1).
 - **Activité** (10 min) : ex. 9 q1, construire $\vec u + \vec v$ bout à bout dans le repère, lire ses coordonnées, conjecturer la règle.
 - **Cours** (8 min) : 5. Coordonnées de $\vec u + \vec v$ et de $\vec u - \vec v$, lien avec la relation de Chasles.
 - **Exercices différenciés** (20 min) : ex. 9 q2-q3 pour tous, ex. 10 ensuite, ex. 11 pour les plus rapides. Corrigé projeté au fur et à mesure. **À l'ex. 11 q2 a, ne pas demander la norme de $\vec F$** (vue le 17/12) : seulement ses coordonnées (noté aussi dans le classeur du Drive).
 - **Bilan** (7 min) : ex. 10 q2, règle du parallélogramme ($\overrightarrow{MN} + \overrightarrow{MP} = \overrightarrow{MQ}$), relation de Chasles en coordonnées.
 - **Clôture** (2 min) : ce qu'il faut savoir faire pour le devoir commun de l'après-midi.
-- Juste après, en demi-groupe : séance différenciée (fiche calcul 7, voir plus haut).
+- Pas de séance en demi-groupe ensuite : entretien après la visite (révision du 10/12).
 - **Devoir** : aucun (devoir commun) ; l'ex. 11 reste à finir à la maison s'il n'a pas été fait.
 
-### Séance 5 — Distance entre deux points (jeudi 17/12)
-- **Questions flash** (8 min).
-- **Retour sur la séance différenciée** (5 min) : la formule de la distance (ex. 1) et la méthode du rectangle (« À retenir »).
-- **Cours** (10 min) : 3. Norme d'un vecteur ($\sqrt{x^2 + y^2}$, justifiée par Pythagore), puis distance $AB = \|\overrightarrow{AB}\|$. On part de l'ex. 1 de la séance différenciée (triangle $BHC$, $BC = 5$) : la formule est déjà connue, on la nomme et on rappelle qu'elle ne vaut qu'en repère orthonormé. Nature d'un triangle : méthode (déjà pratiquée en séance différenciée).
-- **En classe** : ex. 5 (normes, distances, racines à simplifier ; q3 c pour les plus rapides) ; norme de $\vec F$ de l'ex. 11 q2 a si elle n'a pas été faite.
-- **Devoir** : ex. 6 (triangle rectangle).
+### Séance 5 — Milieu et symétrique (jeudi 17/12, révision du 10/12 ; prévue d'abord le 11/12)
+- Pas de questions flash (séance chargée).
+- **En entrée** (5 min) : ex. 7 q1 ($\overrightarrow{AB} = \vec u$ et $\overrightarrow{CA} = \vec u$ : « que dire de $A$ ? ») : découverte du milieu, puis lien avec la moyenne des coordonnées.
+- **Cours** (20 min) : 4. Caractérisation vectorielle ($I$ milieu de $[AB]$ si et seulement si $\overrightarrow{AI} = \overrightarrow{IB}$), formule des coordonnées du milieu, symétrique par l'égalité $\overrightarrow{AM} = \overrightarrow{MB}$, puis méthode « parallélogramme : les diagonales ont le même milieu ». La démonstration de la formule est un approfondissement.
+- **En classe** (25 min) : ex. 7 q2 (milieu), q3 (extrémité) et q4 (symétrique) ; si le temps manque, q4 en devoir.
+- **Devoir** : ex. 7 q4 si besoin ; finir l'ex. 11 s'il n'a pas été fait le 14/12.
+
+### Séance 6 — Distance entre deux points (vendredi 18/12, dernière séance avant les vacances ; révision du 10/12)
+- **Une seule question flash** (5 min) : écriture décimale d'une fraction en posant la division ($\frac{2}{3} = 0{,}666\ldots$), reportée depuis le 30/11 ; utile pour les pourcentages et proportions du chapitre « Évolutions » de janvier.
+- **Activité** (15 min) : découverte de la distance par le théorème de Pythagore, avec l'ex. 1 de la fiche calcul 7 (`../Fiches calcul/Fiche calcul 7/2nde_FicheCalcul7.tex`, séance différenciée abandonnée ; à imprimer ou à projeter) : placer $H(3\,;\,1)$, lire $BH = 4$ et $HC = 3$, calculer $BC = 5$ avec Pythagore, puis compléter $PQ = \sqrt{(x_Q - x_P)^2 + (y_Q - y_P)^2}$.
+- **Cours** (10 min) : 3. Norme d'un vecteur ($\sqrt{x^2 + y^2}$, justifiée par Pythagore), puis distance $AB = \|\overrightarrow{AB}\|$, valable seulement en repère orthonormé. Nature d'un triangle : méthode.
+- **En classe** (25 min) : ex. 5 (normes, distances, racines à simplifier ; q3 c pour les plus rapides) ; norme de $\vec F$ de l'ex. 11 q2 a.
+- **Devoir** (pendant les vacances, pour le lundi 04/01) : ex. 6 (triangle rectangle), ex. 8 (milieux des diagonales, losange) et ex. 14 (synthèse : distances, parallélogramme, milieu, symétrique), corrigés donnés. Annoncer le formatif du 04/01 (lecture, $\overrightarrow{AB}$, distance, milieu).
 - Les simplifications de racines de la fiche calcul 6 (23/11 et 30/11) servent directement ici.
 
-### Séance 6 — Produit d'un vecteur par un réel (vendredi 18/12, dernière séance avant les vacances)
-- **Une seule question flash** (5 min) : écriture décimale d'une fraction en posant la division ($\frac{2}{3} = 0{,}666\ldots$), reportée depuis le 30/11 ; utile pour les pourcentages et proportions du chapitre « Évolutions » de janvier.
-- **Correction** de l'ex. 6 (5 min, corrigé projeté).
-- **Activité** (10 min) : ex. 12, construire $2\vec u$, $-3\vec v$, $\frac12\vec u$, $\frac32\vec v$ sur le quadrillage, lire leurs coordonnées, conjecturer la règle.
-- **Cours** (10 min) : 6. Rappel du Ch1 (direction, sens, norme), coordonnées de $k\vec u$, exemple $2\vec u - 3\vec v$.
-- **Exercices différenciés** (20 min) : ex. 13, q1-q2 pour tous, puis q3, puis q4.
-- **Devoir** (pendant les vacances, pour le lundi 04/01) : fin de l'ex. 13 ; ex. 8 (milieux des diagonales, losange) et ex. 14 (synthèse : distances, parallélogramme, milieu, symétrique), corrigés donnés. Annoncer le formatif du 04/01 (lecture, $\overrightarrow{AB}$, distance, milieu).
-
-### Séance 7 — Formatif et bilan (lundi 04/01)
+### Séance 7 — Formatif et produit par un réel (lundi 04/01, révision du 10/12)
 - Pas de questions flash : le formatif en tient lieu.
-- **Contrôle formatif A/B court** (12 à 15 min ; ramassé et noté ; ébauche : `Contrôles/Form 1/2nde_Ch4_Form1_Ebauche.md`) : lecture graphique des coordonnées d'un vecteur, coordonnées de $\overrightarrow{AB}$ par le calcul, une distance, un milieu. Corrigé le soir, rendu le jeudi 07/01.
+- **Contrôle formatif A/B court** (15 min ; ramassé et noté ; ébauche : `Contrôles/Form 1/2nde_Ch4_Form1_Ebauche.md`) : lecture graphique des coordonnées d'un vecteur, coordonnées de $\overrightarrow{AB}$ par le calcul, une distance, un milieu. Corrigé le soir, rendu le jeudi 07/01.
+- **Activité** (10 min) : ex. 12, construire $2\vec u$, $-3\vec v$, $\frac12\vec u$, $\frac32\vec v$ sur le quadrillage, lire leurs coordonnées, conjecturer la règle.
+- **Cours** (10 min) : 6. Rappel du Ch1 (direction, sens, norme), coordonnées de $k\vec u$, exemple $2\vec u - 3\vec v$. Le produit par un réel n'a été que défini au chapitre 1 : prendre le temps de la construction géométrique.
+- **Exercices différenciés** (20 min) : ex. 13, q1-q2 pour tous, puis q3, puis q4.
+- **Devoir** : fin de l'ex. 13.
+
+### Séance 8 — Retour sur le formatif et bilan (jeudi 07/01, début de séance)
+- **Rendu du formatif** et remédiation ciblée (10 à 15 min).
 - **Bilan du chapitre** (10 min) : questions sur les ex. 8, 13 et 14 ; exemple du cours $\overrightarrow{AM} = 3\overrightarrow{AB}$, relecture des savoir-faire de la page 1 du cours.
 - **Le reste** (environ 30 min) : début de « Variations et signes ».
-- Jeudi 07/01 : rendu du formatif et remédiation ciblée (10 à 15 min) en début de séance de « Variations et signes ».
 
 ### Préparation du devoir commun (modèle : épreuve commune « CC1 » transmise le 01/12)
 Ce que le modèle demande, et où c'est travaillé :
 - calcul (fractions, puissances, $a\sqrt b$, équations, développement, identités remarquables, factorisation) : fiches calcul 1 à 6, questions flash ;
 - ensembles de nombres, intervalles, $\cap$ et $\cup$ : Ch2 ; fonctions (lecture graphique, $f(x)=k$, $f(x)\leqslant g(x)$, image et antécédent par le calcul, appartenance d'un point) : Ch3 ; programme de calcul, mise en équation : fiche calcul 5 ; Pythagore avec des racines : fiche calcul 6. La parité n'est plus au programme ;
 - vecteurs partie 1 (Ch1, septembre) : construire $\vec u + \vec w$ et $\vec w - 2\vec v$ sur quadrillage, simplifier avec Chasles ($\overrightarrow{FG} - \overrightarrow{HG} + \overrightarrow{AF}$), parallélogramme et milieu par égalités de vecteurs. **Loin dans le temps : à revoir en priorité** à l'AP du jeudi 10/12 (fiche calcul 8) ;
-- vecteurs dans un repère (Ch4) : l'exercice 7 de l'équipe (placer des points, coordonnées d'un vecteur, milieu, norme, nature d'un triangle ou d'un quadrilatère) est remplacé pour cette classe par une **version adaptée** (révision du 07/12, proposée par l'équipe) : `../Devoir commun/2nde_DevoirCommun1_Exo7_Adapte.tex`, sur 7 points, avec un barème détaillé comme celui du dernier exercice du devoir commun (demande de l'équipe, 08/12) : 0,75 ; 0,5 ; 1 ; 1,5 ; 2 ; 1,25. Elle ne porte que sur ce qui est vu le 14/12 : placer des points, lire les coordonnées d'un vecteur, placer $E$ tel que $\overrightarrow{AE} = \vec u$, coordonnées de $\overrightarrow{AB}$, quatrième sommet d'un parallélogramme, puis un quadrilatère qui n'en est pas un.
+- vecteurs dans un repère (Ch4) : l'exercice 7 de l'équipe (placer des points, coordonnées d'un vecteur, milieu, norme, nature d'un triangle ou d'un quadrilatère) est remplacé pour cette classe par une **version adaptée** (révision du 07/12, proposée par l'équipe) : `../Devoir commun/2nde_DevoirCommun1_Exo7_Adapte.tex`, sur 7 points, avec un barème détaillé comme celui du dernier exercice du devoir commun (demande de l'équipe, 08/12) : 0,75 ; 0,5 ; 1 ; 1,5 ; 2 ; 1,25. Elle ne porte que sur ce qui est vu le 14/12 (les points 3, 5 et 6 sont repris le vendredi 11/12, révision du 10/12) : placer des points, lire les coordonnées d'un vecteur, placer $E$ tel que $\overrightarrow{AE} = \vec u$, coordonnées de $\overrightarrow{AB}$, quatrième sommet d'un parallélogramme, puis un quadrilatère qui n'en est pas un.
 
 ## Ressources mises de côté pour le chapitre « Colinéarité » (février)
 
